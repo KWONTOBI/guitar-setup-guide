@@ -10,6 +10,8 @@ import { usePalette } from '@/ui/theme';
 const shortcuts: { icon: string; label: string; href: Href }[] = [
   { icon: '🎸', label: '내 기타 노트', href: '/my' },
   { icon: '🎵', label: '튜너', href: '/tuner' },
+  { icon: '🎯', label: '인토네이션', href: '/intonation' },
+  { icon: '✅', label: '1분 점검', href: '/check' },
   { icon: '💧', label: '습도 관리', href: '/care' },
   { icon: '🧰', label: '공구 모음', href: '/tools' },
   { icon: '🏭', label: '공장 수치', href: '/specs' },

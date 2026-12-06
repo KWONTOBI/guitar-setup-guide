@@ -6,6 +6,7 @@ import { guides } from '@/content';
 import { specById, targetsOf } from '@/content/targets';
 import { historyOf, newId, today, trussText, useGarage, type Measurement, type MyInstrument } from '@/state/garage';
 import { syncRestring } from '@/state/restring';
+import { Recorder } from '@/ui/clips';
 import { Photos } from '@/ui/photos';
 import { Button, Chips, Field, toNum } from '@/ui/form';
 import { usePalette } from '@/ui/theme';
@@ -15,7 +16,7 @@ const str = (v?: number) => (v === undefined ? '' : String(v));
 /** 셋업 노트 쓰기·수정 */
 export default function LogMeasurement() {
   const p = usePalette();
-  const params = useLocalSearchParams<{ instrument?: string; id?: string; work?: string }>();
+  const params = useLocalSearchParams<{ instrument?: string; id?: string; work?: string; memo?: string }>();
   const { instruments, measurements, saveMeasurement } = useGarage();
   const existing = measurements.find((m) => m.id === params.id);
 
@@ -33,7 +34,7 @@ export default function LogMeasurement() {
   const [nut, setNut] = useState(str(existing?.nutGap));
   const [humidity, setHumidity] = useState(str(existing?.humidity));
   const [work, setWork] = useState<string[]>(existing?.work ?? (params.work ? [params.work] : []));
-  const [memo, setMemo] = useState(existing?.memo ?? '');
+  const [memo, setMemo] = useState(existing?.memo ?? params.memo ?? '');
   const [strings, setStrings] = useState(existing?.strings ?? '');
   const [tuning, setTuning] = useState(existing?.tuning ?? '');
   const [trussDir, setTrussDir] = useState<'tighten' | 'loosen' | 'none'>(
@@ -46,6 +47,7 @@ export default function LogMeasurement() {
   const [puBB, setPuBB] = useState(str(pu?.bridgeBass));
   const [puBT, setPuBT] = useState(str(pu?.bridgeTreble));
   const [photos, setPhotos] = useState<string[]>(existing?.photos ?? []);
+  const [clips, setClips] = useState<string[]>(existing?.clips ?? []);
 
   // 지난번 노트 (이 노트보다 앞선 것 중 가장 최근)
   const prev = instId
@@ -107,6 +109,7 @@ export default function LogMeasurement() {
       truss: trussVal || undefined,
       pickup: hasPickup ? pickup : undefined,
       photos: photos.length ? photos : undefined,
+      clips: clips.length ? clips : undefined,
       memo: memo.trim() || undefined,
     };
     // 가장 최근 노트라면 악기 정보의 줄·튜닝도 따라 바꿈
@@ -199,6 +202,12 @@ export default function LogMeasurement() {
           <View style={styles.cell}><Field label="브릿지 · 고음" value={puBT} onChange={setPuBT} unit="mm" keyboardType="decimal-pad" /></View>
         </View>
 
+
+        <Text style={[styles.label, { color: p.text }]}>소리 녹음</Text>
+        <Text style={[styles.small, { color: p.muted }]}>
+          셋업 전과 후에 같은 곡의 같은 부분을, 같은 앰프 설정과 같은 휴대폰 위치에서 녹음해 두면 무엇이 달라졌는지 귀로 비교할 수 있어요.
+        </Text>
+        <Recorder value={clips} onChange={setClips} />
 
         <Text style={[styles.label, { color: p.text }]}>사진</Text>
         <Photos value={photos} onChange={setPhotos} />

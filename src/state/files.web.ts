@@ -34,3 +34,7 @@ export function importBackup(): Promise<string | null> {
     input.click();
   });
 }
+
+export function keepRecording(uri: string): string {
+  return uri;
+}

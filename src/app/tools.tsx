@@ -1,24 +1,34 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { allTools } from '@/content';
+import { toggleOwned, useOwned } from '@/state/owned';
 import { Card, H2 } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
 
 type ToolMap = ReturnType<typeof allTools>['essential'];
 
-function ToolList({ m, mark }: { m: ToolMap; mark: string }) {
+function ToolList({ m }: { m: ToolMap }) {
   const p = usePalette();
+  const owned = useOwned();
   const rows = [...m.entries()].sort((a, b) => b[1].guides.length - a[1].guides.length);
   return (
     <Card>
       {rows.map(([name, info]) => (
-        <View key={name} style={styles.row}>
-          <Text style={[styles.name, { color: p.text }]}>
-            {mark} {name}
-          </Text>
+        <Pressable
+          key={name}
+          onPress={() => toggleOwned(name)}
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: owned.includes(name) }}
+          style={styles.row}>
+          <View style={styles.head}>
+            <View style={[styles.box, { borderColor: owned.includes(name) ? p.tipText : p.border, backgroundColor: owned.includes(name) ? p.tipText : 'transparent' }]}>
+              {owned.includes(name) ? <Text style={{ color: p.card, fontWeight: '900', fontSize: 13 }}>✓</Text> : null}
+            </View>
+            <Text style={[styles.name, { color: p.text }]}>{name}</Text>
+          </View>
           {info.note ? <Text style={[styles.note, { color: p.muted }]}>{info.note}</Text> : null}
           <Text style={[styles.used, { color: p.accent }]}>쓰는 곳: {info.guides.join(', ')}</Text>
-        </View>
+        </Pressable>
       ))}
     </Card>
   );
@@ -28,16 +38,19 @@ function ToolList({ m, mark }: { m: ToolMap; mark: string }) {
 export default function Tools() {
   const p = usePalette();
   const { essential, upgrade } = allTools();
+  const owned = useOwned();
+  const have = [...essential.keys()].filter((n) => owned.includes(n)).length;
 
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <Text style={[styles.intro, { color: p.muted }]}>
-        많이 쓰는 공구가 위에 있어요. 필수 공구부터 갖추고, 자주 하게 되면 업그레이드 공구를 하나씩 더하세요.
+        많이 쓰는 공구가 위에 있어요. 필수 공구부터 갖추고, 자주 하게 되면 업그레이드 공구를 하나씩 더하세요. 가지고 있는 공구를 눌러 체크해 두면, 가이드를 열 때 없는 공구만 따로 알려 드려요.
       </Text>
+      <Text style={[styles.count, { color: p.text }]}>{`필수 공구 ${essential.size}개 중 ${have}개를 가지고 있어요`}</Text>
       <H2>필수 공구 (최소한)</H2>
-      <ToolList m={essential} mark="✔︎" />
+      <ToolList m={essential} />
       <H2>업그레이드 (더 편하고 정확하게)</H2>
-      <ToolList m={upgrade} mark="＋" />
+      <ToolList m={upgrade} />
     </ScrollView>
   );
 }
@@ -45,8 +58,11 @@ export default function Tools() {
 const styles = StyleSheet.create({
   page: { padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
-  row: { gap: 2, paddingVertical: 4 },
+  row: { gap: 2, paddingVertical: 6 },
+  head: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  box: { width: 20, height: 20, borderRadius: 6, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  count: { fontSize: 15, fontWeight: '700' },
   name: { fontSize: 16, fontWeight: '600' },
-  note: { fontSize: 14, lineHeight: 20, marginLeft: 18 },
-  used: { fontSize: 12, marginLeft: 18 },
+  note: { fontSize: 14, lineHeight: 20, marginLeft: 28 },
+  used: { fontSize: 12, marginLeft: 28 },
 });

@@ -54,3 +54,14 @@ export async function importBackup(): Promise<string | null> {
   if (r.canceled || !r.assets?.length) return null;
   return new File(r.assets[0].uri).text();
 }
+
+/** 녹음 파일을 앱 안 보관 폴더로 옮깁니다 */
+export function keepRecording(uri: string): string {
+  const dir = new Directory(Paths.document, 'recordings');
+  if (!dir.exists) dir.create({ intermediates: true });
+  const src = new File(uri);
+  const ext = uri.split('.').pop() || 'm4a';
+  const dest = new File(dir, `${Date.now().toString(36)}.${ext}`);
+  src.copy(dest);
+  return dest.uri;
+}

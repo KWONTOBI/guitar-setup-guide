@@ -7,6 +7,7 @@ import { compare, specById, targetsOf, type Target } from '@/content/targets';
 import { daysSince, historyOf, lastRestring, trussText, useGarage, type Measurement } from '@/state/garage';
 import { nextRestring } from '@/state/restring';
 import { Callout } from '@/ui/callout';
+import { ClipList } from '@/ui/clips';
 import { Photos } from '@/ui/photos';
 import { Trend } from '@/ui/trend';
 import { confirm } from '@/ui/confirm';
@@ -94,6 +95,7 @@ function Record({ m, prev }: { m: Measurement; prev?: Measurement }) {
       ) : null}
       {m.memo ? <Text style={{ color: p.muted, fontSize: 13 }}>{m.memo}</Text> : null}
       {m.photos?.length ? <Photos value={m.photos} /> : null}
+      {m.clips?.length ? <ClipList clips={m.clips.map((uri, i) => ({ uri, label: `녹음 ${i + 1}` }))} /> : null}
     </View>
   );
 }
@@ -232,6 +234,20 @@ export default function InstrumentDetail() {
               <Text style={[styles.small, { color: p.muted }]}>
                 습도가 오르면 넥이 앞으로 휘어 넥 휨과 줄 높이가 커지고, 마르면 반대로 움직이는 경우가 많아요. 두 그래프를 나란히 보면 내 기타의 계절 패턴이 보여요.
               </Text>
+            </Card>
+          </>
+        ) : null}
+
+        {hist.some((m) => m.clips?.length) ? (
+          <>
+            <H2>소리 비교</H2>
+            <Card>
+              <Text style={[styles.small, { color: p.muted }]}>날짜순으로 모아 봤어요. 하나씩 들어 보며 셋업 전후를 비교해 보세요.</Text>
+              <ClipList
+                clips={[...hist]
+                  .reverse()
+                  .flatMap((m) => (m.clips ?? []).map((uri, i) => ({ uri, label: `${m.date} · 녹음 ${i + 1}${m.work?.length ? ` · ${m.work.map((w) => getGuide(w)?.title ?? w).join(', ')}` : ''}` })))}
+              />
             </Card>
           </>
         ) : null}

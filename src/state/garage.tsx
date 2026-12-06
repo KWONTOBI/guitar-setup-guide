@@ -54,6 +54,8 @@ export interface Measurement {
   /** 픽업 높이 (맨 끝 프렛을 눌렀을 때 줄 아래~폴피스, mm) */
   pickup?: { neckBass?: number; neckTreble?: number; bridgeBass?: number; bridgeTreble?: number };
   photos?: string[];
+  /** 녹음 파일 */
+  clips?: string[];
   memo?: string;
 }
 
@@ -94,7 +96,7 @@ export function parseBackup(raw: string): Data | null {
     // 사진은 다른 기기에서 열 수 없는 주소라 빼고 불러옴
     return {
       instruments: d.instruments.map((i) => ({ ...i, photos: undefined, restringNotif: undefined })),
-      measurements: d.measurements.map((m) => ({ ...m, photos: undefined })),
+      measurements: d.measurements.map((m) => ({ ...m, photos: undefined, clips: undefined })),
     };
   } catch {
     return null;

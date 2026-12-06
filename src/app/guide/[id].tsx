@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { getGuide, instrumentLabel, levels } from '@/content';
 import { choicesFor, type Selections } from '@/content/resolve';
 import { useInstrument } from '@/state/instrument';
+import { useOwned } from '@/state/owned';
 import { Callout } from '@/ui/callout';
 import { Card, H2, VideoCard } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
@@ -15,6 +16,7 @@ export default function GuideOverview() {
   const p = usePalette();
   const { instrument } = useInstrument();
   const [sel, setSel] = useState<Selections>({});
+  const owned = useOwned();
 
   if (!guide) {
     return <Text style={{ color: p.text, padding: 16 }}>가이드를 찾을 수 없습니다.</Text>;
@@ -24,6 +26,8 @@ export default function GuideOverview() {
   const ready = choices.every((c) => sel[c.id]);
   const level = levels.find((l) => l.level === guide.level);
   const shop = guide.level === 4;
+  const missing = guide.tools.essential.map((t) => t.name).filter((n) => !owned.includes(n));
+  const lacks = (n: string) => !shop && owned.length > 0 && !owned.includes(n);
 
   return (
     <>
@@ -47,11 +51,32 @@ export default function GuideOverview() {
           </>
         ) : null}
 
+        {guide.id === 'intonation' ? (
+          <Pressable onPress={() => router.push('/intonation')} style={[styles.helper, { borderColor: p.accent, backgroundColor: p.card }]}>
+            <Text style={{ color: p.accent, fontWeight: '800', fontSize: 16 }}>🎯 인토네이션 도우미 열기</Text>
+            <Text style={{ color: p.muted, fontSize: 13 }}>튜너 대신 앱이 줄마다 개방현과 12프렛을 비교해 새들 방향을 알려 줘요</Text>
+          </Pressable>
+        ) : null}
+
         <H2>{shop ? '직접 확인할 때 필요한 것' : '필수 공구'}</H2>
+        {!shop ? (
+          <Pressable onPress={() => router.push('/tools')}>
+            <Text style={{ color: missing.length && owned.length ? p.cautionText : p.muted, fontSize: 14 }}>
+              {owned.length
+                ? missing.length
+                  ? `없는 공구가 ${missing.length}개 있어요: ${missing.join(', ')}. 공구 모음에서 체크 →`
+                  : '필수 공구가 모두 있어요.'
+                : '공구 모음에서 가진 공구를 체크하면 없는 것만 알려 드려요 →'}
+            </Text>
+          </Pressable>
+        ) : null}
         <Card>
           {guide.tools.essential.map((t) => (
             <View key={t.name} style={styles.toolRow}>
-              <Text style={[styles.toolName, { color: p.text }]}>✔︎ {t.name}</Text>
+              <Text style={[styles.toolName, { color: lacks(t.name) ? p.cautionText : p.text }]}>
+                {lacks(t.name) ? '✗' : '✔︎'} {t.name}
+                {lacks(t.name) ? <Text style={{ fontSize: 13 }}>  (없음)</Text> : null}
+              </Text>
               {t.note ? <Text style={[styles.toolNote, { color: p.muted }]}>{t.note}</Text> : null}
             </View>
           ))}
@@ -159,6 +184,7 @@ const styles = StyleSheet.create({
   meta: { fontSize: 14 },
   item: { fontSize: 15, lineHeight: 22 },
   toolRow: { gap: 2 },
+  helper: { borderWidth: 1.5, borderRadius: 14, padding: 14, gap: 4 },
   toolName: { fontSize: 16 },
   toolNote: { fontSize: 14, lineHeight: 20, marginLeft: 18 },
   choice: { gap: 8 },
