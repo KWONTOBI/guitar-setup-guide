@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { guides } from '@/content';
 import { specById, targetsOf } from '@/content/targets';
-import { historyOf, newId, today, trussText, useGarage, type Measurement, type MyInstrument } from '@/state/garage';
+import { addTodos, historyOf, newId, today, trussText, useGarage, type Measurement, type MyInstrument } from '@/state/garage';
 import { syncRestring } from '@/state/restring';
 import { Recorder } from '@/ui/clips';
 import { Photos } from '@/ui/photos';
@@ -33,7 +33,7 @@ export default function LogMeasurement() {
   const [treble, setTreble] = useState(str(existing?.actionTreble));
   const [nut, setNut] = useState(str(existing?.nutGap));
   const [humidity, setHumidity] = useState(str(existing?.humidity));
-  const [work, setWork] = useState<string[]>(existing?.work ?? (params.work ? [params.work] : []));
+  const [work, setWork] = useState<string[]>(existing?.work ?? (params.work ? params.work.split(',').filter(Boolean) : []));
   const [memo, setMemo] = useState(existing?.memo ?? params.memo ?? '');
   const [strings, setStrings] = useState(existing?.strings ?? '');
   const [tuning, setTuning] = useState(existing?.tuning ?? '');
@@ -48,6 +48,7 @@ export default function LogMeasurement() {
   const [puBT, setPuBT] = useState(str(pu?.bridgeTreble));
   const [photos, setPhotos] = useState<string[]>(existing?.photos ?? []);
   const [clips, setClips] = useState<string[]>(existing?.clips ?? []);
+  const [next, setNext] = useState(existing?.next ?? '');
 
   // 지난번 노트 (이 노트보다 앞선 것 중 가장 최근)
   const prev = instId
@@ -110,6 +111,7 @@ export default function LogMeasurement() {
       pickup: hasPickup ? pickup : undefined,
       photos: photos.length ? photos : undefined,
       clips: clips.length ? clips : undefined,
+      next: next.trim() || undefined,
       memo: memo.trim() || undefined,
     };
     // 가장 최근 노트라면 악기 정보의 줄·튜닝도 따라 바꿈
@@ -123,6 +125,14 @@ export default function LogMeasurement() {
     if (base?.restringDays && (m.strings || m.work?.includes('restring'))) {
       const all = [...measurements.filter((x) => x.id !== m.id), m];
       instPatch = await syncRestring(base, all);
+    }
+    // 다음에 할 일은 기타 화면의 할 일 목록으로 모음
+    if (m.next) {
+      const cur = instPatch ?? inst;
+      if (cur) {
+        const withTodos = addTodos(cur, m.next, m.date);
+        if (withTodos !== cur) instPatch = withTodos;
+      }
     }
     saveMeasurement(m, instPatch);
     if (existing || params.instrument) router.back();
@@ -212,6 +222,14 @@ export default function LogMeasurement() {
         <Text style={[styles.label, { color: p.text }]}>사진</Text>
         <Photos value={photos} onChange={setPhotos} />
         <Field label="메모" value={memo} onChange={setMemo} multiline placeholder="예: 버징이 사라짐. 3번 줄 인토네이션이 조금 높음. 다음엔 브릿지 새들 살짝 뒤로." />
+        <Field
+          label="다음에 할 일"
+          value={next}
+          onChange={setNext}
+          multiline
+          placeholder={'한 줄에 하나씩\n예: 3번 줄 인토네이션 다시 보기\n예: 줄감개 너트 조이기'}
+          hint="적은 내용은 기타 화면의 할 일 목록에 모여요."
+        />
         <Button label="저장" onPress={submit} disabled={!instId || !validDate} />
       </ScrollView>
     </>

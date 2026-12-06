@@ -28,7 +28,17 @@ export interface MyInstrument {
   restringDays?: number;
   /** 예약된 줄 교체 알림 id */
   restringNotif?: string;
+  /** 다음에 할 일 */
+  todos?: Todo[];
   createdAt: string;
+}
+
+export interface Todo {
+  id: string;
+  text: string;
+  done?: boolean;
+  /** 적은 날 */
+  date: string;
 }
 
 /** 측정 기록 한 번 (값은 모두 mm) */
@@ -56,6 +66,8 @@ export interface Measurement {
   photos?: string[];
   /** 녹음 파일 */
   clips?: string[];
+  /** 이 노트에서 적은 다음에 할 일 (한 줄에 하나) */
+  next?: string;
   memo?: string;
 }
 
@@ -200,4 +212,15 @@ export function addDays(date: string, days: number): string {
   const t = new Date(y, mo - 1, d + days);
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+}
+
+/** 노트의 "다음에 할 일" 줄들을 악기 할 일 목록에 더함 (이미 있는 건 건너뜀) */
+export function addTodos(inst: MyInstrument, text: string | undefined, date: string): MyInstrument {
+  const lines = (text ?? '')
+    .split('\n')
+    .map((l) => l.replace(/^[-•·*\s]+/, '').trim())
+    .filter(Boolean);
+  const have = new Set((inst.todos ?? []).map((t) => t.text));
+  const add = lines.filter((l) => !have.has(l)).map((text) => ({ id: newId(), text, date }));
+  return add.length ? { ...inst, todos: [...(inst.todos ?? []), ...add] } : inst;
 }

@@ -2,25 +2,61 @@ import { router, type Href } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { guides, levels } from '@/content';
+import { course } from '@/content/course';
 import { articles } from '@/content/learn';
+import { useCourse } from '@/state/course';
 import { useInstrument } from '@/state/instrument';
 import { InstrumentToggle } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
 
-const shortcuts: { icon: string; label: string; href: Href }[] = [
-  { icon: '🎸', label: '내 기타 노트', href: '/my' },
-  { icon: '🎵', label: '튜너', href: '/tuner' },
-  { icon: '🎯', label: '인토네이션', href: '/intonation' },
-  { icon: '✅', label: '1분 점검', href: '/check' },
-  { icon: '🔎', label: '내 기타 알아보기', href: '/identify' },
-  { icon: '📚', label: '용어 사전', href: '/glossary' },
-  { icon: '🧠', label: '용어 퀴즈', href: '/quiz' },
-  { icon: '🛒', label: '중고 체크', href: '/learn/used-guitar' },
-  { icon: '💧', label: '습도 관리', href: '/care' },
-  { icon: '🧰', label: '공구 모음', href: '/tools' },
-  { icon: '🏭', label: '공장 수치', href: '/specs' },
-  { icon: '🌟', label: '아티스트', href: '/artists' },
+type Shortcut = { icon: string; label: string; href: Href };
+
+const groups: { title: string; items: Shortcut[] }[] = [
+  {
+    title: '내 기타',
+    items: [
+      { icon: '🎸', label: '내 기타 노트', href: '/my' },
+      { icon: '🗺️', label: '셋업 순서', href: '/setup' },
+      { icon: '🔎', label: '내 기타 알아보기', href: '/identify' },
+    ],
+  },
+  {
+    title: '도구',
+    items: [
+      { icon: '🎵', label: '튜너', href: '/tuner' },
+      { icon: '🎯', label: '인토네이션', href: '/intonation' },
+      { icon: '📏', label: '사진으로 재기', href: '/measure' },
+      { icon: '🧮', label: '줄 장력', href: '/string-calc' },
+      { icon: '🌙', label: '무대 모드', href: '/stage' },
+      { icon: '✅', label: '1분 점검', href: '/check' },
+    ],
+  },
+  {
+    title: '알아 두기',
+    items: [
+      { icon: '📚', label: '용어 사전', href: '/glossary' },
+      { icon: '🛒', label: '중고 체크', href: '/learn/used-guitar' },
+      { icon: '💧', label: '습도 관리', href: '/care' },
+      { icon: '🧰', label: '공구 모음', href: '/tools' },
+      { icon: '🏭', label: '공장 수치', href: '/specs' },
+      { icon: '🌟', label: '아티스트', href: '/artists' },
+    ],
+  },
 ];
+
+function CourseCard() {
+  const p = usePalette();
+  const done = useCourse();
+  const next = course.findIndex((_, i) => !done.includes(i));
+  return (
+    <Pressable onPress={() => router.push('/course')} style={[styles.learn, { backgroundColor: p.card, borderColor: p.accent }]}>
+      <Text style={[styles.searchText, { color: p.text }]}>{`🗓️  초보 30일 코스 · ${done.length}/30`}</Text>
+      <Text style={[styles.searchSub, { color: p.muted }]}>
+        {next === -1 ? '30일을 모두 끝냈어요!' : `${next + 1}일 차: ${course[next].title}`}
+      </Text>
+    </Pressable>
+  );
+}
 
 export default function Home() {
   const p = usePalette();
@@ -43,17 +79,24 @@ export default function Home() {
 
       <InstrumentToggle />
 
-      <View style={styles.shortcuts}>
-        {shortcuts.map((s) => (
-          <Pressable
-            key={s.label}
-            onPress={() => router.push(s.href)}
-            style={[styles.shortcut, { backgroundColor: p.card, borderColor: p.border }]}>
-            <Text style={styles.shortcutIcon}>{s.icon}</Text>
-            <Text style={[styles.shortcutLabel, { color: p.text }]}>{s.label}</Text>
-          </Pressable>
-        ))}
-      </View>
+      <CourseCard />
+
+      {groups.map((g) => (
+        <View key={g.title} style={{ gap: 8 }}>
+          <Text style={[styles.groupTitle, { color: p.muted }]}>{g.title}</Text>
+          <View style={styles.shortcuts}>
+            {g.items.map((s) => (
+              <Pressable
+                key={s.label}
+                onPress={() => router.push(s.href)}
+                style={[styles.shortcut, { backgroundColor: p.card, borderColor: p.border }]}>
+                <Text style={styles.shortcutIcon}>{s.icon}</Text>
+                <Text style={[styles.shortcutLabel, { color: p.text }]}>{s.label}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      ))}
 
       {articles.length ? (
       <Pressable
@@ -94,6 +137,7 @@ const styles = StyleSheet.create({
   page: { padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
   learn: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 4 },
+  groupTitle: { fontSize: 13, fontWeight: '800' },
   shortcuts: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   shortcut: { flexBasis: '30%', flexGrow: 1, borderWidth: 1, borderRadius: 14, paddingVertical: 14, alignItems: 'center', gap: 4 },
   shortcutIcon: { fontSize: 22 },

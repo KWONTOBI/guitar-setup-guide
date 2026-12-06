@@ -119,6 +119,7 @@ export default function GuideOverview() {
         {guide.videos?.length ? (
           <>
             <H2>참고 영상</H2>
+            <Text style={{ color: p.muted, fontSize: 13 }}>📶 영상만 인터넷이 필요해요. 위의 설명과 단계별 가이드는 인터넷 없이도 볼 수 있어요.</Text>
             {guide.videos.map((v) => (
               <VideoCard key={v.youtubeId} v={v} />
             ))}

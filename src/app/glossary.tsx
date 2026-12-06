@@ -27,10 +27,6 @@ export default function Glossary() {
         accessibilityLabel="용어 검색"
         clearButtonMode="while-editing"
       />
-      <Pressable onPress={() => router.push('/quiz')} style={[styles.quiz, { borderColor: p.accent, backgroundColor: p.card }]}>
-        <Text style={{ color: p.accent, fontWeight: '800', fontSize: 16 }}>🧠 용어 퀴즈 풀기</Text>
-        <Text style={{ color: p.muted, fontSize: 13 }}>10문제, 1분이면 끝나요</Text>
-      </Pressable>
 
       {termGroups.map((g) => {
         const list = shown.filter((t) => t.group === g);
@@ -66,7 +62,6 @@ export default function Glossary() {
 const styles = StyleSheet.create({
   page: { padding: 16, gap: 12, paddingBottom: 48 },
   search: { borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16 },
-  quiz: { borderWidth: 1.5, borderRadius: 14, padding: 14, gap: 2 },
   card: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 4 },
   term: { fontSize: 16, fontWeight: '800' },
   aka: { fontSize: 13, fontWeight: '400' },

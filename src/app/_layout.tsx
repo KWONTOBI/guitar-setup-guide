@@ -30,7 +30,6 @@ export default function RootLayout() {
         <Stack.Screen name="intonation" options={{ title: '인토네이션 도우미' }} />
         <Stack.Screen name="check" options={{ title: '연주 전 1분 점검' }} />
         <Stack.Screen name="glossary" options={{ title: '용어 사전' }} />
-        <Stack.Screen name="quiz" options={{ title: '용어 퀴즈' }} />
         <Stack.Screen name="identify" options={{ title: '내 기타 알아보기' }} />
         <Stack.Screen name="care" options={{ title: '습도 관리' }} />
         <Stack.Screen name="learn/index" options={{ title: '기초 지식' }} />
@@ -39,6 +38,12 @@ export default function RootLayout() {
         <Stack.Screen name="my/[id]" options={{ title: '' }} />
         <Stack.Screen name="my/edit" options={{ title: '기타 추가' }} />
         <Stack.Screen name="my/log" options={{ title: '셋업 노트' }} />
+        <Stack.Screen name="my/shop" options={{ title: '수리점 방문 메모' }} />
+        <Stack.Screen name="setup" options={{ title: '셋업 순서 도우미' }} />
+        <Stack.Screen name="course" options={{ title: '초보 30일 코스' }} />
+        <Stack.Screen name="measure" options={{ title: '사진으로 재기' }} />
+        <Stack.Screen name="string-calc" options={{ title: '줄 장력 계산기' }} />
+        <Stack.Screen name="stage" options={{ title: '무대 모드', headerShown: false }} />
       </Stack>
       </GarageProvider>
     </InstrumentProvider>

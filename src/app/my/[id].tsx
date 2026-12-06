@@ -1,10 +1,13 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+
 
 import { getGuide, instrumentLabel } from '@/content';
 import { humidityStatus } from '@/content/humidity';
 import { compare, specById, targetsOf, type Target } from '@/content/targets';
-import { daysSince, historyOf, lastRestring, trussText, useGarage, type Measurement } from '@/state/garage';
+
+import { daysSince, historyOf, lastRestring, newId, today, trussText, useGarage, type Measurement, type MyInstrument } from '@/state/garage';
 import { nextRestring } from '@/state/restring';
 import { Callout } from '@/ui/callout';
 import { ClipList } from '@/ui/clips';
@@ -100,6 +103,62 @@ function Record({ m, prev }: { m: Measurement; prev?: Measurement }) {
   );
 }
 
+/** 다음에 할 일 목록 */
+function Todos({ inst }: { inst: MyInstrument }) {
+  const p = usePalette();
+  const { saveInstrument } = useGarage();
+  const [text, setText] = useState('');
+  const todos = inst.todos ?? [];
+  const set = (t: MyInstrument['todos']) => saveInstrument({ ...inst, todos: t });
+  const add = () => {
+    const v = text.trim();
+    if (!v) return;
+    set([...todos, { id: newId(), text: v, date: today() }]);
+    setText('');
+  };
+  const open = todos.filter((t) => !t.done);
+  const done = todos.filter((t) => t.done);
+  return (
+    <Card>
+      {open.length ? null : <Text style={[styles.small, { color: p.muted }]}>할 일이 없어요. 셋업 노트의 ‘다음에 할 일’에 적으면 여기에 모여요.</Text>}
+      {[...open, ...done].map((t) => (
+        <Pressable
+          key={t.id}
+          onPress={() => set(todos.map((x) => (x.id === t.id ? { ...x, done: !x.done } : x)))}
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: !!t.done }}
+          style={styles.todo}>
+          <View style={[styles.box, { borderColor: t.done ? p.tipText : p.border, backgroundColor: t.done ? p.tipText : 'transparent' }]}>
+            {t.done ? <Text style={{ color: p.card, fontWeight: '900', fontSize: 12 }}>✓</Text> : null}
+          </View>
+          <Text style={{ flex: 1, fontSize: 15, color: t.done ? p.muted : p.text, textDecorationLine: t.done ? 'line-through' : 'none' }}>{t.text}</Text>
+          <Text style={{ color: p.muted, fontSize: 12 }}>{t.date.slice(5)}</Text>
+        </Pressable>
+      ))}
+      <View style={[styles.addRow, { borderColor: p.border }]}>
+        <TextInput
+          value={text}
+          onChangeText={setText}
+          onSubmitEditing={add}
+          placeholder="할 일 추가"
+          placeholderTextColor={p.muted}
+          style={{ flex: 1, minWidth: 0, color: p.text, fontSize: 15, paddingVertical: 8 }}
+          accessibilityLabel="할 일 추가"
+          returnKeyType="done"
+        />
+        <Pressable onPress={add}>
+          <Text style={{ color: p.accent, fontWeight: '800' }}>추가</Text>
+        </Pressable>
+      </View>
+      {done.length ? (
+        <Pressable onPress={() => set(open)}>
+          <Text style={{ color: p.muted, fontSize: 13 }}>{`끝낸 일 ${done.length}개 지우기`}</Text>
+        </Pressable>
+      ) : null}
+    </Card>
+  );
+}
+
 /** 내 악기 한 대: 정보, 기준과 비교, 측정 기록 */
 export default function InstrumentDetail() {
   const p = usePalette();
@@ -179,6 +238,10 @@ export default function InstrumentDetail() {
             <Text style={{ color: p.accent, fontWeight: '700' }}>정보 수정</Text>
           </Pressable>
         </Card>
+
+        <H2>다음에 할 일</H2>
+        <Todos inst={inst} />
+        <Button kind="secondary" label="🧾 수리점에 보여 줄 메모 만들기" onPress={() => router.push({ pathname: '/my/shop', params: { id: inst.id } })} />
 
         <H2>지금 상태</H2>
         <Card>
@@ -275,4 +338,7 @@ const styles = StyleSheet.create({
   record: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 4 },
   recordHead: { flexDirection: 'row', gap: 14, alignItems: 'center', marginBottom: 2 },
   date: { fontSize: 16, fontWeight: '800', flex: 1 },
+  todo: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
+  box: { width: 20, height: 20, borderRadius: 6, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  addRow: { flexDirection: 'row', alignItems: 'center', gap: 10, borderTopWidth: 1, marginTop: 4, paddingTop: 4 },
 });
