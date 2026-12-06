@@ -23,12 +23,19 @@ function restringOptions(choice: 'bridge' | 'tuner', kind: Instrument) {
 export default function EditInstrument() {
   const p = usePalette();
   // thenLog: 기록 화면에서 악기 추가로 넘어온 경우, 저장 후 기록 화면으로 돌아감
-  const { id, thenLog, work } = useLocalSearchParams<{ id?: string; thenLog?: string; work?: string }>();
+  const { id, thenLog, work, kind, bridge, memo } = useLocalSearchParams<{ id?: string; thenLog?: string; work?: string; kind?: string; bridge?: string; memo?: string }>();
   const { instruments, measurements, saveInstrument, removeInstrument } = useGarage();
   const existing = instruments.find((i) => i.id === id);
 
   const [f, setF] = useState<MyInstrument>(
-    existing ?? { id: newId(), name: '', kind: 'electric-guitar', createdAt: new Date().toISOString() },
+    existing ?? {
+      id: newId(),
+      name: '',
+      kind: kind === 'bass' ? 'bass' : 'electric-guitar',
+      bridge: bridge || undefined,
+      memo: memo || undefined,
+      createdAt: new Date().toISOString(),
+    },
   );
   const [pickSpec, setPickSpec] = useState(false);
   const set = (patch: Partial<MyInstrument>) => setF({ ...f, ...patch });

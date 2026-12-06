@@ -12,6 +12,10 @@ const shortcuts: { icon: string; label: string; href: Href }[] = [
   { icon: '🎵', label: '튜너', href: '/tuner' },
   { icon: '🎯', label: '인토네이션', href: '/intonation' },
   { icon: '✅', label: '1분 점검', href: '/check' },
+  { icon: '🔎', label: '내 기타 알아보기', href: '/identify' },
+  { icon: '📚', label: '용어 사전', href: '/glossary' },
+  { icon: '🧠', label: '용어 퀴즈', href: '/quiz' },
+  { icon: '🛒', label: '중고 체크', href: '/learn/used-guitar' },
   { icon: '💧', label: '습도 관리', href: '/care' },
   { icon: '🧰', label: '공구 모음', href: '/tools' },
   { icon: '🏭', label: '공장 수치', href: '/specs' },
@@ -56,7 +60,7 @@ export default function Home() {
         onPress={() => router.push('/learn')}
         style={[styles.learn, { backgroundColor: p.card, borderColor: p.border }]}>
         <Text style={[styles.searchText, { color: p.text }]}>📖  기초 지식</Text>
-        <Text style={[styles.searchSub, { color: p.muted }]}>기타 형태 · 스케일 · 픽업 · 포텐 · 셀렉터 · 널리 퍼진 속설</Text>
+        <Text style={[styles.searchSub, { color: p.muted }]}>모델 이야기 · 줄 고르기 · 픽업 · 포텐 · 셀렉터 · 실수 모음 · 중고 구매 · 이동 · 속설</Text>
       </Pressable>
       ) : null}
 

@@ -29,6 +29,9 @@ export default function RootLayout() {
         <Stack.Screen name="tuner" options={{ title: '튜너' }} />
         <Stack.Screen name="intonation" options={{ title: '인토네이션 도우미' }} />
         <Stack.Screen name="check" options={{ title: '연주 전 1분 점검' }} />
+        <Stack.Screen name="glossary" options={{ title: '용어 사전' }} />
+        <Stack.Screen name="quiz" options={{ title: '용어 퀴즈' }} />
+        <Stack.Screen name="identify" options={{ title: '내 기타 알아보기' }} />
         <Stack.Screen name="care" options={{ title: '습도 관리' }} />
         <Stack.Screen name="learn/index" options={{ title: '기초 지식' }} />
         <Stack.Screen name="learn/[id]" options={{ title: '' }} />

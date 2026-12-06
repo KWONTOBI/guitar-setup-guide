@@ -12,6 +12,8 @@ export interface Symptom {
   /** 짧은 안내 */
   hint?: string;
   only?: Instrument;
+  /** 앱 안의 도구나 글로 바로 가기 */
+  link?: { label: string; href: '/intonation' | '/tuner' | '/care' | '/check' | '/tools' | `/learn/${string}` };
 }
 
 export const symptoms: Symptom[] = [
@@ -136,6 +138,7 @@ export const symptoms: Symptom[] = [
     group: '튜닝·음정',
     guides: ['intonation', 'restring'],
     hint: '헌 줄은 인토네이션이 맞지 않아요. 새 줄로 먼저 바꾸세요.',
+    link: { label: '🎯 인토네이션 도우미', href: '/intonation' },
   },
   {
     id: 'crackle-cable',
@@ -172,6 +175,89 @@ export const symptoms: Symptom[] = [
     keywords: ['픽업 높이', '밸런스', '음량'],
     group: '전기·잡음',
     guides: ['pickup-height'],
+  },
+  {
+    id: 'no-sound',
+    title: '기타에서 아무 소리도 안 나요',
+    keywords: ['무음', '소리 안남', '먹통', '앰프'],
+    group: '전기·잡음',
+    guides: ['noise', 'soldering', 'electronics'],
+    hint: '기타 볼륨 노브, 앰프 볼륨과 입력 단자, 케이블을 먼저 확인하세요. 다른 케이블로 바꿔 보면 원인이 금방 갈려요. 액티브 픽업이라면 배터리부터 바꿔 보세요.',
+  },
+  {
+    id: 'battery',
+    title: '소리가 작아지고 찌그러져요 (액티브 픽업·베이스)',
+    keywords: ['배터리', '액티브', '9V', '찌그러짐'],
+    group: '전기·잡음',
+    guides: ['noise', 'electronics'],
+    hint: '배터리가 약해지면 이렇게 돼요. 새 9V 배터리로 바꿔 보세요. 케이블을 꽂아 두면 배터리가 계속 닳으니 안 칠 때는 뽑아 두세요.',
+  },
+  {
+    id: 'selector-crackle',
+    title: '셀렉터를 바꿀 때 "탁탁" 하거나 소리가 끊겨요',
+    keywords: ['셀렉터', '스위치', '탁탁', '끊김', '토글'],
+    group: '전기·잡음',
+    guides: ['noise', 'electronics'],
+    hint: '스위치 접점에 먼지가 끼면 그래요. 스위치를 여러 번 빠르게 바꿔 보고, 그래도 그러면 접점 부활제를 쓰세요.',
+  },
+  {
+    id: 'dull',
+    title: '소리가 먹먹하고 금방 사라져요',
+    keywords: ['먹먹', '둔함', '서스테인', '고음 없음'],
+    group: '떨림·소리',
+    guides: ['restring', 'pickup-height'],
+    hint: '가장 흔한 원인은 오래된 줄이에요. 픽업이 줄에 너무 가까워도 서스테인이 줄어요.',
+    link: { label: '🧵 줄 고르기와 교체 시기', href: '/learn/strings' },
+  },
+  {
+    id: 'string-break',
+    title: '줄이 자꾸 같은 자리에서 끊어져요',
+    keywords: ['줄 끊어짐', '끊김', '새들', '너트'],
+    group: '튜닝·음정',
+    guides: ['restring', 'nut-check', 'nut-work'],
+    hint: '끊어진 자리를 보세요. 브릿지 쪽이면 새들의 날카로운 모서리를, 헤드 쪽이면 너트 홈이나 줄감개 감은 방법을 의심해요.',
+  },
+  {
+    id: 'chords-off',
+    title: '튜닝은 맞는데 코드를 잡으면 음이 어색해요',
+    keywords: ['코드', '음정', '1프렛', '너트 높이', '샵'],
+    group: '튜닝·음정',
+    guides: ['intonation', 'nut-check', 'action'],
+    hint: '낮은 프렛 코드만 어색하면 너트가 높아 누를 때 음이 올라가는 경우가 많아요. 줄 높이가 높아도 누를 때 음이 올라가요.',
+  },
+  {
+    id: 'string-slip',
+    title: '1번이나 6번 줄이 지판 밖으로 미끄러져요',
+    keywords: ['줄 빠짐', '지판 끝', '미끄러짐'],
+    group: '연주감',
+    guides: ['nut-work', 'fret-ends', 'neck-issues'],
+    hint: '너트 홈 위치가 바깥쪽이거나 프렛 끝을 너무 많이 깎은 경우가 많아요. 넥이 바디에서 비뚤게 붙어도 그래요.',
+  },
+  {
+    id: 'dry-board',
+    title: '지판이 하얗게 말라 보이고 프렛 끝이 튀어나왔어요',
+    keywords: ['건조', '지판', '겨울', '프렛 끝', '갈라짐'],
+    group: '하드웨어·외관',
+    guides: ['clean', 'fret-ends'],
+    hint: '공기가 마른 계절에 흔해요. 먼저 습도를 45~55%로 맞추세요.',
+    link: { label: '💧 습도 관리', href: '/care' },
+  },
+  {
+    id: 'tuner-loose',
+    title: '줄감개가 흔들리거나 헛돌아요',
+    keywords: ['줄감개', '페그', '헐거움', '헛돎'],
+    group: '하드웨어·외관',
+    guides: ['inspect', 'screw-holes'],
+    hint: '헤드 앞쪽 너트(육각)와 뒤쪽 작은 나사를 살짝 조여 보세요. 너무 세게 조이면 도장이 갈라질 수 있어요.',
+  },
+  {
+    id: 'floyd-fine',
+    title: '플로이드 미세 조율 나사가 끝까지 돌아갔어요',
+    keywords: ['플로이드', '파인튜너', '미세조율', '락킹'],
+    group: '튜닝·음정',
+    guides: ['floyd-restring', 'trem-springs'],
+    hint: '미세 조율 나사를 모두 가운데로 돌려 놓고, 너트 잠금을 풀어 줄감개로 다시 맞춘 뒤 잠그세요.',
+    only: 'electric-guitar',
   },
   {
     id: 'strap',

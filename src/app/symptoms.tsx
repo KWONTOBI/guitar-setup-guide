@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -16,6 +16,11 @@ function SymptomCard({ s }: { s: Symptom }) {
     <View style={[styles.card, { backgroundColor: p.card, borderColor: p.border }]}>
       <Text style={[styles.title, { color: p.text }]}>{s.title}</Text>
       {s.hint ? <Text style={[styles.hint, { color: p.muted }]}>{s.hint}</Text> : null}
+      {s.link ? (
+        <Pressable onPress={() => router.push(s.link!.href as Href)}>
+          <Text style={{ color: p.accent, fontWeight: '700', fontSize: 14 }}>{`${s.link.label} →`}</Text>
+        </Pressable>
+      ) : null}
       <Text style={[styles.order, { color: p.muted }]}>이 순서로 확인해 보세요</Text>
       {list.map((g, i) =>
         g ? (

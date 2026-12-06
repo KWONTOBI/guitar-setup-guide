@@ -1,3 +1,4 @@
+import { mistakes, strings, travel, used } from './beginner';
 // 기초 지식 글 목록
 import type { Article } from '@/types/learn';
 
@@ -626,7 +627,7 @@ const myths: Article = {
   ],
 };
 
-export const articles: Article[] = [shapes, models, scale, pots, selectors, pickups, myths];
+export const articles: Article[] = [shapes, models, scale, strings, pots, selectors, pickups, mistakes, used, travel, myths];
 
 export function getArticle(id: string): Article | undefined {
   return articles.find((a) => a.id === id);
