@@ -119,7 +119,7 @@ export default function Specs() {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <Text style={[styles.intro, { color: p.muted }]}>
-        제조사가 공개한 공장 출고 셋업 값입니다. 내 셋업의 “출발점”으로 쓰세요. 브랜드마다 재는 프렛 위치가 다르니 꼭 함께 보세요.
+        제조사가 공개한 출고 시 세팅 값입니다. 내 셋업의 “출발점”으로 쓰세요. 브랜드마다 재는 프렛 위치가 다르니 꼭 함께 보세요.
       </Text>
       <InstrumentToggle />
       <Callout kind="caution">

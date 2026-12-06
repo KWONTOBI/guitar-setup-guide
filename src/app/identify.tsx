@@ -74,7 +74,7 @@ export default function Identify() {
             label="이 기타를 내 기타 노트에 등록"
             onPress={() => router.push({ pathname: '/my/edit', params: { kind: f.instrument, bridge: f.bridge ?? '', memo: f.name } })}
           />
-          <Button kind="secondary" label="브랜드별 공장 출고 수치 보기" onPress={() => router.push('/specs')} />
+          <Button kind="secondary" label="브랜드별 출고 세팅 스펙 보기" onPress={() => router.push('/specs')} />
         </>
       ) : null}
     </ScrollView>

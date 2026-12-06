@@ -67,7 +67,7 @@ export default function EditInstrument() {
         <Field label="브랜드" value={f.brand ?? ''} onChange={(v) => set({ brand: v })} placeholder="예: Fender" />
         <Field label="모델" value={f.model ?? ''} onChange={(v) => set({ model: v })} placeholder="예: Player Stratocaster" />
 
-        <Text style={[styles.label, { color: p.text }]}>공장 출고 수치와 연결 (선택)</Text>
+        <Text style={[styles.label, { color: p.text }]}>출고 세팅 스펙와 연결 (선택)</Text>
         <Pressable
           onPress={() => setPickSpec(!pickSpec)}
           style={[styles.picker, { borderColor: p.border, backgroundColor: p.card }]}>

@@ -58,7 +58,7 @@ export default function MyInstruments() {
         <View style={[styles.empty, { borderColor: p.border }]}>
           <Text style={[styles.emptyTitle, { color: p.text }]}>등록된 기타가 없어요</Text>
           <Text style={[styles.sub, { color: p.muted }]}>
-            브랜드·모델을 공장 출고 수치와 연결해 두면, 잰 값이 기준과 얼마나 다른지 바로 알려 드려요.
+            브랜드·모델을 출고 세팅 스펙와 연결해 두면, 잰 값이 기준과 얼마나 다른지 바로 알려 드려요.
           </Text>
         </View>
       ) : null}

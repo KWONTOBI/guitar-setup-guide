@@ -34,6 +34,13 @@ function ToolList({ m }: { m: ToolMap }) {
   );
 }
 
+/** 을/를: 괄호를 뺀 마지막 글자에 받침이 있으면 '을' */
+function objectParticle(word: string) {
+  const c = word.replace(/\([^)]*\)\s*$/, '').trim().slice(-1).charCodeAt(0);
+  if (c < 0xac00 || c > 0xd7a3) return '을(를)';
+  return (c - 0xac00) % 28 ? '을' : '를';
+}
+
 /** 아직 없는 공구를 어떤 순서로 사면 가이드를 가장 많이 할 수 있는지 */
 function BuyOrder() {
   const p = usePalette();
@@ -56,7 +63,7 @@ function BuyOrder() {
         {order.map((o, i) => (
           <View key={o.tools.join()} style={styles.row}>
             <Text style={[styles.name, { color: p.text }]}>{`${i + 1}. ${o.tools.join(', ')}`}</Text>
-            <Text style={[styles.used, { color: p.tipText, marginLeft: 0 }]}>{`→ 할 수 있게 돼요: ${o.unlocks.join(', ')}`}</Text>
+            <Text style={[styles.used, { color: p.tipText, marginLeft: 0 }]}>{`→ ${o.unlocks.join(', ')}${objectParticle(o.unlocks[o.unlocks.length - 1])} 할 수 있게 돼요`}</Text>
           </View>
         ))}
       </Card>

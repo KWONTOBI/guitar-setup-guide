@@ -251,10 +251,10 @@ export default function InstrumentDetail() {
           <TargetRow label="줄 높이 · 고음" value={last?.actionTreble} t={t.actionTreble} fret={last?.actionFret} />
           {spec ? (
             <Text style={[styles.small, { color: p.muted }]}>
-              기준: {spec.brand} 공장 출고 수치{spec.needsCheck ? ' (확인 필요 표시가 있는 값)' : ''}
+              기준: {spec.brand} 출고 세팅 스펙{spec.needsCheck ? ' (확인 필요 표시가 있는 값)' : ''}
             </Text>
           ) : (
-            <Text style={[styles.small, { color: p.muted }]}>공장 출고 수치와 연결하면 기준과 비교해 드려요.</Text>
+            <Text style={[styles.small, { color: p.muted }]}>출고 세팅 스펙와 연결하면 기준과 비교해 드려요.</Text>
           )}
         </Card>
 
