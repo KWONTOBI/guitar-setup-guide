@@ -816,6 +816,343 @@ function ScaleLength({ k }: { k: Ink }) {
   );
 }
 
+const COPPER = '#C77B30';
+
+/** 사인파 경로 */
+function wave(x: number, y: number, w: number, amp: number, cycles: number, flip = false) {
+  const pts = Array.from({ length: 41 }, (_, i) => {
+    const t = i / 40;
+    return `${i ? 'L' : 'M'}${(x + t * w).toFixed(1)} ${(y + (flip ? 1 : -1) * amp * Math.sin(t * cycles * 2 * Math.PI)).toFixed(1)}`;
+  });
+  return pts.join(' ');
+}
+
+/** 코일 감은 보빈 (옆모습) */
+function Bobbin({ k, x, w, top = 60, bottom = 118, poles }: { k: Ink; x: number; w: number; top?: number; bottom?: number; poles: { x: number; h: number; screw?: boolean }[] }) {
+  return (
+    <G>
+      <Rect x={x + 6} y={top + 6} width={w - 12} height={bottom - top - 12} fill={COPPER} opacity={0.85} />
+      {Array.from({ length: Math.floor((bottom - top - 12) / 7) }, (_, i) => (
+        <Line key={i} x1={x + 6} y1={top + 10 + i * 7} x2={x + w - 6} y2={top + 10 + i * 7} stroke={k.line} strokeWidth={0.5} opacity={0.35} />
+      ))}
+      <Rect x={x} y={top} width={w} height={6} fill={k.line} />
+      <Rect x={x} y={bottom - 6} width={w} height={6} fill={k.line} />
+      {poles.map((pl) => (
+        <G key={pl.x}>
+          <Rect x={pl.x - 2.5} y={top - pl.h} width={5} height={bottom - top + pl.h} fill={k.metal} stroke={k.line} strokeWidth={0.5} />
+          {pl.screw ? <Rect x={pl.x - 4.5} y={top - pl.h - 3} width={9} height={3} rx={1} fill={k.metal} stroke={k.line} strokeWidth={0.5} /> : null}
+        </G>
+      ))}
+    </G>
+  );
+}
+
+/** 싱글코일: 위에서 본 모습과 옆에서 본 모습 */
+function PickupSingleViews({ k }: { k: Ink }) {
+  const xs = [38, 56, 74, 92, 110, 128];
+  const stagger = [4, 6, 8, 8, 6, 2];
+  return (
+    <G>
+      <Label x={83} y={24} color={k.text} bold>위에서 본 모습</Label>
+      <Rect x={18} y={60} width={130} height={40} rx={20} fill={k.line} opacity={0.12} stroke={k.line} strokeWidth={1.2} />
+      {xs.map((x) => (
+        <Circle key={x} cx={x} cy={80} r={5} fill={k.metal} stroke={k.line} strokeWidth={0.8} />
+      ))}
+      <Circle cx={26} cy={80} r={2} fill={k.line} />
+      <Circle cx={140} cy={80} r={2} fill={k.line} />
+      <Label x={83} y={120} color={k.text} size={10}>줄 하나마다 자석 폴피스 하나</Label>
+      <Label x={83} y={134} color={k.text} size={9}>양 끝 작은 구멍: 높이 조절 나사</Label>
+      <Line x1={166} y1={36} x2={166} y2={150} stroke={k.line} strokeDasharray="3 3" opacity={0.4} />
+      <Label x={243} y={24} color={k.text} bold>옆에서 본 모습</Label>
+      <Bobbin k={k} x={184} w={118} poles={xs.map((x, i) => ({ x: x + 166, h: stagger[i] }))} />
+      <Label x={243} y={138} color={k.text} size={9}>구리선을 수천 바퀴 감음</Label>
+      <Label x={243} y={151} color={k.text} size={9}>폴피스 높이는 줄마다 다르기도</Label>
+      <Label x={160} y={174} color={k.accent} size={10} bold>자석 막대 자체가 폴피스 · 코일은 그 둘레에 감김</Label>
+    </G>
+  );
+}
+
+/** 험버커: 위에서 본 모습과 옆(끝)에서 본 모습 */
+function PickupHumbuckerViews({ k }: { k: Ink }) {
+  const xs = [36, 54, 72, 90, 108, 126];
+  return (
+    <G>
+      <Label x={81} y={22} color={k.text} bold>위에서 본 모습</Label>
+      <Rect x={14} y={42} width={134} height={84} rx={6} fill={k.line} opacity={0.08} stroke={k.line} strokeWidth={1.2} />
+      <Rect x={20} y={48} width={122} height={34} rx={14} fill="none" stroke={k.line} strokeWidth={1} />
+      <Rect x={20} y={86} width={122} height={34} rx={14} fill="none" stroke={k.line} strokeWidth={1} />
+      {xs.map((x) => (
+        <G key={x}>
+          <Circle cx={x} cy={65} r={5} fill={k.metal} stroke={k.line} strokeWidth={0.8} />
+          <Line x1={x - 3.5} y1={65} x2={x + 3.5} y2={65} stroke={k.line} strokeWidth={1.2} />
+          <Circle cx={x} cy={103} r={5} fill={k.metal} stroke={k.line} strokeWidth={0.8} />
+        </G>
+      ))}
+      <Label x={81} y={142} color={k.text} size={9}>위: 나사 폴피스 · 아래: 슬러그</Label>
+      <Line x1={162} y1={36} x2={162} y2={150} stroke={k.line} strokeDasharray="3 3" opacity={0.4} />
+      <Label x={243} y={22} color={k.text} bold>끝에서 본 모습</Label>
+      <Bobbin k={k} x={182} w={54} top={46} bottom={108} poles={[{ x: 209, h: 6, screw: true }]} />
+      <Bobbin k={k} x={248} w={54} top={46} bottom={108} poles={[{ x: 275, h: 2 }]} />
+      <Rect x={204} y={110} width={76} height={10} fill={k.metal} stroke={k.line} strokeWidth={0.6} />
+      <Label x={223} y={118} color={k.bad} size={8} bold>N</Label>
+      <Label x={262} y={118} color={k.accent} size={8} bold>S</Label>
+      <Rect x={178} y={122} width={128} height={4} fill={k.line} />
+      <Label x={243} y={140} color={k.text} size={9}>막대 자석 → 두 코일 극이 반대</Label>
+      <Label x={160} y={170} color={k.accent} size={10} bold>코일 두 개 · 반대 방향으로 감고 · 반대 극</Label>
+    </G>
+  );
+}
+
+/** 잡음이 지워지는 원리 */
+function HumCancel({ k }: { k: Ink }) {
+  const rows = [
+    { y: 52, label: '코일 1' },
+    { y: 92, label: '코일 2' },
+  ];
+  return (
+    <G>
+      <Label x={130} y={22} color={k.text} bold>줄 소리</Label>
+      <Label x={250} y={22} color={k.text} bold>잡음(험)</Label>
+      {rows.map((r) => (
+        <G key={r.label}>
+          <Label x={34} y={r.y + 4} color={k.text} size={10} bold>{r.label}</Label>
+          <Path d={wave(80, r.y, 100, 10, 2)} stroke={k.accent} strokeWidth={2} fill="none" />
+          <Path d={wave(200, r.y, 100, 10, 2, r.label === '코일 2')} stroke={k.bad} strokeWidth={2} fill="none" />
+        </G>
+      ))}
+      <Line x1={70} y1={114} x2={310} y2={114} stroke={k.line} strokeWidth={1} />
+      <Label x={34} y={146} color={k.text} size={10} bold>합치면</Label>
+      <Path d={wave(80, 142, 100, 20, 2)} stroke={k.accent} strokeWidth={2.4} fill="none" />
+      <Line x1={200} y1={142} x2={300} y2={142} stroke={k.bad} strokeWidth={2.4} />
+      <Label x={130} y={176} color={k.good} size={10} bold>더해져 커짐</Label>
+      <Label x={250} y={176} color={k.good} size={10} bold>서로 지워짐</Label>
+    </G>
+  );
+}
+
+/** 싱글코일 크기의 잡음 없는 픽업 두 가지 */
+function PickupStackedRail({ k }: { k: Ink }) {
+  return (
+    <G>
+      <Label x={80} y={20} color={k.text} bold>스택형 (옆에서 본 모습)</Label>
+      <Rect x={30} y={40} width={100} height={6} fill={k.line} />
+      <Rect x={36} y={46} width={88} height={34} fill={COPPER} opacity={0.85} />
+      <Rect x={30} y={80} width={100} height={6} fill={k.line} />
+      <Rect x={36} y={86} width={88} height={34} fill={COPPER} opacity={0.55} />
+      <Rect x={30} y={120} width={100} height={6} fill={k.line} />
+      {[48, 64, 80, 96, 112].map((x) => (
+        <Rect key={x} x={x - 2.5} y={34} width={5} height={52} fill={k.metal} stroke={k.line} strokeWidth={0.5} />
+      ))}
+      <Label x={136} y={66} color={k.text} size={9} anchor="start">위 코일</Label>
+      <Label x={136} y={78} color={k.text} size={9} anchor="start">줄+잡음</Label>
+      <Label x={136} y={104} color={k.text} size={9} anchor="start">아래 코일</Label>
+      <Label x={136} y={116} color={k.text} size={9} anchor="start">잡음만(반대)</Label>
+      <Label x={80} y={146} color={k.text} size={9}>자석은 위 코일에만 → 줄 소리는</Label>
+      <Label x={80} y={158} color={k.text} size={9}>싱글코일처럼, 잡음은 상쇄</Label>
+      <Line x1={192} y1={30} x2={192} y2={160} stroke={k.line} strokeDasharray="3 3" opacity={0.4} />
+      <Label x={256} y={20} color={k.text} bold>레일형 (위에서 본 모습)</Label>
+      <Rect x={200} y={56} width={112} height={44} rx={22} fill={k.line} opacity={0.1} stroke={k.line} strokeWidth={1.2} />
+      <Rect x={214} y={67} width={84} height={7} rx={2} fill={k.metal} stroke={k.line} strokeWidth={0.6} />
+      <Rect x={214} y={82} width={84} height={7} rx={2} fill={k.metal} stroke={k.line} strokeWidth={0.6} />
+      <Label x={256} y={120} color={k.text} size={9}>가는 코일 두 개를 나란히</Label>
+      <Label x={256} y={132} color={k.text} size={9}>= 싱글 자리에 들어가는</Label>
+      <Label x={256} y={144} color={k.text} size={9}>작은 험버커</Label>
+      <Label x={160} y={176} color={k.accent} size={10} bold>둘 다 싱글코일 자리에 그대로 들어가요</Label>
+    </G>
+  );
+}
+
+/** 공진 피크: 주파수 응답 곡선 */
+function ResonantPeak({ k }: { k: Ink }) {
+  const x0 = 40;
+  const x1 = 300;
+  const y0 = 140;
+  const fx = (f: number) => x0 + ((Math.log10(f) - 2) / 2) * (x1 - x0); // 100Hz ~ 10kHz
+  const curve = (peak: number, height: number) =>
+    Array.from({ length: 60 }, (_, i) => {
+      const f = 100 * Math.pow(100, i / 59);
+      const r = f / peak;
+      const g = 1 / Math.sqrt((1 - r * r) ** 2 + (r / height) ** 2);
+      const db = 20 * Math.log10(g);
+      return `${i ? 'L' : 'M'}${fx(f).toFixed(1)} ${Math.min(y0, 100 - db * 3.2).toFixed(1)}`;
+    }).join(' ');
+  return (
+    <G>
+      <Line x1={x0} y1={30} x2={x0} y2={y0} stroke={k.line} strokeWidth={1} />
+      <Line x1={x0} y1={y0} x2={x1} y2={y0} stroke={k.line} strokeWidth={1} />
+      {[100, 1000, 10000].map((f) => (
+        <Label key={f} x={fx(f)} y={154} color={k.text} size={9}>{f >= 1000 ? `${f / 1000}kHz` : `${f}Hz`}</Label>
+      ))}
+      <Label x={36} y={26} color={k.text} size={9} anchor="start">소리 크기</Label>
+      <Label x={170} y={168} color={k.text} size={9}>낮은 소리 ← 주파수 → 높은 소리</Label>
+      <Path d={curve(4500, 3)} stroke={k.accent} strokeWidth={2.4} fill="none" />
+      <Path d={curve(2400, 2.4)} stroke={k.line} strokeWidth={2.4} fill="none" strokeDasharray="6 3" />
+      <Label x={fx(4500)} y={52} color={k.accent} size={10} bold>싱글코일</Label>
+      <Label x={fx(2400) - 6} y={64} color={k.text} size={10} bold>험버커</Label>
+      <Arrow x1={fx(4500) + 30} y1={40} x2={fx(2400) + 30} y2={40} color={k.bad} />
+      <Label x={fx(3300) + 34} y={30} color={k.bad} size={9}>감은 수↑·케이블 길이↑</Label>
+      <Label x={110} y={124} color={k.text} size={9}>피크 아래는 거의 평평</Label>
+    </G>
+  );
+}
+
+/** 여러 종류의 포트 (옆에서 본 모습) */
+function PotTypes({ k }: { k: Ink }) {
+  const body = (x: number, y: number) => <Rect x={x - 22} y={y} width={44} height={16} rx={3} fill={k.metal} stroke={k.line} strokeWidth={0.8} />;
+  const lugs = (x: number, y: number) =>
+    [-12, 0, 12].map((d) => <Rect key={d} x={x + d - 2} y={y} width={4} height={10} fill={k.metal} stroke={k.line} strokeWidth={0.5} />);
+  const panels = [
+    { x: 46, title: '듀얼 갱', sub: ['트랙 두 개를', '축 하나로 같이'] },
+    { x: 126, title: '동심(겹노브)', sub: ['축 두 개가 겹쳐', '노브도 두 층'] },
+    { x: 206, title: '푸시풀', sub: ['아래에 스위치', '당기면 바뀜'] },
+    { x: 282, title: '블렌드', sub: ['가운데 딸깍', '두 픽업 섞기'] },
+  ];
+  return (
+    <G>
+      {panels.map((pn) => (
+        <G key={pn.title}>
+          <Label x={pn.x} y={20} color={k.text} size={10} bold>{pn.title}</Label>
+          <Label x={pn.x} y={158} color={k.text} size={9}>{pn.sub[0]}</Label>
+          <Label x={pn.x} y={170} color={k.text} size={9}>{pn.sub[1]}</Label>
+        </G>
+      ))}
+      {/* 듀얼 갱 */}
+      <Rect x={43} y={34} width={6} height={36} fill={k.metal} stroke={k.line} strokeWidth={0.5} />
+      <Rect x={38} y={62} width={16} height={8} fill={k.metal} stroke={k.line} strokeWidth={0.5} />
+      {body(46, 70)}
+      {lugs(46, 86)}
+      {body(46, 100)}
+      {lugs(46, 116)}
+      {/* 동심 */}
+      <Rect x={114} y={28} width={24} height={10} rx={3} fill={k.line} opacity={0.85} />
+      <Rect x={110} y={44} width={32} height={10} rx={3} fill={k.line} opacity={0.6} />
+      <Rect x={124} y={38} width={4} height={32} fill={k.metal} stroke={k.line} strokeWidth={0.5} />
+      <Rect x={120} y={54} width={12} height={16} fill={k.metal} stroke={k.line} strokeWidth={0.5} />
+      {body(126, 70)}
+      {lugs(126, 86)}
+      {body(126, 100)}
+      {lugs(126, 116)}
+      {/* 푸시풀 */}
+      <Rect x={203} y={34} width={6} height={36} fill={k.metal} stroke={k.line} strokeWidth={0.5} />
+      <Arrow x1={222} y1={56} x2={222} y2={36} color={k.accent} />
+      {body(206, 70)}
+      {lugs(206, 86)}
+      <Rect x={190} y={98} width={32} height={20} rx={2} fill={k.line} opacity={0.7} />
+      {[-10, 0, 10].map((d) => (
+        <G key={d}>
+          <Rect x={206 + d - 1.5} y={118} width={3} height={8} fill={k.metal} />
+          <Rect x={206 + d - 1.5} y={128} width={3} height={8} fill={k.metal} />
+        </G>
+      ))}
+      {/* 블렌드 */}
+      <Rect x={279} y={34} width={6} height={36} fill={k.metal} stroke={k.line} strokeWidth={0.5} />
+      <Path d="M270 46 L282 40 L294 46" stroke={k.accent} strokeWidth={1.5} fill="none" />
+      <Circle cx={282} cy={40} r={2.5} fill={k.accent} />
+      {body(282, 70)}
+      {lugs(282, 86)}
+      {body(282, 100)}
+      {lugs(282, 116)}
+    </G>
+  );
+}
+
+/** 블레이드 스위치 안쪽: 미끄러지는 접점 */
+function BladeSwitch({ k }: { k: Ink }) {
+  const pads = [110, 170, 230];
+  const rows = [
+    { n: '1', from: 0, to: 0 },
+    { n: '2', from: 0, to: 1 },
+    { n: '3', from: 1, to: 1 },
+    { n: '4', from: 1, to: 2 },
+    { n: '5', from: 2, to: 2 },
+  ];
+  return (
+    <G>
+      {['브릿지', '미들', '넥'].map((t, i) => (
+        <Label key={t} x={pads[i]} y={22} color={k.text} size={10} bold>{`${t} 접점`}</Label>
+      ))}
+      <Label x={40} y={22} color={k.text} size={10} bold>위치</Label>
+      {rows.map((r, i) => {
+        const y = 32 + i * 24;
+        return (
+          <G key={r.n}>
+            <Label x={40} y={y + 13} color={k.accent} bold>{r.n}</Label>
+            {pads.map((x) => (
+              <Rect key={x} x={x - 14} y={y + 2} width={28} height={12} rx={2} fill={k.metal} stroke={k.line} strokeWidth={0.6} />
+            ))}
+            <Rect x={pads[r.from] - 20} y={y + 5} width={pads[r.to] - pads[r.from] + 40} height={6} rx={3} fill={k.accent} opacity={0.9} />
+          </G>
+        );
+      })}
+      <Label x={160} y={162} color={k.text} size={10}>레버가 움직이면 접점 막대(주황)가 미끄러져요</Label>
+      <Label x={160} y={176} color={k.good} size={10} bold>2·4번은 막대가 두 접점에 걸쳐 두 픽업이 함께</Label>
+    </G>
+  );
+}
+
+/** 토글 스위치 안쪽: 레버가 판 스프링을 밀어 떼어냄 */
+function ToggleSwitch({ k }: { k: Ink }) {
+  const panel = (cx: number, title: string, tilt: -1 | 0 | 1) => {
+    const leftOpen = tilt === 1;
+    const rightOpen = tilt === -1;
+    return (
+      <G>
+        <Label x={cx} y={22} color={k.text} size={10} bold>{title}</Label>
+        {/* 레버 */}
+        <Line x1={cx} y1={96} x2={cx + tilt * 18} y2={36} stroke={k.line} strokeWidth={4} strokeLinecap="round" />
+        <Circle cx={cx} cy={96} r={4} fill={k.line} />
+        {/* 가운데 공통 접점 */}
+        <Rect x={cx - 4} y={104} width={8} height={40} fill={k.metal} stroke={k.line} strokeWidth={0.6} />
+        {/* 왼쪽·오른쪽 판 스프링 */}
+        <Path d={`M${cx - 30} 146 L${cx - 30} 118 L${leftOpen ? cx - 14 : cx - 6} ${leftOpen ? 100 : 112}`} stroke={leftOpen ? k.bad : k.good} strokeWidth={3} fill="none" />
+        <Path d={`M${cx + 30} 146 L${cx + 30} 118 L${rightOpen ? cx + 14 : cx + 6} ${rightOpen ? 100 : 112}`} stroke={rightOpen ? k.bad : k.good} strokeWidth={3} fill="none" />
+        <Label x={cx - 30} y={160} color={k.text} size={9}>넥</Label>
+        <Label x={cx + 30} y={160} color={k.text} size={9}>브릿지</Label>
+      </G>
+    );
+  };
+  return (
+    <G>
+      {panel(56, '위: 넥', -1)}
+      {panel(160, '가운데: 둘 다', 0)}
+      {panel(264, '아래: 브릿지', 1)}
+      <Label x={160} y={176} color={k.text} size={10}>초록 = 닿음, 빨강 = 레버가 밀어 떨어짐</Label>
+    </G>
+  );
+}
+
+/** 블렌드 포트: 두 트랙이 반쪽씩만 저항 */
+function PotBlend({ k }: { k: Ink }) {
+  const horseshoe = (cx: number, resistLeft: boolean, label: string) => {
+    const r = 34;
+    const cy = 82;
+    const pt = (deg: number) => `${cx + r * Math.cos((deg * Math.PI) / 180)} ${cy + r * Math.sin((deg * Math.PI) / 180)}`;
+    const left = `M${pt(120)} A${r} ${r} 0 0 1 ${pt(270)}`;
+    const right = `M${pt(270)} A${r} ${r} 0 0 1 ${pt(420)}`;
+    return (
+      <G>
+        <Path d={left} stroke={resistLeft ? k.wood : k.metal} strokeWidth={9} fill="none" />
+        <Path d={right} stroke={resistLeft ? k.metal : k.wood} strokeWidth={9} fill="none" />
+        <Line x1={cx} y1={cy} x2={cx} y2={cy - r} stroke={k.accent} strokeWidth={3} />
+        <Circle cx={cx} cy={cy} r={5} fill={k.line} />
+        <Label x={cx} y={140} color={k.text} size={10} bold>{label}</Label>
+      </G>
+    );
+  };
+  return (
+    <G>
+      {horseshoe(90, true, '넥 픽업 트랙')}
+      {horseshoe(230, false, '브릿지 픽업 트랙')}
+      <Label x={160} y={24} color={k.text} size={10} bold>가운데(딸깍)에서는 두 와이퍼 모두 저항이 없는 쪽</Label>
+      <Rect x={60} y={152} width={10} height={6} fill={k.wood} />
+      <Label x={74} y={158} color={k.text} size={9} anchor="start">저항 구간</Label>
+      <Rect x={150} y={152} width={10} height={6} fill={k.metal} />
+      <Label x={164} y={158} color={k.text} size={9} anchor="start">저항 없는 구간</Label>
+      <Label x={160} y={176} color={k.text} size={9}>한쪽으로 돌릴수록 반대쪽 픽업만 줄어들어요</Label>
+    </G>
+  );
+}
+
 /* ---------- 레지스트리 ---------- */
 
 const registry = {
@@ -846,6 +1183,15 @@ const registry = {
   'switch-5way': { C: Switch5Way, caption: '5단 셀렉터: 위치별로 켜지는 픽업' },
   'pickup-structure': { C: PickupStructure, caption: '싱글코일과 험버커의 구조' },
   'scale-length': { C: ScaleLength, caption: '스케일 길이 재는 법과 길이 비교' },
+  'pickup-single-views': { C: PickupSingleViews, caption: '싱글코일 픽업의 구조' },
+  'pickup-humbucker-views': { C: PickupHumbuckerViews, caption: '험버커 픽업의 구조' },
+  'hum-cancel': { C: HumCancel, caption: '험버커가 잡음을 지우는 원리' },
+  'pickup-stacked-rail': { C: PickupStackedRail, caption: '싱글코일 크기의 잡음 없는 픽업' },
+  'resonant-peak': { C: ResonantPeak, caption: '픽업의 공진 피크 (모양을 보기 쉽게 단순화)' },
+  'pot-types': { C: PotTypes, caption: '여러 가지 포트' },
+  'pot-blend': { C: PotBlend, caption: '블렌드 포트의 두 트랙' },
+  'blade-switch': { C: BladeSwitch, caption: '블레이드 스위치 안쪽' },
+  'toggle-switch': { C: ToggleSwitch, caption: '토글 스위치 안쪽' },
 } satisfies Record<string, { C: (p: { k: Ink }) => ReactNode; caption: string }>;
 
 export type IllustrationKey = keyof typeof registry;
