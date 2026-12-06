@@ -1,0 +1,1712 @@
+[
+ {
+  "brand": "Fender",
+  "models": "Fender electric guitars with 7.25\" fingerboard radius (Stratocaster, Telecaster, etc.)",
+  "instrument": "guitar",
+  "fingerboardRadius": "7.25\"",
+  "neckRelief": {
+   "value": "0.012\"",
+   "mm": 0.3,
+   "measuredAt": "8th fret",
+   "method": "Capo at 1st fret, fret 6th string (low E) at last fret, measure gap string-bottom to top of 8th fret with feeler gauge"
+  },
+  "actionBass": {
+   "value": "5/64\"",
+   "mm": 1.98,
+   "fret": 17,
+   "side": "bass (6th string)"
+  },
+  "actionTreble": {
+   "value": "4/64\"",
+   "mm": 1.59,
+   "fret": 17,
+   "side": "treble (1st string)"
+  },
+  "actionMethod": "Bottom of string to top of 17th fret, measured with 6\" ruler, guitar in tune",
+  "pickupHeight": {
+   "method": "Fret all strings at the last fret; measure from bottom of 1st (high E) and 6th (low E) string to top of the pole piece. Set with selector in middle position, volume/tone at max.",
+   "values": [
+    {
+     "pickupType": "Texas Special",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "Vintage Style (single-coil)",
+     "bass": "6/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.38,
+     "trebleMm": 1.98
+    },
+    {
+     "pickupType": "Noiseless",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "Standard single-coil",
+     "bass": "5/64\"",
+     "treble": "4/64\"",
+     "bassMm": 1.98,
+     "trebleMm": 1.59
+    },
+    {
+     "pickupType": "Humbucking",
+     "bass": "4/64\"",
+     "treble": "4/64\"",
+     "bassMm": 1.59,
+     "trebleMm": 1.59
+    },
+    {
+     "pickupType": "Lace Sensor",
+     "bass": "to preference",
+     "treble": "to preference"
+    }
+   ]
+  },
+  "intonationMethod": "Preset: measure nut to center of 12th fret, double it for scale length; set 1st-string saddle to scale length, then set 2nd saddle back by the 2nd string's gauge (e.g. .011\"), 3rd back from 2nd by 3rd-string gauge, 4th parallel with 2nd, 5th/6th like 2nd/3rd. Then fine-tune by comparing 12th-fret harmonic vs fretted note.",
+  "otherSpecs": {
+   "tremoloFloat": {
+    "value": "approx. 1/8\" gap at rear of bridge (Strat-style 2-point/synchronized tremolo)",
+    "mm": 3.18,
+    "note": "Pull bridge flush, set pivot screws so plate sits flat, then set angle with spring-claw screws."
+   },
+   "stringBreakAngle": "At least 30 degrees over bridge saddles (owner's manual)",
+   "note": "Fender: 'minimum specifications, meant to guide you, not to be taken as hard and fast rules'. Specs assume the factory string gauge."
+  },
+  "sourceUrls": [
+   "https://support.fender.com/hc/en-us/articles/42507226762651-What-are-factory-setup-specs",
+   "https://www.fmicassets.com/Damroot/Original/10001/Fender_ElectricGuitars_Manual.pdf",
+   "https://support.fender.com/hc/en-us/articles/42584764005019-How-do-I-set-up-my-Stratocaster-guitar-properly"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Fender support 'What are factory setup specs?' table (Neck radius / Relief at 8th fret / String height at 17th fret): 7.25\": 0.012\", bass side 5/64\", treble side 4/64\". Pickup chart from Fender Owner's Manual (Fender_ElectricGuitars_Manual.pdf), tremolo from Fender Strat setup support article. NOTE: support.fender.com pages returned HTTP 403 to direct fetch; table values were read via search-engine extracts of the official page, the owner's manual PDF was read directly.",
+  "id": "spec-0",
+  "needsCheck": true
+ },
+ {
+  "brand": "Fender",
+  "models": "Fender electric guitars with 9.5\" - 12\" fingerboard radius (Stratocaster, Telecaster, etc.)",
+  "instrument": "guitar",
+  "fingerboardRadius": "9.5\" - 12\"",
+  "neckRelief": {
+   "value": "0.010\"",
+   "mm": 0.25,
+   "measuredAt": "8th fret",
+   "method": "Capo at 1st fret, fret 6th string (low E) at last fret, measure gap string-bottom to top of 8th fret with feeler gauge"
+  },
+  "actionBass": {
+   "value": "4/64\"",
+   "mm": 1.59,
+   "fret": 17,
+   "side": "bass (6th string)"
+  },
+  "actionTreble": {
+   "value": "4/64\"",
+   "mm": 1.59,
+   "fret": 17,
+   "side": "treble (1st string)"
+  },
+  "actionMethod": "Bottom of string to top of 17th fret, measured with 6\" ruler, guitar in tune",
+  "pickupHeight": {
+   "method": "Fret all strings at the last fret; measure from bottom of 1st (high E) and 6th (low E) string to top of the pole piece. Set with selector in middle position, volume/tone at max.",
+   "values": [
+    {
+     "pickupType": "Texas Special",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "Vintage Style (single-coil)",
+     "bass": "6/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.38,
+     "trebleMm": 1.98
+    },
+    {
+     "pickupType": "Noiseless",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "Standard single-coil",
+     "bass": "5/64\"",
+     "treble": "4/64\"",
+     "bassMm": 1.98,
+     "trebleMm": 1.59
+    },
+    {
+     "pickupType": "Humbucking",
+     "bass": "4/64\"",
+     "treble": "4/64\"",
+     "bassMm": 1.59,
+     "trebleMm": 1.59
+    },
+    {
+     "pickupType": "Lace Sensor",
+     "bass": "to preference",
+     "treble": "to preference"
+    }
+   ]
+  },
+  "intonationMethod": "Preset: measure nut to center of 12th fret, double it for scale length; set 1st-string saddle to scale length, then set 2nd saddle back by the 2nd string's gauge (e.g. .011\"), 3rd back from 2nd by 3rd-string gauge, 4th parallel with 2nd, 5th/6th like 2nd/3rd. Then fine-tune by comparing 12th-fret harmonic vs fretted note.",
+  "otherSpecs": {
+   "tremoloFloat": {
+    "value": "approx. 1/8\" gap at rear of bridge (Strat-style 2-point/synchronized tremolo)",
+    "mm": 3.18,
+    "note": "Pull bridge flush, set pivot screws so plate sits flat, then set angle with spring-claw screws."
+   },
+   "stringBreakAngle": "At least 30 degrees over bridge saddles (owner's manual)",
+   "note": "Fender: 'minimum specifications, meant to guide you, not to be taken as hard and fast rules'. Specs assume the factory string gauge."
+  },
+  "sourceUrls": [
+   "https://support.fender.com/hc/en-us/articles/42507226762651-What-are-factory-setup-specs",
+   "https://www.fmicassets.com/Damroot/Original/10001/Fender_ElectricGuitars_Manual.pdf",
+   "https://support.fender.com/hc/en-us/articles/42584764005019-How-do-I-set-up-my-Stratocaster-guitar-properly"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Fender support 'What are factory setup specs?' table (Neck radius / Relief at 8th fret / String height at 17th fret): 9.5\" - 12\": 0.010\", bass side 4/64\", treble side 4/64\". Pickup chart from Fender Owner's Manual (Fender_ElectricGuitars_Manual.pdf), tremolo from Fender Strat setup support article. NOTE: support.fender.com pages returned HTTP 403 to direct fetch; table values were read via search-engine extracts of the official page, the owner's manual PDF was read directly.",
+  "id": "spec-1",
+  "needsCheck": true
+ },
+ {
+  "brand": "Fender",
+  "models": "Fender electric guitars with 15\" - 17\" fingerboard radius (Stratocaster, Telecaster, etc.)",
+  "instrument": "guitar",
+  "fingerboardRadius": "15\" - 17\"",
+  "neckRelief": {
+   "value": "0.008\"",
+   "mm": 0.2,
+   "measuredAt": "8th fret",
+   "method": "Capo at 1st fret, fret 6th string (low E) at last fret, measure gap string-bottom to top of 8th fret with feeler gauge"
+  },
+  "actionBass": {
+   "value": "4/64\"",
+   "mm": 1.59,
+   "fret": 17,
+   "side": "bass (6th string)"
+  },
+  "actionTreble": {
+   "value": "3/64\"",
+   "mm": 1.19,
+   "fret": 17,
+   "side": "treble (1st string)"
+  },
+  "actionMethod": "Bottom of string to top of 17th fret, measured with 6\" ruler, guitar in tune",
+  "pickupHeight": {
+   "method": "Fret all strings at the last fret; measure from bottom of 1st (high E) and 6th (low E) string to top of the pole piece. Set with selector in middle position, volume/tone at max.",
+   "values": [
+    {
+     "pickupType": "Texas Special",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "Vintage Style (single-coil)",
+     "bass": "6/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.38,
+     "trebleMm": 1.98
+    },
+    {
+     "pickupType": "Noiseless",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "Standard single-coil",
+     "bass": "5/64\"",
+     "treble": "4/64\"",
+     "bassMm": 1.98,
+     "trebleMm": 1.59
+    },
+    {
+     "pickupType": "Humbucking",
+     "bass": "4/64\"",
+     "treble": "4/64\"",
+     "bassMm": 1.59,
+     "trebleMm": 1.59
+    },
+    {
+     "pickupType": "Lace Sensor",
+     "bass": "to preference",
+     "treble": "to preference"
+    }
+   ]
+  },
+  "intonationMethod": "Preset: measure nut to center of 12th fret, double it for scale length; set 1st-string saddle to scale length, then set 2nd saddle back by the 2nd string's gauge (e.g. .011\"), 3rd back from 2nd by 3rd-string gauge, 4th parallel with 2nd, 5th/6th like 2nd/3rd. Then fine-tune by comparing 12th-fret harmonic vs fretted note.",
+  "otherSpecs": {
+   "tremoloFloat": {
+    "value": "approx. 1/8\" gap at rear of bridge (Strat-style 2-point/synchronized tremolo)",
+    "mm": 3.18,
+    "note": "Pull bridge flush, set pivot screws so plate sits flat, then set angle with spring-claw screws."
+   },
+   "stringBreakAngle": "At least 30 degrees over bridge saddles (owner's manual)",
+   "note": "Fender: 'minimum specifications, meant to guide you, not to be taken as hard and fast rules'. Specs assume the factory string gauge."
+  },
+  "sourceUrls": [
+   "https://support.fender.com/hc/en-us/articles/42507226762651-What-are-factory-setup-specs",
+   "https://www.fmicassets.com/Damroot/Original/10001/Fender_ElectricGuitars_Manual.pdf",
+   "https://support.fender.com/hc/en-us/articles/42584764005019-How-do-I-set-up-my-Stratocaster-guitar-properly"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Fender support 'What are factory setup specs?' table (Neck radius / Relief at 8th fret / String height at 17th fret): 15\" - 17\": 0.008\", bass side 4/64\", treble side 3/64\". Pickup chart from Fender Owner's Manual (Fender_ElectricGuitars_Manual.pdf), tremolo from Fender Strat setup support article. NOTE: support.fender.com pages returned HTTP 403 to direct fetch; table values were read via search-engine extracts of the official page, the owner's manual PDF was read directly.",
+  "id": "spec-2",
+  "needsCheck": true
+ },
+ {
+  "brand": "Fender",
+  "models": "Fender bass guitars with 7.25\" fingerboard radius (Precision Bass, Jazz Bass, etc.)",
+  "instrument": "bass",
+  "fingerboardRadius": "7.25\"",
+  "neckRelief": {
+   "value": "0.014\"",
+   "mm": 0.36,
+   "measuredAt": "8th fret",
+   "method": "Capo at 1st fret, fret lowest string (E, or B on 5/6-string) at last fret, feeler gauge at 8th fret"
+  },
+  "actionBass": {
+   "value": "7/64\"",
+   "mm": 2.78,
+   "fret": 17,
+   "side": "bass"
+  },
+  "actionTreble": {
+   "value": "6/64\"",
+   "mm": 2.38,
+   "fret": 17,
+   "side": "treble"
+  },
+  "pickupHeight": {
+   "method": "Pole piece to bottom of string, bass and treble sides, with last fret depressed (Fender support). Values from 2013 Fender bass owner's manual chart.",
+   "values": [
+    {
+     "pickupType": "Vintage Style Precision Bass",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "Vintage Style Jazz Bass",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "Standard Jazz Bass",
+     "bass": "7/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.78,
+     "trebleMm": 1.98
+    },
+    {
+     "pickupType": "Standard Precision Bass",
+     "bass": "7/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.78,
+     "trebleMm": 1.98
+    },
+    {
+     "pickupType": "American Standard Jazz Bass",
+     "bass": "7/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.78,
+     "trebleMm": 1.98
+    },
+    {
+     "pickupType": "American Standard Precision Bass",
+     "bass": "7/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.78,
+     "trebleMm": 1.98
+    },
+    {
+     "pickupType": "Vintage Noiseless Jazz Bass",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "N3 Noiseless Jazz Bass",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "Special Design Humbucking",
+     "bass": "7/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.78,
+     "trebleMm": 1.98
+    }
+   ]
+  },
+  "intonationMethod": "Tune with 12th-fret harmonic; compare fretted 12th-fret note. Fretted flat -> turn saddle screw counterclockwise (saddle forward, shorten). Fretted sharp -> clockwise (saddle back, lengthen). Stretch and re-tune.",
+  "tuning": "4-string: E A D G; 5-string: B E A D G",
+  "otherSpecs": {
+   "olderOwnerManualValues": "2013 Fender bass owner's manual gives a generic spec: relief .012\" - .014\" (0.30-0.36 mm) measured at the 7th fret, string height approx. 6/64\" (2.38 mm) both sides at 17th fret. The radius-based support table supersedes it.",
+   "note": "Minimum specifications, for factory string gauges."
+  },
+  "sourceUrls": [
+   "https://support.fender.com/hc/en-us/articles/42507226762651-What-are-factory-setup-specs",
+   "https://support.fender.com/hc/en-us/articles/42584762257819-How-do-I-set-up-my-bass-guitar-properly",
+   "https://www.fmicassets.com/Damroot/Original/10001/OM_leg_bass_2013_Fender_Bass_Guitars_Owners_Manual_English.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Fender support bass table (Neck radius / Relief at 8th fret / String height at 17th fret): 7.25\": 0.014\", 7/64\" bass side, 6/64\" treble side. Pickup chart quoted directly from the 2013 owner's manual PDF. support.fender.com returned HTTP 403 to direct fetch; table read via search-engine extracts.",
+  "id": "spec-3",
+  "needsCheck": true
+ },
+ {
+  "brand": "Fender",
+  "models": "Fender bass guitars with 9.5\" - 12\" fingerboard radius (Precision Bass, Jazz Bass, etc.)",
+  "instrument": "bass",
+  "fingerboardRadius": "9.5\" - 12\"",
+  "neckRelief": {
+   "value": "0.012\"",
+   "mm": 0.3,
+   "measuredAt": "8th fret",
+   "method": "Capo at 1st fret, fret lowest string (E, or B on 5/6-string) at last fret, feeler gauge at 8th fret"
+  },
+  "actionBass": {
+   "value": "6/64\"",
+   "mm": 2.38,
+   "fret": 17,
+   "side": "bass"
+  },
+  "actionTreble": {
+   "value": "5/64\"",
+   "mm": 1.98,
+   "fret": 17,
+   "side": "treble"
+  },
+  "pickupHeight": {
+   "method": "Pole piece to bottom of string, bass and treble sides, with last fret depressed (Fender support). Values from 2013 Fender bass owner's manual chart.",
+   "values": [
+    {
+     "pickupType": "Vintage Style Precision Bass",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "Vintage Style Jazz Bass",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "Standard Jazz Bass",
+     "bass": "7/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.78,
+     "trebleMm": 1.98
+    },
+    {
+     "pickupType": "Standard Precision Bass",
+     "bass": "7/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.78,
+     "trebleMm": 1.98
+    },
+    {
+     "pickupType": "American Standard Jazz Bass",
+     "bass": "7/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.78,
+     "trebleMm": 1.98
+    },
+    {
+     "pickupType": "American Standard Precision Bass",
+     "bass": "7/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.78,
+     "trebleMm": 1.98
+    },
+    {
+     "pickupType": "Vintage Noiseless Jazz Bass",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "N3 Noiseless Jazz Bass",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "Special Design Humbucking",
+     "bass": "7/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.78,
+     "trebleMm": 1.98
+    }
+   ]
+  },
+  "intonationMethod": "Tune with 12th-fret harmonic; compare fretted 12th-fret note. Fretted flat -> turn saddle screw counterclockwise (saddle forward, shorten). Fretted sharp -> clockwise (saddle back, lengthen). Stretch and re-tune.",
+  "tuning": "4-string: E A D G; 5-string: B E A D G",
+  "otherSpecs": {
+   "olderOwnerManualValues": "2013 Fender bass owner's manual gives a generic spec: relief .012\" - .014\" (0.30-0.36 mm) measured at the 7th fret, string height approx. 6/64\" (2.38 mm) both sides at 17th fret. The radius-based support table supersedes it.",
+   "note": "Minimum specifications, for factory string gauges."
+  },
+  "sourceUrls": [
+   "https://support.fender.com/hc/en-us/articles/42507226762651-What-are-factory-setup-specs",
+   "https://support.fender.com/hc/en-us/articles/42584762257819-How-do-I-set-up-my-bass-guitar-properly",
+   "https://www.fmicassets.com/Damroot/Original/10001/OM_leg_bass_2013_Fender_Bass_Guitars_Owners_Manual_English.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Fender support bass table (Neck radius / Relief at 8th fret / String height at 17th fret): 9.5\" - 12\": 0.012\", 6/64\" bass side, 5/64\" treble side. Pickup chart quoted directly from the 2013 owner's manual PDF. support.fender.com returned HTTP 403 to direct fetch; table read via search-engine extracts.",
+  "id": "spec-4",
+  "needsCheck": true
+ },
+ {
+  "brand": "Fender",
+  "models": "Fender bass guitars with 15\" - 17\" fingerboard radius (Precision Bass, Jazz Bass, etc.)",
+  "instrument": "bass",
+  "fingerboardRadius": "15\" - 17\"",
+  "neckRelief": {
+   "value": "0.010\"",
+   "mm": 0.25,
+   "measuredAt": "8th fret",
+   "method": "Capo at 1st fret, fret lowest string (E, or B on 5/6-string) at last fret, feeler gauge at 8th fret"
+  },
+  "actionBass": {
+   "value": "6/64\"",
+   "mm": 2.38,
+   "fret": 17,
+   "side": "bass"
+  },
+  "actionTreble": {
+   "value": "5/64\"",
+   "mm": 1.98,
+   "fret": 17,
+   "side": "treble"
+  },
+  "pickupHeight": {
+   "method": "Pole piece to bottom of string, bass and treble sides, with last fret depressed (Fender support). Values from 2013 Fender bass owner's manual chart.",
+   "values": [
+    {
+     "pickupType": "Vintage Style Precision Bass",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "Vintage Style Jazz Bass",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "Standard Jazz Bass",
+     "bass": "7/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.78,
+     "trebleMm": 1.98
+    },
+    {
+     "pickupType": "Standard Precision Bass",
+     "bass": "7/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.78,
+     "trebleMm": 1.98
+    },
+    {
+     "pickupType": "American Standard Jazz Bass",
+     "bass": "7/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.78,
+     "trebleMm": 1.98
+    },
+    {
+     "pickupType": "American Standard Precision Bass",
+     "bass": "7/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.78,
+     "trebleMm": 1.98
+    },
+    {
+     "pickupType": "Vintage Noiseless Jazz Bass",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "N3 Noiseless Jazz Bass",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    },
+    {
+     "pickupType": "Special Design Humbucking",
+     "bass": "7/64\"",
+     "treble": "5/64\"",
+     "bassMm": 2.78,
+     "trebleMm": 1.98
+    }
+   ]
+  },
+  "intonationMethod": "Tune with 12th-fret harmonic; compare fretted 12th-fret note. Fretted flat -> turn saddle screw counterclockwise (saddle forward, shorten). Fretted sharp -> clockwise (saddle back, lengthen). Stretch and re-tune.",
+  "tuning": "4-string: E A D G; 5-string: B E A D G",
+  "otherSpecs": {
+   "olderOwnerManualValues": "2013 Fender bass owner's manual gives a generic spec: relief .012\" - .014\" (0.30-0.36 mm) measured at the 7th fret, string height approx. 6/64\" (2.38 mm) both sides at 17th fret. The radius-based support table supersedes it.",
+   "note": "Minimum specifications, for factory string gauges."
+  },
+  "sourceUrls": [
+   "https://support.fender.com/hc/en-us/articles/42507226762651-What-are-factory-setup-specs",
+   "https://support.fender.com/hc/en-us/articles/42584762257819-How-do-I-set-up-my-bass-guitar-properly",
+   "https://www.fmicassets.com/Damroot/Original/10001/OM_leg_bass_2013_Fender_Bass_Guitars_Owners_Manual_English.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Fender support bass table (Neck radius / Relief at 8th fret / String height at 17th fret): 15\" - 17\": 0.010\", 6/64\" bass side, 5/64\" treble side. Pickup chart quoted directly from the 2013 owner's manual PDF. support.fender.com returned HTTP 403 to direct fetch; table read via search-engine extracts.",
+  "id": "spec-5",
+  "needsCheck": true
+ },
+ {
+  "brand": "Squier",
+  "models": "Squier electric guitars (Fender Squier Troubleshooting Manual, (c) 2002 FMIC, P/N 991-6027-108). Current Squier models are covered by the Fender owner's manual / Fender support specs (see Fender entries).",
+  "instrument": "guitar",
+  "neckRelief": {
+   "value": "0.01\" - 0.012\"",
+   "mm": "0.25 - 0.3",
+   "measuredAt": "8th fret",
+   "method": "Depress E string at last fret (and 1st fret); feeler gauge between string bottom and top of 8th fret"
+  },
+  "actionBass": {
+   "value": "4/64\"",
+   "mm": 1.59,
+   "fret": 17
+  },
+  "actionTreble": {
+   "value": "4/64\"",
+   "mm": 1.59,
+   "fret": 17
+  },
+  "sourceUrls": [
+   "https://www.manualslib.com/manual/796411/Fender-Squier.html",
+   "https://www.2fmultimedia.it/wp-content/uploads/2023/05/fender-squierbulletstratocasterhtrw-en_compressed.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "'the string height should be 4/64\" on both the bass and treble sides' (17th fret); 'the relief at the 8th fret should be between 0.010\" to 0.012\"'. Official FMIC document read via third-party mirror (ManualsLib). Squier Bullet manual = 'Owner's Manual For Fender Guitars' (same as Fender).",
+  "id": "spec-6",
+  "needsCheck": false
+ },
+ {
+  "brand": "Squier",
+  "models": "Squier bass guitars (Fender Squier Troubleshooting Manual, (c) 2002 FMIC)",
+  "instrument": "bass",
+  "actionBass": {
+   "value": "6/64\"",
+   "mm": 2.38,
+   "fret": 17
+  },
+  "actionTreble": {
+   "value": "5/64\"",
+   "mm": 1.98,
+   "fret": 17
+  },
+  "sourceUrls": [
+   "https://www.manualslib.com/manual/796411/Fender-Squier.html"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Bass string height at the 17th fret: '6/64\" on the bass side and 5/64\" on the treble side.' No bass relief value found in this doc. Read via ManualsLib mirror.",
+  "id": "spec-7",
+  "needsCheck": false
+ },
+ {
+  "brand": "Gibson",
+  "models": "Gibson Les Paul (USA)",
+  "instrument": "guitar",
+  "actionBass": {
+   "value": "5/64\"",
+   "mm": 1.98,
+   "fret": 12,
+   "side": "low E"
+  },
+  "actionTreble": {
+   "value": "3/64\"",
+   "mm": 1.19,
+   "fret": 12,
+   "side": "high E"
+  },
+  "actionMethod": "Top of 12th fret to bottom of string",
+  "sourceUrls": [
+   "https://www.sweetwater.com/insync/lp-factory-specs/"
+  ],
+  "sourceType": "secondary",
+  "retrievedNote": "Sweetwater InSync 'LP Factory Specs': 'Gibson specs the action for the Les Paul as 5/64\" at the 12th fret for the low E string... 3/64\" for the high E string.' No official Gibson-published setup spec page/manual was found; relief and pickup-height figures circulating online are from forums only and were NOT included. Page could not be fetched directly (403); read via search extracts.",
+  "id": "spec-8",
+  "needsCheck": true
+ },
+ {
+  "brand": "Epiphone",
+  "models": "Epiphone electric guitars (Les Paul, SG, ES etc.; generic Epiphone owner's manual)",
+  "instrument": "guitar",
+  "actionBass": {
+   "value": "6/64\"",
+   "mm": 2.38,
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "4/64\"",
+   "mm": 1.59,
+   "fret": 12
+  },
+  "actionMethod": "Measured in 64ths of an inch from the top of the 12th fret to the underside of the string. Be sure the truss rod is properly adjusted before setting action.",
+  "nutNotes": "Manual text: 'For action at the 1st fret, all instruments are set at the same height. Treble strings are set to 5/64\" and the action progresses up to 7/64\" for the bass strings.' (5/64\" = 1.98 mm, 7/64\" = 2.78 mm). Values look unusually high for the 1st fret; reproduced as printed, treat with caution.",
+  "intonationMethod": "Compare 12th-fret harmonic with 12th-fret fretted note on a tuner; adjust saddle screws until equal (harmonic lower than fretted -> move saddle back).",
+  "sourceUrls": [
+   "https://www.strumentimusicali.net/manuali/2017/11/10/8b/epiphone-tobybassperformancepack-en.pdf",
+   "https://cf3.zzounds.com/media/EpiOwnrsManul-9b638397b868ee94e08aed4a8827f165.pdf",
+   "https://c3.zzounds.com/media/PacksManual_PR4-EPack_2015_FINAL-d8c58beb41b59818f30b8f3f9de62260.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Epiphone Owners Manual table 'Action at the 12th fret — Treble Side / Bass Side: Electric Guitars 4/64 6/64; Acoustic Guitars 5/64 7/64; Bass Guitars 5/64 7/64'. Read directly from Epiphone/Gibson PDF hosted by a third-party retailer; same table appears in 2002 and 2015 manuals.",
+  "id": "spec-9",
+  "needsCheck": false
+ },
+ {
+  "brand": "Epiphone",
+  "models": "Epiphone bass guitars (generic Epiphone owner's manual / Toby bass pack)",
+  "instrument": "bass",
+  "actionBass": {
+   "value": "7/64\"",
+   "mm": 2.78,
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "5/64\"",
+   "mm": 1.98,
+   "fret": 12
+  },
+  "actionMethod": "Measured in 64ths of an inch from the top of the 12th fret to the underside of the string. Be sure the truss rod is properly adjusted before setting action.",
+  "nutNotes": "Manual text: 'For action at the 1st fret, all instruments are set at the same height. Treble strings are set to 5/64\" and the action progresses up to 7/64\" for the bass strings.' (5/64\" = 1.98 mm, 7/64\" = 2.78 mm). Values look unusually high for the 1st fret; reproduced as printed, treat with caution.",
+  "intonationMethod": "Compare 12th-fret harmonic with 12th-fret fretted note on a tuner; adjust saddle screws until equal (harmonic lower than fretted -> move saddle back).",
+  "sourceUrls": [
+   "https://www.strumentimusicali.net/manuali/2017/11/10/8b/epiphone-tobybassperformancepack-en.pdf",
+   "https://cf3.zzounds.com/media/EpiOwnrsManul-9b638397b868ee94e08aed4a8827f165.pdf",
+   "https://c3.zzounds.com/media/PacksManual_PR4-EPack_2015_FINAL-d8c58beb41b59818f30b8f3f9de62260.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Epiphone Owners Manual table 'Action at the 12th fret — Treble Side / Bass Side: Electric Guitars 4/64 6/64; Acoustic Guitars 5/64 7/64; Bass Guitars 5/64 7/64'. Read directly from Epiphone/Gibson PDF hosted by a third-party retailer; same table appears in 2002 and 2015 manuals.",
+  "tuning": "A-440 standard pitch (Toby bass)",
+  "id": "spec-10",
+  "needsCheck": false
+ },
+ {
+  "brand": "PRS",
+  "models": "PRS U.S. / Maryland-made electric guitars (tremolo, stoptail, hardtail; non-Floyd)",
+  "instrument": "guitar",
+  "neckRelief": {
+   "value": ".3/64\" - .6/64\" (= .005\" - .010\")",
+   "mm": "0.1 - 0.3 (as published); exact conversion of .005\"-.010\" = 0.13 - 0.25",
+   "measuredAt": "8th fret",
+   "method": "Capo at 1st fret, press string at last fret, measure at 8th fret"
+  },
+  "actionBass": {
+   "value": "1.9/32\" - 2.4/32\"",
+   "mm": "1.5 - 1.9",
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "1.8/32\" - 2.2/32\"",
+   "mm": "1.4 - 1.8",
+   "fret": 12
+  },
+  "actionMethod": "From top center of the fret to bottom of the string; string height should escalate in value from high E to low E. Set action after relief, before intonation.",
+  "pickupHeight": {
+   "method": "Set relief, action, intonation first; tune; depress high E at last fret and measure from bottom of string to top of pickup cover (or bobbin) at the pickup's center; repeat for low E. Applies to Maryland-made and SE. Numeric values not verified (official page blocked; only forum quotations seen) - omitted."
+  },
+  "stringGauge": "Keep factory-specified gauges; setup specs and nut slots are for the specified gauges.",
+  "otherSpecs": {
+   "note": "PRS: factory specifications are a base; 'You can adjust to taste.' Silver Sky tremolos are set up differently from other PRS tremolos (see PRS 'Silver Sky Tremolo: From Flush to Floating')."
+  },
+  "sourceUrls": [
+   "https://support.prsguitars.com/hc/en-us/articles/4408310362523-Maryland-made-Electric-Setup-Specifications",
+   "https://support.prsguitars.com/hc/en-us/articles/51636464576411-How-to-Set-Up-a-PRS-Guitar-Step-by-Step",
+   "https://support.prsguitars.com/hc/en-us/articles/4408310400667-Pickup-Height-Specifications-and-Adjustment"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "'Relief for PRS guitars should measure .3/64\" - .6/64\" (.1mm - .3mm) at the 8th fret'; 'Treble-side string height at 12th fret: 1.8/32\" - 2.2/32\" (1.4mm -1.8mm)'; 'Bass-side string height at 12th fret: 1.9/32\" - 2.4/32\" (1.5mm -1.9mm)'. PRS support pages returned 403 to direct fetch; values read via search-engine extracts of the official pages.",
+  "id": "spec-11",
+  "needsCheck": true
+ },
+ {
+  "brand": "PRS",
+  "models": "PRS U.S. / Maryland-made electric guitars with Floyd Rose tremolo",
+  "instrument": "guitar",
+  "neckRelief": {
+   "value": ".3/64\" - .6/64\" (= .005\" - .010\")",
+   "mm": "0.1 - 0.3 (as published); exact conversion of .005\"-.010\" = 0.13 - 0.25",
+   "measuredAt": "8th fret",
+   "method": "Capo at 1st fret, press string at last fret, measure at 8th fret"
+  },
+  "actionBass": {
+   "value": "2/32\" - 2.5/32\"",
+   "mm": "1.6 - 2.0",
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "1.7/32\" - 2.3/32\"",
+   "mm": "1.4 - 1.9",
+   "fret": 12
+  },
+  "sourceUrls": [
+   "https://support.prsguitars.com/hc/en-us/articles/4408310362523-Maryland-made-Electric-Setup-Specifications"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "'Floyd Rose Treble side height 12th fret 1.7/32\" - 2.3/32\" (1.4mm - 1.9mm)'; bass side 2/32\" - 2.5/32\" (1.6-2.0 mm). Read via search extracts (page 403).",
+  "id": "spec-12",
+  "needsCheck": true
+ },
+ {
+  "brand": "PRS",
+  "models": "PRS SE electric guitars (6-string, non-Silver Sky)",
+  "instrument": "guitar",
+  "neckRelief": {
+   "value": ".3/64\" - .6/64\" (= .005\" - .010\")",
+   "mm": "0.1 - 0.3 (as published); exact conversion of .005\"-.010\" = 0.13 - 0.25",
+   "measuredAt": "8th fret",
+   "method": "Capo at 1st fret, string pressed at last fret, measured at 8th fret"
+  },
+  "actionBass": {
+   "value": "2/32\" - 2.5/32\"",
+   "mm": "1.6 - 2.0",
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "approx. 1.8/32\" - 2.3/32\" (imperial figures vary between PRS pages)",
+   "mm": "1.4 - 1.8",
+   "fret": 12
+  },
+  "nutNotes": "SE table also lists 1st-fret heights: treble side approx. .6/64\" - 1.5/64\" (0.2-0.6 mm), bass side 1/64\" - 2/64\" (0.4-0.8 mm) (column mapping inferred from extracted table; verify).",
+  "sourceUrls": [
+   "https://support.prsguitars.com/hc/en-us/articles/4414758390811-SE-Electric-Guitar-Setup-Specifications",
+   "https://support.prsguitarseurope.com/hc/en-us/articles/12714084719259-What-are-the-factory-specifications-for-my-PRS-SE-guitar-setup"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "'Relief for PRS SE guitars should measure .3/64\" - .6/64\" (.1mm - .3mm) at the 8th fret.' Extracted SE table row: '.6/64\" - 1.5/64\" (.2mm - .6mm) | 2.1/32\" - 2.2/32\" (1.4mm - 1.8mm) | 1/64\" - 2/64\" (.4mm - .8mm) | 2/32\" - 2.5/32\" (1.6mm - 2mm)'. UNCERTAIN: page blocked to direct fetch; values seen only as search-engine extracts with column labels missing.",
+  "id": "spec-13",
+  "needsCheck": true
+ },
+ {
+  "brand": "PRS",
+  "models": "PRS SE Silver Sky",
+  "instrument": "guitar",
+  "actionBass": {
+   "value": "2.3/32\" - 2.7/32\"",
+   "mm": "1.8 - 2.0 (as published)",
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "2/32\" - 2.5/32\"",
+   "mm": "1.7 - 2.0 (as published)",
+   "fret": 12
+  },
+  "sourceUrls": [
+   "https://support.prsguitars.com/hc/en-us/articles/4414784865179-What-are-the-factory-specifications-for-my-PRS-SE-Silver-Sky-guitar-setup",
+   "https://support.prsguitarseurope.com/hc/en-us/articles/12713965201563-What-are-the-factory-specifications-for-my-PRS-SE-Silver-Sky-guitar-setup"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "'Treble-side string height at 12th fret: 2/32\" - 2.5/32\" (1.7mm - 2 mm)'; 'Bass-side string height at 12th fret: 2.3/32\" - 2.7/32\" (1.8mm - 2 mm)'. Read via search extracts (page 403). Note PRS's own mm figures are rounded (2.7/32\" = 2.14 mm).",
+  "id": "spec-14",
+  "needsCheck": true
+ },
+ {
+  "brand": "PRS",
+  "models": "PRS U.S. / Maryland-made bass, 4-string",
+  "instrument": "bass",
+  "actionBass": {
+   "value": "2.6/32\" - 3/32\"",
+   "mm": "2.1 - 2.4",
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "2.2/32\" - 2.6/32\"",
+   "mm": "1.7 - 2.1",
+   "fret": 12
+  },
+  "actionMethod": "Top of fret to bottom of string; escalate from high string to low.",
+  "sourceUrls": [
+   "https://support.prsguitars.com/hc/en-us/articles/4414773863707-What-are-the-factory-specifications-for-my-U-S-PRS-bass-guitar-setup"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "U.S. bass table: 4-string treble 2.2/32\"-2.6/32\" (1.7-2.1mm), bass 2.6/32\"-3/32\" (2.1-2.4mm); 5-string bass side 2.7/32\"-3.2/32\" (2.2-2.5mm). A related PRS bass bridge article states 2.2/32\" (1.8mm) treble to 2.6/32\" (2.0mm) bass, 2.7/32\" (2.2mm) for low B. Read via search extracts (page 403).",
+  "id": "spec-15",
+  "needsCheck": true
+ },
+ {
+  "brand": "PRS",
+  "models": "PRS U.S. / Maryland-made bass, 5-string",
+  "instrument": "bass",
+  "actionBass": {
+   "value": "2.7/32\" - 3.2/32\"",
+   "mm": "2.2 - 2.5",
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "2.2/32\" - 2.6/32\"",
+   "mm": "1.7 - 2.1",
+   "fret": 12
+  },
+  "sourceUrls": [
+   "https://support.prsguitars.com/hc/en-us/articles/4414773863707-What-are-the-factory-specifications-for-my-U-S-PRS-bass-guitar-setup"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "See 4-string entry; 5-string bass side 2.7/32\" - 3.2/32\" (2.2-2.5 mm). Read via search extracts.",
+  "id": "spec-16",
+  "needsCheck": true
+ },
+ {
+  "brand": "PRS",
+  "models": "PRS SE bass",
+  "instrument": "bass",
+  "actionBass": {
+   "value": "2/32\" - 2.5/32\"",
+   "mm": "1.5 - 2.0 (as published)",
+   "fret": 12
+  },
+  "sourceUrls": [
+   "https://support.prsguitars.com/hc/en-us/articles/4414783683099-SE-Bass-Setup-Specifications"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "SE bass: 'The 12th-fret bass side is 2/32\" - 2.5/32\" (1.5mm - 2mm)'. Treble side not captured. UNCERTAIN: search extracts only (page 403); one extract gave 2.5/32\"-3/32\".",
+  "id": "spec-17",
+  "needsCheck": true
+ },
+ {
+  "brand": "Ibanez",
+  "models": "Ibanez electric guitars, 6-string (current Ibanez Maintenance Manual)",
+  "instrument": "guitar",
+  "neckRelief": {
+   "value": "0.3 - 0.5 mm",
+   "mm": "0.3 - 0.5",
+   "measuredAt": "8th fret",
+   "method": "Press 1st string at 1st fret and at the fret nearest the neck/body joint; measure gap at 8th fret; repeat for lowest string"
+  },
+  "actionBass": {
+   "value": "2.0 - 2.2 mm",
+   "mm": "2.0 - 2.2",
+   "fret": 14,
+   "side": "6th string"
+  },
+  "actionTreble": {
+   "value": "1.5 - 1.7 mm",
+   "mm": "1.5 - 1.7",
+   "fret": 14,
+   "side": "1st string"
+  },
+  "actionMethod": "Ruler at the 14th fret (NOT 12th), top of fret to bottom of string; other strings graduate between 1st and lowest. Release stud locks before adjusting where fitted.",
+  "intonationMethod": "Compare 12th-fret fretted note with 12th-fret harmonic on a tuner. Fretted lower than harmonic -> move saddle forward (shorten); fretted higher -> move saddle backward.",
+  "tuning": "6-string: E B G D A E (1st->6th); 7-string adds low B; 8-string: D# A# F# C# G# D# A# F; 9-string: E B G D A E B F# C#",
+  "otherSpecs": {
+   "extendedRange": "7-string: 7th string 2.2 - 2.4 mm; 8- and 9-string: 8th string 2.4 - 2.6 mm (at 14th fret)",
+   "trussRod": "Adjust in quarter-turn increments"
+  },
+  "sourceUrls": [
+   "https://www.hoshinogakki.co.jp/pdf/ibanez/manual/en/eg/maintenance_en.pdf",
+   "https://www.ibanez.com/world/support/manual/"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "'place a ruler at the 14th fret... this distance should be 1.5--1.7 mm for the first string, and 2.0 mm--2.2 mm for the sixth string'; 'make adjustments so that the gaps are in the range of 0.3 mm--0.5 mm' (8th fret). 'When shipped from the factory, Ibanez guitars are set up using the following tunings.' Read directly from the official PDF.",
+  "id": "spec-18",
+  "needsCheck": false
+ },
+ {
+  "brand": "Ibanez",
+  "models": "Ibanez electric basses (current Ibanez Maintenance Manual)",
+  "instrument": "bass",
+  "neckRelief": {
+   "value": "0.3 - 0.5 mm",
+   "mm": "0.3 - 0.5",
+   "measuredAt": "8th fret",
+   "method": "Press 1st string at 1st fret and at the fret nearest the neck/body joint; measure gap at 8th fret; repeat for lowest string"
+  },
+  "actionBass": {
+   "value": "about 2.5 mm",
+   "mm": "2.5",
+   "fret": 12,
+   "side": "low strings"
+  },
+  "actionTreble": {
+   "value": "about 2.0 mm",
+   "mm": "2.0",
+   "fret": 12,
+   "side": "high strings"
+  },
+  "intonationMethod": "Compare 12th-fret fretted note with 12th-fret harmonic on a tuner. Fretted lower than harmonic -> move saddle forward (shorten); fretted higher -> move saddle backward.",
+  "tuning": "4-string: G D A E (1st->4th); 5-string: G D A E B; 6-string: C G D A E B; 7-string: F C G D A E B",
+  "sourceUrls": [
+   "https://www.hoshinogakki.co.jp/pdf/ibanez/manual/en/eb/maintenance_en.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "'For bass, there should be about 2.0 mm at the 12th fret for the high strings and about 2.5 mm for the low strings'. Relief 0.3-0.5 mm at 8th fret (neck section is shared guitar/bass text). Read directly from the official PDF.",
+  "id": "spec-19",
+  "needsCheck": false
+ },
+ {
+  "brand": "Ernie Ball Music Man",
+  "models": "Music Man guitars (standard tuning; non-locking)",
+  "instrument": "guitar",
+  "neckRelief": {
+   "value": "no more than the thickness of a thick business card",
+   "mm": null,
+   "measuredAt": "7th fret",
+   "method": "Fret low string at first and last frets, check gap at 7th fret"
+  },
+  "actionBass": {
+   "value": "2/32\" - 5/64\"",
+   "mm": "1.59 - 1.98",
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "3/64\" - 2/32\"",
+   "mm": "1.19 - 1.59",
+   "fret": 12
+  },
+  "otherSpecs": {
+   "lockingTremoloAxis": {
+    "action": "4/64\" (1.6 mm) across all open strings at 12th fret",
+    "note": "Bridge height via pivot screws; no exact spec for bridge height relative to body/pickguard."
+   },
+   "tremoloFloat": "Standard float height is measured at 1 1/2 steps on the G-string (i.e. pulling up raises G by 1.5 steps)"
+  },
+  "sourceUrls": [
+   "https://www.music-man.com/faq"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Music Man FAQ: guitar string height at 12th fret, standard tuning: bass side 2/32\" (1.59mm) - 5/64\" (1.98mm), treble side 3/64\" (1.19mm) - 2/32\" (1.59mm); relief 'no more than the thickness of a thick business card'. FAQ page returned 403 to direct fetch; read via search extracts.",
+  "id": "spec-20",
+  "needsCheck": true
+ },
+ {
+  "brand": "Ernie Ball Music Man",
+  "models": "Music Man basses, 4-string (StingRay, Sterling, Bongo etc.)",
+  "instrument": "bass",
+  "neckRelief": {
+   "value": "no more than about a business card's thickness",
+   "mm": "not published in mm",
+   "method": "Hold lowest string at two frets and tap in the middle (per FAQ); exact frets as described in FAQ"
+  },
+  "actionBass": {
+   "value": "3/32\" - 7/64\"",
+   "mm": "2.38 - 2.78",
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "5/64\" - 7/64\"",
+   "mm": "1.98 - 2.78",
+   "fret": 12
+  },
+  "pickupHeight": {
+   "method": "From the plastic pickup cover to the bottom of the G string; bass side parallel with pickguard",
+   "values": [
+    {
+     "pickupType": "Single pickup / bridge pickup (dual & triple)",
+     "treble": "6/32\" (G string)",
+     "trebleMm": 4.76
+    },
+    {
+     "pickupType": "Neck pickup (dual/triple)",
+     "treble": "8/32\"",
+     "trebleMm": 6.35
+    },
+    {
+     "pickupType": "Middle pickup (triple)",
+     "treble": "7/32\"",
+     "trebleMm": 5.56
+    }
+   ]
+  },
+  "sourceUrls": [
+   "https://www.music-man.com/faq"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "'If you have a single pickup bass set the pickup height to 6/32\" from the plastic pickup cover to the bottom of the G string'; neck pickup 8/32\"; middle 7/32\". 4-string action 3/32\"-7/64\" bass side, 5/64\"-7/64\" treble side at 12th fret. Read via search extracts (403). Relief fret positions unclear in extracts.",
+  "id": "spec-21",
+  "needsCheck": true
+ },
+ {
+  "brand": "Yamaha",
+  "models": "Yamaha electric guitars (Pacifica, Revstar etc.; generic Yamaha Electric Guitar Owner's Manual)",
+  "instrument": "guitar",
+  "neckRelief": {
+   "value": "slightly concave (no numeric value published)",
+   "mm": null,
+   "method": "Check after each 1/2 turn of truss rod nut; allow 5-10 min to settle"
+  },
+  "actionBass": {
+   "value": "2.4 mm (6th string)",
+   "mm": 2.4,
+   "fret": "last fret",
+   "tolerance": "±0.2 mm (older manual)"
+  },
+  "actionTreble": {
+   "value": "1.9 mm (1st string)",
+   "mm": 1.9,
+   "fret": "last fret",
+   "tolerance": "±0.2 mm (older manual)"
+  },
+  "actionMethod": "Space between top of the LAST fret and bottom of string. Per string: 1st 1.9, 2nd 2.0, 3rd 2.1, 4th 2.2, 5th 2.3, 6th 2.4 mm. Adjust truss rod first.",
+  "pickupHeight": {
+   "method": "Pole pieces normally about 2-3 mm from the strings (string fretted position not stated in guitar manual)",
+   "values": [
+    {
+     "pickupType": "all",
+     "bass": "2-3 mm",
+     "treble": "2-3 mm"
+    }
+   ]
+  },
+  "intonationMethod": "Compare 12th-fret harmonic with 12th-fret fretted note; fretted higher -> move saddle back; lower -> move forward.",
+  "otherSpecs": {
+   "tremolo": "Three springs factory installed; adjust spring tension so vibrato bridge plate is parallel to the guitar top when tuned to pitch (re-adjust when changing string gauge)."
+  },
+  "sourceUrls": [
+   "https://data.yamaha.com/files/download/other_assets/2/335682/EG_QC67530_body_en_web.pdf",
+   "https://usa.yamaha.com/files/download/other_assets/5/319375/guitar_manual.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "'Adjust so that the space between the string and the last fret measures as follows: 1st E 1.9 mm ... 6th E 2.4 mm'. Older manual: '1st string: 1.9 ± 0.2 mm; 6th string: 2.4 ± 0.2 mm'. 'The curvature of the neck should be slightly concave.' Read directly from Yamaha PDFs.",
+  "id": "spec-22",
+  "needsCheck": false
+ },
+ {
+  "brand": "Yamaha",
+  "models": "Yamaha electric basses (TRBX, BB etc.; generic Yamaha Electric Bass Owner's Manual)",
+  "instrument": "bass",
+  "neckRelief": {
+   "value": "slightly concave (no numeric value published)",
+   "mm": null
+  },
+  "actionBass": {
+   "value": "3.0 mm (E string); 3.1 mm (low B)",
+   "mm": 3.0,
+   "fret": "last fret"
+  },
+  "actionTreble": {
+   "value": "2.7 mm (G string); 2.6 mm (high C)",
+   "mm": 2.7,
+   "fret": "last fret"
+  },
+  "actionMethod": "Space between string and last fret: high C 2.6, G 2.7, D 2.8, A 2.9, E 3.0, low B 3.1 mm. Adjust truss rod first.",
+  "pickupHeight": {
+   "method": "Bottom of string to top of adjustable pole piece while fretting the highest fret",
+   "values": [
+    {
+     "pickupType": "all",
+     "bass": "2-3 mm",
+     "treble": "2-3 mm"
+    }
+   ]
+  },
+  "intonationMethod": "Compare 12th-fret harmonic with 12th-fret fretted note and adjust saddle.",
+  "sourceUrls": [
+   "https://data.yamaha.com/files/download/other_assets/7/803137/ZV54671_ElectricBass_OM_EN_C0.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Table 'TUNING / HEIGHT': High C 2.6 mm, G 2.7, D 2.8, A 2.9, E 3.0, Low B 3.1 (last fret). 'we recommend measuring a distance of 2-3 millimeters between the bottom of string and the top of adjustable pole piece while fretting the highest fret.' Read directly.",
+  "id": "spec-23",
+  "needsCheck": false
+ },
+ {
+  "brand": "ESP/LTD",
+  "models": "ESP / LTD 6-string guitars",
+  "instrument": "guitar",
+  "neckRelief": {
+   "value": ".3 mm - .5 mm (.010\" - .020\") \"is usually plenty of bow\"",
+   "mm": "0.3 - 0.5 (as published; .010\"-.020\" = 0.25-0.51)",
+   "measuredAt": "frets 7-9",
+   "method": "Hold string at 1st fret and at neck/body joint (~16th fret), tap middle (frets 7-9); feeler gauge optional"
+  },
+  "actionBass": {
+   "value": "2.0 mm (5/64\") minimum",
+   "mm": 2.0,
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "1.5 mm (1/16\") minimum",
+   "mm": 1.5,
+   "fret": 12
+  },
+  "actionMethod": "At 12th fret, top of fret to bottom of string, on high and low outside strings; tune and adjust truss rod first.",
+  "pickupHeight": {
+   "method": "Maximum bridge pickup heights as set at the ESP factory; measured from top of pickup to bottom of string while holding strings down at the last fret. Pickups balanced to equal volume at factory.",
+   "values": [
+    {
+     "pickupType": "bridge pickup (maximum)",
+     "bass": "2.5 mm (3/32\")",
+     "treble": "1.5 mm (1/16\")"
+    }
+   ]
+  },
+  "intonationMethod": "Compare 12th-fret harmonic with fretted 12th-fret note; sharp -> saddle back, flat -> saddle forward; use even fretting pressure.",
+  "stringGauge": "w/ trem: 9-11-16-24-32-42; non-trem: 10-13-17-26-36-46",
+  "tuning": "E A D G B E",
+  "otherSpecs": {
+   "note": "ESP lists these as MINIMUM string action heights; 'Setting your string action lower than factory settings may result in buzzing or rattling, and is not recommended.' Manual file metadata dated 2005."
+  },
+  "sourceUrls": [
+   "https://dk1xgl0d43mu1.cloudfront.net/user_files/esp/site_assets/000/000/436/original.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "ESP Owner's Manual & Warranty: 'Minimum String Action Heights' table and 'Maximum Bridge Pickup Heights' table; 'About .3 mm - .5 mm (.010\" - .020\") is usually plenty of bow'. Read directly from ESP-hosted PDF.",
+  "id": "spec-24",
+  "needsCheck": false
+ },
+ {
+  "brand": "ESP/LTD",
+  "models": "ESP / LTD 7-string guitars and baritones",
+  "instrument": "guitar",
+  "neckRelief": {
+   "value": ".3 mm - .5 mm (.010\" - .020\") \"is usually plenty of bow\"",
+   "mm": "0.3 - 0.5 (as published; .010\"-.020\" = 0.25-0.51)",
+   "measuredAt": "frets 7-9",
+   "method": "Hold string at 1st fret and at neck/body joint (~16th fret), tap middle (frets 7-9); feeler gauge optional"
+  },
+  "actionBass": {
+   "value": "2.5 mm (3/32\") minimum",
+   "mm": 2.5,
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "1.5 mm (1/16\") minimum",
+   "mm": 1.5,
+   "fret": 12
+  },
+  "actionMethod": "At 12th fret, top of fret to bottom of string, on high and low outside strings; tune and adjust truss rod first.",
+  "pickupHeight": {
+   "method": "Maximum bridge pickup heights as set at the ESP factory; measured from top of pickup to bottom of string while holding strings down at the last fret. Pickups balanced to equal volume at factory.",
+   "values": [
+    {
+     "pickupType": "bridge pickup (maximum)",
+     "bass": "2.5 mm (3/32\")",
+     "treble": "1.5 mm (1/16\")"
+    }
+   ]
+  },
+  "intonationMethod": "Compare 12th-fret harmonic with fretted 12th-fret note; sharp -> saddle back, flat -> saddle forward; use even fretting pressure.",
+  "stringGauge": "7-str: 10-13-17-26-36-46-56; 6-str baritone: 13-17-26W-36-46-56",
+  "tuning": "7-str: B E A D G B E; 6-str baritone: B E A D F# B",
+  "otherSpecs": {
+   "note": "ESP lists these as MINIMUM string action heights; 'Setting your string action lower than factory settings may result in buzzing or rattling, and is not recommended.' Manual file metadata dated 2005."
+  },
+  "sourceUrls": [
+   "https://dk1xgl0d43mu1.cloudfront.net/user_files/esp/site_assets/000/000/436/original.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "ESP Owner's Manual & Warranty: 'Minimum String Action Heights' table and 'Maximum Bridge Pickup Heights' table; 'About .3 mm - .5 mm (.010\" - .020\") is usually plenty of bow'. Read directly from ESP-hosted PDF.",
+  "id": "spec-25",
+  "needsCheck": false
+ },
+ {
+  "brand": "ESP/LTD",
+  "models": "ESP / LTD 8-string guitars / baritones",
+  "instrument": "guitar",
+  "neckRelief": {
+   "value": ".3 mm - .5 mm (.010\" - .020\") \"is usually plenty of bow\"",
+   "mm": "0.3 - 0.5 (as published; .010\"-.020\" = 0.25-0.51)",
+   "measuredAt": "frets 7-9",
+   "method": "Hold string at 1st fret and at neck/body joint (~16th fret), tap middle (frets 7-9); feeler gauge optional"
+  },
+  "actionBass": {
+   "value": "2.8 mm (7/64\") minimum",
+   "mm": 2.8,
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "1.5 mm (1/16\") minimum",
+   "mm": 1.5,
+   "fret": 12
+  },
+  "actionMethod": "At 12th fret, top of fret to bottom of string, on high and low outside strings; tune and adjust truss rod first.",
+  "pickupHeight": {
+   "method": "Maximum bridge pickup heights as set at the ESP factory; measured from top of pickup to bottom of string while holding strings down at the last fret. Pickups balanced to equal volume at factory.",
+   "values": [
+    {
+     "pickupType": "bridge pickup (maximum)",
+     "bass": "2.5 mm (3/32\")",
+     "treble": "1.5 mm (1/16\")"
+    }
+   ]
+  },
+  "intonationMethod": "Compare 12th-fret harmonic with fretted 12th-fret note; sharp -> saddle back, flat -> saddle forward; use even fretting pressure.",
+  "stringGauge": "10-13-17-26-36-46-56-68",
+  "tuning": "F# B E A D G B E",
+  "otherSpecs": {
+   "note": "ESP lists these as MINIMUM string action heights; 'Setting your string action lower than factory settings may result in buzzing or rattling, and is not recommended.' Manual file metadata dated 2005."
+  },
+  "sourceUrls": [
+   "https://dk1xgl0d43mu1.cloudfront.net/user_files/esp/site_assets/000/000/436/original.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "ESP Owner's Manual & Warranty: 'Minimum String Action Heights' table and 'Maximum Bridge Pickup Heights' table; 'About .3 mm - .5 mm (.010\" - .020\") is usually plenty of bow'. Read directly from ESP-hosted PDF.",
+  "id": "spec-26",
+  "needsCheck": false
+ },
+ {
+  "brand": "ESP/LTD",
+  "models": "ESP / LTD 4-string basses",
+  "instrument": "bass",
+  "neckRelief": {
+   "value": ".3 mm - .5 mm (.010\" - .020\") \"is usually plenty of bow\"",
+   "mm": "0.3 - 0.5 (as published; .010\"-.020\" = 0.25-0.51)",
+   "measuredAt": "frets 7-9",
+   "method": "Hold string at 1st fret and at neck/body joint (~16th fret), tap middle (frets 7-9); feeler gauge optional"
+  },
+  "actionBass": {
+   "value": "2.8 mm (7/64\") minimum",
+   "mm": 2.8,
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "2.0 mm (5/64\") minimum",
+   "mm": 2.0,
+   "fret": 12
+  },
+  "actionMethod": "At 12th fret, top of fret to bottom of string, on high and low outside strings; tune and adjust truss rod first.",
+  "pickupHeight": {
+   "method": "Maximum bridge pickup heights as set at the ESP factory; measured from top of pickup to bottom of string while holding strings down at the last fret. Pickups balanced to equal volume at factory.",
+   "values": [
+    {
+     "pickupType": "bridge pickup (maximum)",
+     "bass": "3.5 mm (9/64\")",
+     "treble": "2.5 mm (3/32\")"
+    }
+   ]
+  },
+  "intonationMethod": "Compare 12th-fret harmonic with fretted 12th-fret note; sharp -> saddle back, flat -> saddle forward; use even fretting pressure.",
+  "stringGauge": "45-65-85-105 (detuned: 70-90-110-130)",
+  "tuning": "E A D G (detuned: B E A D)",
+  "otherSpecs": {
+   "note": "ESP lists these as MINIMUM string action heights; 'Setting your string action lower than factory settings may result in buzzing or rattling, and is not recommended.' Manual file metadata dated 2005."
+  },
+  "sourceUrls": [
+   "https://dk1xgl0d43mu1.cloudfront.net/user_files/esp/site_assets/000/000/436/original.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "ESP Owner's Manual & Warranty: 'Minimum String Action Heights' table and 'Maximum Bridge Pickup Heights' table; 'About .3 mm - .5 mm (.010\" - .020\") is usually plenty of bow'. Read directly from ESP-hosted PDF.",
+  "id": "spec-27",
+  "needsCheck": false
+ },
+ {
+  "brand": "ESP/LTD",
+  "models": "ESP / LTD 5-, 6- and 8-string basses",
+  "instrument": "bass",
+  "neckRelief": {
+   "value": ".3 mm - .5 mm (.010\" - .020\") \"is usually plenty of bow\"",
+   "mm": "0.3 - 0.5 (as published; .010\"-.020\" = 0.25-0.51)",
+   "measuredAt": "frets 7-9",
+   "method": "Hold string at 1st fret and at neck/body joint (~16th fret), tap middle (frets 7-9); feeler gauge optional"
+  },
+  "actionBass": {
+   "value": "3.2 mm (1/8\") minimum",
+   "mm": 3.2,
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "2.0 mm (5/64\") minimum",
+   "mm": 2.0,
+   "fret": 12
+  },
+  "actionMethod": "At 12th fret, top of fret to bottom of string, on high and low outside strings; tune and adjust truss rod first.",
+  "pickupHeight": {
+   "method": "Maximum bridge pickup heights as set at the ESP factory; measured from top of pickup to bottom of string while holding strings down at the last fret. Pickups balanced to equal volume at factory.",
+   "values": [
+    {
+     "pickupType": "bridge pickup (maximum)",
+     "bass": "3.5 mm (9/64\")",
+     "treble": "2.5 mm (3/32\")"
+    }
+   ]
+  },
+  "intonationMethod": "Compare 12th-fret harmonic with fretted 12th-fret note; sharp -> saddle back, flat -> saddle forward; use even fretting pressure.",
+  "stringGauge": "5-str: 45-65-85-105-125; 6-str: 30-45-65-85-105-125",
+  "tuning": "5-str: B E A D G; 6-str: B E A D G C",
+  "otherSpecs": {
+   "note": "ESP lists these as MINIMUM string action heights; 'Setting your string action lower than factory settings may result in buzzing or rattling, and is not recommended.' Manual file metadata dated 2005."
+  },
+  "sourceUrls": [
+   "https://dk1xgl0d43mu1.cloudfront.net/user_files/esp/site_assets/000/000/436/original.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "ESP Owner's Manual & Warranty: 'Minimum String Action Heights' table and 'Maximum Bridge Pickup Heights' table; 'About .3 mm - .5 mm (.010\" - .020\") is usually plenty of bow'. Read directly from ESP-hosted PDF.",
+  "id": "spec-28",
+  "needsCheck": false
+ },
+ {
+  "brand": "Jackson",
+  "models": "Jackson electric guitars (6- and 7-string)",
+  "instrument": "guitar",
+  "neckRelief": {
+   "value": "0.007\" - 0.008\"",
+   "mm": "0.18 - 0.2",
+   "measuredAt": "7th fret",
+   "method": "Tuned to pitch, capo at 1st fret, depress low E at last fret, measure at 7th fret (manual text says 'around .010\"' in the procedure; factory-spec table says .007-.008\")"
+  },
+  "actionBass": {
+   "value": "4/64\"",
+   "mm": 1.59,
+   "fret": 17
+  },
+  "actionTreble": {
+   "value": "3/64\"",
+   "mm": 1.19,
+   "fret": 17
+  },
+  "actionMethod": "Bottom of string to top of 17th fret, tuned to pitch, no capo.",
+  "pickupHeight": {
+   "method": "Fret all strings at the last fret; 6\" ruler from bottom of strings to top of pole pieces",
+   "values": [
+    {
+     "pickupType": "Humbucker",
+     "bass": "4/64\"",
+     "treble": "4/64\"",
+     "bassMm": 1.59,
+     "trebleMm": 1.59
+    },
+    {
+     "pickupType": "Standard single coil",
+     "bass": "5/64\"",
+     "treble": "4/64\"",
+     "bassMm": 1.98,
+     "trebleMm": 1.59
+    },
+    {
+     "pickupType": "Noiseless single coil",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38,
+     "note": "manual prints 3.6 mm / 2.4 mm; 8/64\" is actually 3.18 mm"
+    }
+   ]
+  },
+  "intonationMethod": "12th-fret harmonic vs fretted note; sharp -> saddle rearward, flat -> forward; unlock nut on double-locking tremolo guitars before retuning.",
+  "stringGauge": "6-string: .009 .011 .016 .024 .032 .042; 7-string w/ trem adds .052; 7-string w/o trem adds .054",
+  "otherSpecs": {
+   "tremoloSpringTension": "Balance spring tension with string tension so bridge plate sits parallel with the body.",
+   "warranty": "Problems from lowering string height below factory specs not covered by warranty."
+  },
+  "sourceUrls": [
+   "https://assets.ctfassets.net/4jcppgetbqrc/2ij831nbwkKOQqyEssKGu/078cf8200da122322833d13dc22e1910/Jackson-Owners-Manual.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Jackson Owner's Manual FACTORY SPECS: Neck relief GUITAR .007\" - .008\" (.18mm - .20mm); String height GUITAR bass side 4/64\" (1.6mm), treble side 3/64\" (1.2mm); pickup heights table. Read directly from Fender/Jackson-hosted PDF.",
+  "id": "spec-29",
+  "needsCheck": false
+ },
+ {
+  "brand": "Jackson",
+  "models": "Jackson bass guitars (4- and 5-string)",
+  "instrument": "bass",
+  "neckRelief": {
+   "value": "0.012\" - 0.014\"",
+   "mm": "0.3 - 0.36"
+  },
+  "actionBass": {
+   "value": "6/64\"",
+   "mm": 2.38,
+   "fret": 17
+  },
+  "actionTreble": {
+   "value": "5/64\"",
+   "mm": 1.98,
+   "fret": 17
+  },
+  "pickupHeight": {
+   "method": "Fret all strings at the last fret; 6\" ruler from bottom of strings to top of pole pieces",
+   "values": [
+    {
+     "pickupType": "Humbucker",
+     "bass": "4/64\"",
+     "treble": "4/64\"",
+     "bassMm": 1.59,
+     "trebleMm": 1.59
+    },
+    {
+     "pickupType": "Standard single coil",
+     "bass": "5/64\"",
+     "treble": "4/64\"",
+     "bassMm": 1.98,
+     "trebleMm": 1.59
+    },
+    {
+     "pickupType": "Noiseless single coil",
+     "bass": "8/64\"",
+     "treble": "6/64\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38,
+     "note": "manual prints 3.6 mm / 2.4 mm; 8/64\" is actually 3.18 mm"
+    }
+   ]
+  },
+  "intonationMethod": "12th-fret harmonic vs fretted note; sharp -> saddle rearward, flat -> forward; unlock nut on double-locking tremolo guitars before retuning.",
+  "stringGauge": "4-string: .045 .065 .085 .100; 5-string adds .125",
+  "sourceUrls": [
+   "https://assets.ctfassets.net/4jcppgetbqrc/2ij831nbwkKOQqyEssKGu/078cf8200da122322833d13dc22e1910/Jackson-Owners-Manual.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Jackson Owner's Manual: Neck relief BASS .012\" - .014\" (.30mm - .36mm); String height BASS 6/64\" (2.4mm) bass side, 5/64\" (2.0mm) treble side (17th fret per manual's string-height section). Pickup table is not split guitar/bass. Read directly.",
+  "id": "spec-30",
+  "needsCheck": false
+ },
+ {
+  "brand": "Charvel",
+  "models": "Charvel electric guitars",
+  "instrument": "guitar",
+  "neckRelief": {
+   "value": ".020\" \"or whatever you are comfortable with\"",
+   "mm": 0.51,
+   "measuredAt": "8th fret",
+   "method": "Tuned to pitch, fret at 1st fret and at body/neck joint, measure at 8th fret; adjust in 1/4-turn increments"
+  },
+  "actionBass": {
+   "value": "1.5 mm",
+   "mm": 1.5,
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "1.5 mm",
+   "mm": 1.5,
+   "fret": 12
+  },
+  "actionMethod": "Bottom of string to top of 12th fret.",
+  "stringGauge": ".009 .011 .016 .024 .032 .042",
+  "intonationMethod": "Ring 12th-fret harmonic and match to fretted 12th-fret note with an electronic tuner.",
+  "otherSpecs": {
+   "tremoloSpringTension": "Best setting, for intonation's sake, is exactly parallel to the body.",
+   "pickupNotes": "Humbuckers should be set level (no numeric height given)."
+  },
+  "sourceUrls": [
+   "https://assets.ctfassets.net/7qp76lh1i6tg/49LYSTSVf6h3DBLaCTuYDe/992e5c1340d5657b646584ad7e8f9766/Charvel_Owner_s_Manual_and_Warranty.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Charvel Owner's Manual: 'The following are Charvel's factory string height settings... between the bottom of the string and the top of the 12th fret' — Electric Guitar 1.5mm treble / 1.5mm bass. 'The space between the top of the 8th fret and bottom of the string should be .020 or whatever you are comfortable with.' .020\" relief is unusually large; reproduced as printed. Read directly.",
+  "id": "spec-31",
+  "needsCheck": false
+ },
+ {
+  "brand": "Gretsch",
+  "models": "Gretsch electric guitars",
+  "instrument": "guitar",
+  "neckRelief": {
+   "value": ".008\"",
+   "mm": 0.2,
+   "measuredAt": "8th fret"
+  },
+  "actionBass": {
+   "value": "4/64\"",
+   "mm": 1.59,
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "4/64\"",
+   "mm": 1.59,
+   "fret": 12
+  },
+  "actionMethod": "From top of 12th fret to bottom of string",
+  "nutNotes": "Nut height (without \"zero\" fret): bass side .020\" (0.51 mm), treble side .018\" (0.46 mm)",
+  "pickupHeight": {
+   "method": "For humbucking and single-coil pickups with height adjustment (measurement point not stated). Filtertron and Dynasonic pickups are mounted directly to the top and are not adjustable.",
+   "values": [
+    {
+     "pickupType": "humbucking / single coil (adjustable)",
+     "bass": "3/32\"",
+     "treble": "2/32\"",
+     "bassMm": 2.38,
+     "trebleMm": 1.59
+    }
+   ]
+  },
+  "stringGauge": "Specs are for the standard gauge Gretsch strings fitted at the factory",
+  "otherSpecs": {
+   "note": "'These are minimum specifications, meant to guide you, not to be taken as hard and fast rules.'"
+  },
+  "sourceUrls": [
+   "https://www.fmicassets.com/Damroot/Original/10003/Gretsch%20Setup%20Specs%20pdf.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Gretsch 'Acoustic and Electric Guitar and Bass Guitar Set-up Specifications': Electric Guitar — Nut .020\"/.018\", Relief (at 8th fret) .008\", String height at 12th fret 4/64\" / 4/64\"; Pickup height 3/32 bass, 2/32 treble. Read directly.",
+  "id": "spec-32",
+  "needsCheck": false
+ },
+ {
+  "brand": "Gretsch",
+  "models": "Gretsch bass guitars",
+  "instrument": "bass",
+  "neckRelief": {
+   "value": ".008\"",
+   "mm": 0.2,
+   "measuredAt": "8th fret"
+  },
+  "actionBass": {
+   "value": "4/64\"",
+   "mm": 1.59,
+   "fret": 12
+  },
+  "actionTreble": {
+   "value": "4/64\"",
+   "mm": 1.59,
+   "fret": 12
+  },
+  "nutNotes": "Nut height (without \"zero\" fret): .022\" (0.56 mm) bass and treble side",
+  "pickupHeight": {
+   "method": "Adjustable humbucking/single-coil pickups only; Filtertron/Dynasonic not adjustable",
+   "values": [
+    {
+     "pickupType": "humbucking / single coil (adjustable)",
+     "bass": "4/32\"",
+     "treble": "3/32\"",
+     "bassMm": 3.17,
+     "trebleMm": 2.38
+    }
+   ]
+  },
+  "sourceUrls": [
+   "https://www.fmicassets.com/Damroot/Original/10003/Gretsch%20Setup%20Specs%20pdf.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Gretsch set-up spec sheet, Bass Guitar: Nut .022\"/.022\", Relief .008\" at 8th fret, String height at 12th fret 4/64\"/4/64\"; Pickup height 4/32 bass, 3/32 treble. Read directly.",
+  "id": "spec-33",
+  "needsCheck": false
+ },
+ {
+  "brand": "Rickenbacker",
+  "models": "Rickenbacker guitars (6- and 12-string, full and short scale)",
+  "instrument": "guitar",
+  "neckRelief": {
+   "value": "almost dead straight (preference); no numeric value published",
+   "mm": null,
+   "method": "Sight neck with body on a level table at approx. 45 degrees, holding top horn; truss rod nut 1/4 turn at a time"
+  },
+  "stringGauge": "Full scale 6-string: 10-13-17-26-36-46 (Round Wound NikL); 12-string: 10-13-20-26-36-46 with harmony 10-13-10-13-20-26; short scale: 12-16-20W-32-42-54",
+  "intonationMethod": "Neck must be dead straight before intonation; compare 12th-fret fretted note with open 12th-fret harmonic.",
+  "sourceUrls": [
+   "https://www.rickenbacker.com/pdfs/manual.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Rickenbacker manual: 'A slight under bow (relief) is common on non-Rickenbacker instruments... you may prefer to adjust a RIC neck almost dead straight depending on the playing action preferred.' No numeric action or pickup-height spec published. Read directly.",
+  "id": "spec-34",
+  "needsCheck": false
+ },
+ {
+  "brand": "Rickenbacker",
+  "models": "Rickenbacker 4-string basses (4003 etc.)",
+  "instrument": "bass",
+  "neckRelief": {
+   "value": "almost dead straight (preference); no numeric value published",
+   "mm": null
+  },
+  "stringGauge": "45-55-75-105 Round Wound",
+  "sourceUrls": [
+   "https://www.rickenbacker.com/pdfs/manual.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Same manual; 'All Four String Bass Guitars — Round Wound 45-55-75-105'. No numeric action spec.",
+  "id": "spec-35",
+  "needsCheck": false
+ },
+ {
+  "brand": "Sire",
+  "models": "Sire Marcus Miller basses",
+  "instrument": "bass",
+  "neckRelief": {
+   "value": "0.3 - 0.5 mm",
+   "mm": "0.3 - 0.5",
+   "measuredAt": "8th fret",
+   "method": "Press thickest string at 1st and 17th frets"
+  },
+  "pickupHeight": {
+   "method": "General setting, adjust to taste (fretting position not stated)",
+   "values": [
+    {
+     "pickupType": "all (4-string)",
+     "bass": "3 mm (4th string)",
+     "treble": "2.5 mm (1st string)",
+     "bassMm": 3.0,
+     "trebleMm": 2.5
+    }
+   ]
+  },
+  "stringGauge": ".045 - .100 (5-string low B .130)",
+  "sourceUrls": [
+   "https://www.manualslib.com/manual/2594452/Sire-Bass.html"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "Sire bass user manual: 'distance from the 8th fret is about 0.3mm to 0.5mm when the 1st and 17th frets are pressed'; pickup height '1st string: 2.5mm / 4th string: 3mm'. Official manual read via ManualsLib mirror. No string-height (action) value published.",
+  "id": "spec-36",
+  "needsCheck": false
+ },
+ {
+  "brand": "Warwick",
+  "models": "Warwick basses (German Pro Series, Custom Shop, RockBass)",
+  "instrument": "bass",
+  "neckRelief": {
+   "value": "0.6 - 1 mm (0.02\" - 0.04\")",
+   "mm": "0.6 - 1.0",
+   "measuredAt": "7th fret",
+   "method": "Press lowest string at 1st and last fret; measure at 7th fret. Truss rod in small steps (1/4 - 1/2 turn); re-check after ~1 hour and next day."
+  },
+  "actionBass": {
+   "value": "approx. 2.5 mm (B or E string)",
+   "mm": 2.5,
+   "fret": 24
+  },
+  "actionTreble": {
+   "value": "approx. 2 mm (G string)",
+   "mm": 2.0,
+   "fret": 24
+  },
+  "actionMethod": "Bottom of string to top of 24th fret (older 'Official Owner's Manual For All Warwick Basses').",
+  "nutNotes": "Just A Nut III: press string at 3rd fret; gap between 1st fret and string should not exceed 0.3 mm / 0.01\" ('thickness of a business card').",
+  "pickupHeight": {
+   "method": "Press lowest and highest string at the highest (last) fret",
+   "values": [
+    {
+     "pickupType": "MEC pickups (factory)",
+     "bass": "2 mm",
+     "treble": "2 mm",
+     "bassMm": 2.0,
+     "trebleMm": 2.0
+    }
+   ]
+  },
+  "stringGauge": "RockBass 4-string: .045 .065 .085 .105 (Warwick Red Label); 5-string adds .135 tapered core",
+  "intonationMethod": "3-D bridge: intonation screws clockwise lengthen string, counter-clockwise shorten.",
+  "sourceUrls": [
+   "https://www.warwickbass.com/warwick/data/Warwick.de/Technical%20PDF/Manuals/2017/WW_RockBass_2017_Manual_EN_1.pdf",
+   "https://www.warwick.de/warwick/data/Warwick.de/Technical%20PDF/Manuals/2016/Manual_WW_CS_2016_E.pdf",
+   "https://c3.zzounds.com/media/manual-c6d2acf0759f0e170d0c3e28fa31072d.pdf"
+  ],
+  "sourceType": "official",
+  "retrievedNote": "'it should read between 0.6 and 1 mm (0.02\" and 0.04\")' (7th fret); 'pressing the lowest and highest string at the highest fret will create a distance of 2 mm between strings and pickup'. Action 'approximately 2 mm between the bottom of the G string and the top of the 24th fret' and about 2.5 mm on B/E side from older manual (via search extracts; that PDF was not fetched directly). Others read directly.",
+  "id": "spec-37",
+  "needsCheck": true
+ }
+]

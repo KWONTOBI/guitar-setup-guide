@@ -8,6 +8,8 @@ import { usePalette } from '@/ui/theme';
 
 const shortcuts: { icon: string; label: string; href: Href }[] = [
   { icon: '🧰', label: '공구 모음', href: '/tools' },
+  { icon: '🏭', label: '공장 출고 수치', href: '/specs' },
+  { icon: '🌟', label: '아티스트 셋업', href: '/artists' },
 ];
 
 export default function Home() {

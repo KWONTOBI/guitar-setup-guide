@@ -1,0 +1,720 @@
+[
+ {
+  "name": "Stevie Ray Vaughan",
+  "instrument": "guitar",
+  "mainInstrument": "Fender Stratocaster 'Number One'",
+  "stringGauge": "Heavy: about .013 high E to .058-.060 low E (GHS Nickel Rockers .013-.015-.019p-.028-.038-.058 per SRV researcher Craig Hopkins). Sometimes dropped to an .011 high E when his fingertips were damaged.",
+  "tuning": "E-flat (down a half step)",
+  "action": "High. Tech Rene Martinez (Mojotone): at the 12th fret, 5/32\" on low E, A and D; 4/32\" on G, B and high E. Craig Hopkins' page lists 5/64\" treble E and 7/64\" bass E (CONFLICT, see notes).",
+  "neckRelief": "Craig Hopkins' page: .012\" relief at the 7th-9th frets (no named measurer). Martinez set the neck 'straight' before adjusting everything else.",
+  "fretSize": "Martinez moved him from medium frets to jumbos ('the biggest fret we could put on there') because he wore frets out quickly. Fender's production SRV signature model lists narrow-tall frets with a 12\" radius.",
+  "tremoloSetup": "Left-handed (upside-down) vintage tremolo on a right-handed guitar. Martinez set the bridge flat on the body with all five springs installed.",
+  "pickupHeight": "Martinez: as close to the strings as possible without it bothering him. He explained that the extra output was volume, not tone.",
+  "otherNotes": "Martinez pressed the heavy strings down at the saddles so they ran straight from saddle to nut. Vaughan on his tuning: 'I can't sing in E; it's gotta be in E-flat.'",
+  "sources": [
+   {
+    "url": "https://mojotone.com/blog/part-4-on-the-road-with-stevie-ray-vaughans-stratocasters",
+    "title": "Mojotone: On the Road with Stevie Ray Vaughan's Stratocasters (Rene Martinez)",
+    "quoteOrParaphrase": "\"At the 12th fret, the measurement for the big E was 5/32nds, same for the A and the D.\" G, B and E were lower, at 4/32nds. \"First, the tremolo bridge had to be flat on the body\"; \"all five springs\"; \"he used around a .013 up to a 58 or 60.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://musicradar.com/news/guitars/interview-stevie-ray-vaughans-guitar-tech-rene-martinez-267030",
+    "title": "MusicRadar: Stevie Ray Vaughan's tech Rene Martinez (Joe Bosso interview)",
+    "quoteOrParaphrase": "\"He started with a .013 and ended with a .060.\" Tuned to E-flat: \"I can't sing in E; it's gotta be in E-flat.\" He had used medium frets but wore them out, so Martinez suggested jumbos. Left-handed tremolo on a right-handed guitar.",
+    "viaSearch": false
+   },
+   {
+    "url": "https://guitarplayer.com/players/ive-got-a-hole-in-my-finger-stevie-ray-vaughan-on-the-trials-and-tribulations-of-heavy-strings",
+    "title": "Guitar Player (Feb 1990 interview): Stevie Ray Vaughan on heavy strings",
+    "quoteOrParaphrase": "SRV: \"I like the sound of them, I really do, even though it's painful to use them.\" \"I'm using a lighter setup now because I've got a hole in my finger.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://craighopkins.com/?p=470",
+    "title": "Craig Hopkins (SRV historian): SRV Guitars, Tone & Gear",
+    "quoteOrParaphrase": "Number One: \"At the 12th fret: 5/64″ on the treble E, 7/64″ on the bass E\"; \".012″ relief at the 7th and 9th frets\"; GHS Nickel Rockers .013-.058; \"Always tuned down a half-step.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.fender.com/guitars/stratocaster/stevie-ray-vaughan-stratocaster/0109200800.html",
+    "title": "Fender: Stevie Ray Vaughan Stratocaster (signature spec page)",
+    "quoteOrParaphrase": "Spec (read from search excerpt; the page returned 403 to the fetcher): 12\" radius, narrow-tall frets, left-handed American Vintage tremolo.",
+    "viaSearch": true
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "아주 굵은 줄(.013)을 반음 내려 튜닝하고 줄 높이(액션)도 높게 해서, 두껍고 힘 있는 블루스 톤을 냄. 다만 초보자에게는 손가락이 많이 힘든 세팅.",
+  "id": "artist-0",
+  "needsCheck": false
+ },
+ {
+  "name": "Eric Clapton",
+  "instrument": "guitar",
+  "mainInstrument": "Fender Stratocaster 'Blackie' / Fender Eric Clapton signature Stratocaster",
+  "stringGauge": "Ernie Ball .010-.046 (Regular Slinky) on electrics, per fan site Where's Eric and Ernie Ball's 2026 Crossroads signature 10-46 pack. A 1970 interview had him on Super Slinky .009-.042 (secondary source).",
+  "tremoloSetup": "Blocked. Fender's signature model ships with a vintage-style synchronized tremolo blocked by a removable wood block 'as specified by' Clapton.",
+  "nutOrOther": "Blackie had a very slim, thin, worn neck. Tech Lee Dickson: the nut could have been recut narrower, but 'Eric liked it the way it was', so they avoided touching it.",
+  "otherNotes": "Signature Strat: soft 'V' neck profile, 9.5\" radius (retailer spec), mid-boost circuit. Lee Dickson called Blackie 'always a buzzy guitar' but said 'It's totally playable as it is.'",
+  "sources": [
+   {
+    "url": "https://musicradar.com/news/under-the-microscope-eric-claptons-blackie-strat",
+    "title": "MusicRadar: Under the microscope: Eric Clapton's 'Blackie' Strat",
+    "quoteOrParaphrase": "Lee Dickson: \"It's a very slim, thin neck\"; on the nut, \"Eric liked it the way it was and so we always tried not to touch it.\" Clapton: \"just change the strings, keep the frets clean and try to keep the neck in good nick.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://fender.com/en/chitarre-stratocaster/eric-clapton-stratocaster/0117602805.html",
+    "title": "Fender: Eric Clapton Stratocaster (signature spec page)",
+    "quoteOrParaphrase": "Soft 'V' neck. Vintage-style synchronized tremolo, blocked with a removable wood block as specified by Clapton (from search excerpt of the page).",
+    "viaSearch": true
+   },
+   {
+    "url": "https://whereseric.com/faq/guitar-strings-what-kind-strings-does-eric-clapton-use/",
+    "title": "Where's Eric (fan site FAQ): What kind of strings does Eric Clapton use?",
+    "quoteOrParaphrase": "Lists Ernie Ball .10 to .46 gauge on electrics. Ground Guitar attributes the Ernie Ball use to tech Lee Dickson.",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.guitarcenter.com/Ernie-Ball/Eric-Clapton-2026-Crossroads-Signature-Slinky-Electric-Guitar-Strings-3-Pack-Tin-10-46-1500000487829.gc",
+    "title": "Ernie Ball Eric Clapton 2026 Crossroads Signature Slinky 10-46 (retail listing)",
+    "quoteOrParaphrase": "Signature tin of 10-46 Regular Slinky sets.",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "medium",
+  "summaryKo": "표준적인 10-46 줄에 트레몰로를 고정(블록)해서 튜닝이 안정적이고, 얇은 넥으로 편하게 치는 클래식한 스트랫 세팅.",
+  "id": "artist-1",
+  "needsCheck": false
+ },
+ {
+  "name": "Jimi Hendrix",
+  "instrument": "guitar",
+  "mainInstrument": "Fender Stratocaster (right-handed guitar, restrung for left-handed playing)",
+  "stringGauge": ".010-.013-.015-.026-.032-.038 (light top, very light bottom, with a .015 G), per Roger Mayer",
+  "tuning": "Tuned down 'a little bit'. Commonly reported as E-flat; Mayer himself only says they tuned down.",
+  "otherNotes": "Mayer said the .015 third string suits the guitar better than a .017, which sounds 'very G-heavy'. The fretboard radius was normal and 'definitely curvy', not flat. Mayer: \"Pickups are one of the most vastly overrated parts of the guitar.\"",
+  "sources": [
+   {
+    "url": "https://www.guitarworld.com/interview-roger-mayer-secrets-jimi-hendrixs-guitar-setup",
+    "title": "Guitar World: Roger Mayer reveals the secrets of Jimi Hendrix's guitar setup",
+    "quoteOrParaphrase": "\"The string gauges would run .010, .013, .015, .026, .032 and .038.\" Being left-handed on a right-handed guitar was \"one of the reasons we used to tune the guitar down a little bit.\" \"We were using the normal one, not the very high radius but definitely curvy.\"",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "위쪽 줄은 보통, 아래쪽 저음 줄은 아주 가는 세트에 반음 정도 내린 튜닝이라 벤딩과 비브라토가 부드럽고 자유로움.",
+  "id": "artist-2",
+  "needsCheck": false
+ },
+ {
+  "name": "David Gilmour",
+  "instrument": "guitar",
+  "mainInstrument": "Fender Stratocaster 'The Black Strat'",
+  "stringGauge": "GHS Boomers .010-.012-.016-.028-.038-.048 on Strats (GHS GB-DGF 'Blue' signature set). His Les Paul uses the heavier GB-DGG 'Red' set, .0105-.050.",
+  "otherNotes": "Tech Phil Taylor (reposted interview) says Gilmour starts from a very clean, undistorted guitar sound and adds all distortion and effects with pedals. One issuu gear document lists GHS Boomers 10-46 instead (CONFLICT, minor).",
+  "sources": [
+   {
+    "url": "https://www.guitarcenter.com/GHS/GB-DGF-David-Gilmour-Signature-Blue-Set-Electric-Guitar-Strings.gc",
+    "title": "GHS GB-DGF David Gilmour Signature Blue Set (retail listing of the signature product)",
+    "quoteOrParaphrase": "Says Gilmour uses gauges 10, 12, 16, 28, 38 and 48 on his Stratocaster. The GHS relationship dates to 1979 ('The Wall').",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.gak.co.uk/en/ghs-gb-dgg-david-gilmour-electric-red-10-5-50/931484",
+    "title": "GHS GB-DGG David Gilmour Red 10.5-50 (retail listing)",
+    "quoteOrParaphrase": "Red set, 10.5-50, for his Les Paul.",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.brain-damage.co.uk/archive/extensive-interview-with-david-gilmours-guitar-tech.html",
+    "title": "Brain Damage: Extensive interview with David Gilmour's guitar tech (Phil Taylor)",
+    "quoteOrParaphrase": "Taylor: a customized set of GHS Boomers, .010, .012, .016, .028, .038 and .048. (Seen via search excerpt; the page returned 403 to the fetcher.)",
+    "viaSearch": true
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "10 게이지에 저음 쪽을 살짝 굵게 한 세트라 벤딩은 편하면서도 저음이 탄탄한, 노래하듯 부드러운 리드 톤용 세팅.",
+  "id": "artist-3",
+  "needsCheck": false
+ },
+ {
+  "name": "Eddie Van Halen",
+  "instrument": "guitar",
+  "mainInstrument": "'Frankenstein' (Frankenstrat) / EVH Wolfgang",
+  "stringGauge": "1978: .009-.011-.015-.024-.032-.040 ('pretty light')",
+  "tuning": "Sometimes dropped the low E to D (1978). From the early 1990s his guitars carried the EVH D-Tuna for instant drop D (EVH).",
+  "fretSize": "1978: he refretted it himself 'using large Gibsons' (large Gibson-style frets). The EVH Wolfgang USA signature has a 12\"-16\" compound radius with stainless steel frets.",
+  "tremoloSetup": "1978: used four springs instead of five, plus a looser spring bought from Fender. Learning to set up the vibrato so it stays in tune 'took me a long time to get down'.",
+  "otherNotes": "He found a gauged set worked better than mixing heavy bottom strings with light top strings. He warned that over-tight string retainers catch the strings. One pickup and one volume knob, nothing else.",
+  "sources": [
+   {
+    "url": "https://www.loudersound.com/features/eddie-van-halen-the-1978-interview",
+    "title": "Louder: Eddie Van Halen – the 1978 interview (Steven Rosen)",
+    "quoteOrParaphrase": "\"They're pretty light really: .040; .032; .024; .015; .011; and .009.\" \"They come with five springs, but I use only four.\" \"Sometimes I bring the low E down to a D.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.guitarplayer.com/players/eddie-van-halens-first-interview-1978",
+    "title": "Guitar Player: Eddie Van Halen's first interview (1978)",
+    "quoteOrParaphrase": "\"I also put my own frets in, using large Gibsons.\" \"I also buy a different spring from Fender for my vibrato-one that's a little looser.\" \"I used to use heavier bottom strings with light top strings, and it didn't work very well.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.evhgear.com/gear/shape/wolfgang/wolfgang-usa-edward-van-halen-signature/5107920868/",
+    "title": "EVH: Wolfgang USA Edward Van Halen Signature (spec page)",
+    "quoteOrParaphrase": "12\"-16\" compound radius, stainless steel frets, EVH Floyd Rose, D-Tuna standard on Eddie's personal guitars since the early '90s (from search excerpt; the page returned 403 to the fetcher).",
+    "viaSearch": true
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "가는 9 게이지 줄과 공들인 트레몰로 세팅으로 빠른 연주와 과격한 아밍에도 튜닝이 유지되게 한 하이게인 록 세팅.",
+  "id": "artist-4",
+  "needsCheck": false
+ },
+ {
+  "name": "Billy Gibbons",
+  "instrument": "guitar",
+  "mainInstrument": "1959 Gibson Les Paul 'Pearly Gates'",
+  "stringGauge": "Extremely light .007s (Dunlop Rev. Willy's signature set: .007-.009-.011-.020w-.030-.038). He moved down from heavy strings to nines, then eights, then sevens.",
+  "otherNotes": "B.B. King tried his heavy-strung guitar and asked, 'Why you working so hard?' Gibbons: lighter gauges give 'superior playing comfort'; 'detuning requires some adjustment of attack, approach and feel.' Dunlop also sells an 8-40 'Fine' version.",
+  "sources": [
+   {
+    "url": "https://www.guitarworld.com/artists/guitarists/how-bb-king-changed-billy-gibbons-approach-to-strings",
+    "title": "Guitar World: How B.B. King changed Billy Gibbons' approach to strings",
+    "quoteOrParaphrase": "Moved to \"the set of nines, then eights,\" then sevens via Jim Dunlop: \"They stretch, stay in tune, and they don't break.\" King: \"Why you working so hard?\" / \"Light is all right!\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.guitarworld.com/gw-archive/dear-guitar-hero-zz-tops-billy-gibbons-talks-pinch-harmonics-gear-setup-strings-and-more",
+    "title": "Guitar World: Dear Guitar Hero – Billy Gibbons",
+    "quoteOrParaphrase": "\"I, too, once believed in the heavier gauge string as a superior tone source... a lighter gauge string offers superior playing comfort.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://jimdunlop.com/string-lab-series-billy-gibbons-guitar-string-07-38",
+    "title": "Dunlop: String Lab Series Billy Gibbons 07-38 (signature product page)",
+    "quoteOrParaphrase": "Gauges 7, 9, 11, 20 (wound), 30, 38. Developed with Gibbons.",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "07이라는 초극세 줄로 힘 안 들이고 벤딩·핀치 하모닉스를 하는 세팅. '세게 칠 필요 없다'는 B.B. King의 조언에서 시작됨.",
+  "id": "artist-5",
+  "needsCheck": false
+ },
+ {
+  "name": "Slash",
+  "instrument": "guitar",
+  "mainInstrument": "Gibson Les Paul (also 1963 Firebird V in 2024)",
+  "stringGauge": "Ernie Ball .011-.048 (Power Slinky / Slash signature set: 11-14-18-28-38-48)",
+  "tuning": "Most guitars tuned down a half step (E-flat). GN'R sets also include songs in standard, drop D and drop C#.",
+  "otherNotes": "Tech Ace Bergman: 'One of the main things he looks for in a guitar is the neck.'",
+  "sources": [
+   {
+    "url": "https://www.premierguitar.com/videos/rig-rundown/slash-2024",
+    "title": "Premier Guitar Rig Rundown: Slash (2024)",
+    "quoteOrParaphrase": "Most of his guitars are tuned a half-step down and strung with Ernie Ball .011–.048s. Bergman: \"One of the main things he looks for in a guitar is the neck.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.seymourduncan.com/?p=13244",
+    "title": "Seymour Duncan: In Search of the Secrets of Slash's Sound (Ace Bergman)",
+    "quoteOrParaphrase": "With GN'R he was usually tuned to E-flat; the set list also includes standard, drop-D and drop-C# songs.",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.ernieball.com/guitar-strings/electric-guitar-strings/slash-signature-guitar-strings",
+    "title": "Ernie Ball: Slash Signature Electric Guitar Strings 11-48",
+    "quoteOrParaphrase": "Signature set, 11-48.",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "11 게이지 굵은 줄을 반음 내려 튜닝해서, 장력은 적당하고 레스폴 특유의 두껍고 따뜻한 록 톤을 냄.",
+  "id": "artist-6",
+  "needsCheck": false
+ },
+ {
+  "name": "John Mayer",
+  "instrument": "guitar",
+  "mainInstrument": "PRS Silver Sky (signature) / Fender Stratocasters",
+  "stringGauge": "Ernie Ball Silver Slinky signature set, 10.5-47, between 10s and 11s",
+  "otherNotes": "Mayer (2010): 'the argument about string gauges is about the silliest thing a guitarist can engage in.' He noted that the same gauge on the same specs can make five completely different guitars.",
+  "sources": [
+   {
+    "url": "https://www.guitarworld.com/artists/guitarists/john-mayer-on-string-gauges",
+    "title": "Guitar World: John Mayer on string gauges",
+    "quoteOrParaphrase": "Mayer on Silver Slinky: \"The tension is exactly where I've always wanted it... big enough to get great tone, but nimble enough to finesse those vocal bends.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.musicradar.com/artists/ive-always-said-that-i-dont-play-the-guitar-i-play-the-strings-ernie-ball-and-john-mayer-team-up-for-signature-silver-slinky-guitar-strings-in-a-unique-gauge-that-could-be-the-goldilocks-option-between-heavy-and-light",
+    "title": "MusicRadar: Ernie Ball and John Mayer signature Silver Slinky strings",
+    "quoteOrParaphrase": "A unique 10.5-47 gauge set.",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "10과 11 사이인 10.5 게이지라 톤은 두껍지만 벤딩은 여전히 편한, '딱 중간' 장력의 세팅.",
+  "id": "artist-7",
+  "needsCheck": false
+ },
+ {
+  "name": "Steve Vai",
+  "instrument": "guitar",
+  "mainInstrument": "Ibanez signature guitars ('Evo', 'Flo III')",
+  "stringGauge": "Standard-tuned guitars: Ernie Ball Super Slinky .009-.042. 'Bo': .010-.052 Skinny Top Heavy Bottom for drop C. 'Zeus': .009-.056 (standard tuning with a low A).",
+  "tuning": "Mostly standard. Some guitars in drop C.",
+  "tremoloSetup": "Ibanez Lo-Pro (Edge) locking tremolo on the main guitars",
+  "otherNotes": "Longtime tech Thomas Nordegg recommends Graph Tech Ratio tuners (per search excerpt).",
+  "sources": [
+   {
+    "url": "https://www.premierguitar.com/videos/rig-rundown/steve-vai-2023",
+    "title": "Premier Guitar Rig Rundown: Steve Vai (2023), tech Doug MacArthur",
+    "quoteOrParaphrase": "\"Vai keeps this one in standard tuning, courtesy of .009-.042 Ernie Ball Super Slinkies.\" Bo \"rides in drop C tuning, with a set of .010-.052 Ernie Ball Skinny Top Heavy Bottoms.\"",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "가는 9 게이지와 플로팅 락킹 트레몰로로 빠른 속주와 과감한 아밍에 최적화된 슈레드 세팅.",
+  "id": "artist-8",
+  "needsCheck": false
+ },
+ {
+  "name": "Joe Satriani",
+  "instrument": "guitar",
+  "mainInstrument": "Ibanez JS signature",
+  "stringGauge": "D'Addario XL Nickel 10-46 (D'Addario artist page). guitarguitar (Dec 2024) says 9-42, with heavier sets for Eb-tuned Chickenfoot guitars (CONFLICT).",
+  "otherNotes": "Satriani said he once tried 11s for radio shows: 'It was a big mistake.' (secondary report)",
+  "sources": [
+   {
+    "url": "https://www.daddario.com/pages/artists/joe-satriani",
+    "title": "D'Addario artist page: Joe Satriani",
+    "quoteOrParaphrase": "\"Joe's String: XL Nickel 10-46.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.guitarguitar.co.uk/news/142273/",
+    "title": "guitarguitar: Get the Sound – Joe Satriani",
+    "quoteOrParaphrase": "Says Satch loves 9-42 D'Addario and goes heavier for Chickenfoot, where the guitars are tuned to Eb.",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "medium",
+  "summaryKo": "가볍고 표준적인 게이지(9~10)로 레가토·아밍 위주의 매끄러운 연주에 맞춘 세팅.",
+  "id": "artist-9",
+  "needsCheck": false
+ },
+ {
+  "name": "Tom Morello",
+  "instrument": "guitar",
+  "mainInstrument": "'Arm the Homeless' custom superstrat",
+  "stringGauge": "Arm the Homeless and other vibrato guitars: Ernie Ball Hybrid Slinky .009-.046. Telecaster: Regular Slinky .010-.046, chosen to match the tension of Arm the Homeless.",
+  "tuning": "His Telecaster is his drop-D guitar.",
+  "tremoloSetup": "Ibanez Edge locking tremolo on Arm the Homeless",
+  "otherNotes": "He bought the fixed-bridge Telecaster because he wanted to write in drop D and his other guitars had locking tremolos/nuts. The Tele is 'completely stock (aside from the stickers)'.",
+  "sources": [
+   {
+    "url": "https://www.premierguitar.com/rig-rundown-tom-morello",
+    "title": "Premier Guitar Rig Rundown: Tom Morello",
+    "quoteOrParaphrase": "Ernie Ball Hybrid Slinkys \"(.009–.046, for all vibrato-equipped guitars)\"; Telecaster uses Regular Slinkys (.010–.046) to keep tension close to Arm the Homeless; he \"wanted to start writing/performing songs in drop-D tuning.\"",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "위는 가늘고 아래는 굵은 하이브리드 9-46 줄로 리프는 묵직하고 솔로 벤딩은 쉬운 세팅. 드롭 D는 트레몰로 없는 기타로 따로 운용.",
+  "id": "artist-10",
+  "needsCheck": false
+ },
+ {
+  "name": "Kirk Hammett",
+  "instrument": "guitar",
+  "stringGauge": "Mixed set: top three strings from a .010 set, bottom three from a set ending in .048. Ernie Ball sources describe the top three from RPS-10 and the bottom three from RPS-11.",
+  "otherNotes": "Hammett: with .011s his hand gets fatigued over a tour; .010s are fine. Early on he used heavier sets.",
+  "sources": [
+   {
+    "url": "https://guitarworld.com/gear/kirk-hammett-five-things-we-learned-his-ernie-ball-string-theory-clip",
+    "title": "Guitar World: Kirk Hammett – five things from his Ernie Ball 'String Theory' clip",
+    "quoteOrParaphrase": "\"The three top strings are from a .010 set, and then the bottom three strings are from a .048 set\"; \"as a lead guitar player, I need to be able to bend the light strings\"; \"if I have .011s on, I notice that over the course of a tour my hand gets fatigued.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://ErnieBall.com/stringtheory/kirk-hammett",
+    "title": "Ernie Ball String Theory: Kirk Hammett",
+    "quoteOrParaphrase": "Mixes RPS-10 (top) and RPS-11 (bottom) sets (from search excerpt; the page returned 403 to the fetcher).",
+    "viaSearch": true
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "위 3줄은 10(리드 벤딩용), 아래 3줄은 굵게(리프용) 섞어서, 묵직한 메탈 리프와 편한 솔로를 둘 다 잡은 세팅.",
+  "id": "artist-11",
+  "needsCheck": false
+ },
+ {
+  "name": "Mark Knopfler",
+  "instrument": "guitar",
+  "mainInstrument": "Fender Stratocaster (signature and vintage Strats)",
+  "stringGauge": "2019 tour: D'Addario XL110 (.010-.046) on all electrics except one Strat on XL115 (.011-.049). Danelectro on EJ21. Fan research lists 9s in the 1980s-90s (09-40, 09-46, 09-42 by tour).",
+  "tuning": "Danelectro 59 DC in open C for slide. Tech Glenn Saggers goes up a gauge (or half a set) when a guitar is tuned a semitone down.",
+  "tremoloSetup": "Fan research (mk-guitar.com, from photos): Sultans-era Strat had five springs with the bridge flat on the body, not floating.",
+  "sources": [
+   {
+    "url": "https://www.guitarworld.com/news/mark-knopflers-2019-guitar-rig-has-been-revealed",
+    "title": "Guitar World: Mark Knopfler's 2019 guitar rig revealed (Glenn Saggers)",
+    "quoteOrParaphrase": "\"All electric guitars are strung with D'Addario XL110s, except for one Strat, which is strung with D'Addario XL115.\" Danelectro is \"tuned to open C and set up for slide.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.mk-guitar.com/2013/09/02/tremolo-setup-of-the-sultans-strat/",
+    "title": "mk-guitar.com: Tremolo setup of the Sultans Strat (fan research)",
+    "quoteOrParaphrase": "Five springs, \"No floating tremolo but flat to the body\"; no reliable string info for 1977-79 ('anything from 08 – 010 is possible').",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "표준 10-46 줄의 평범하고 균형 잡힌 스트랫 세팅. 특별한 장비보다 핑거피킹 터치로 톤을 만드는 스타일.",
+  "id": "artist-12",
+  "needsCheck": false
+ },
+ {
+  "name": "Jeff Beck",
+  "instrument": "guitar",
+  "mainInstrument": "Fender Jeff Beck Stratocaster",
+  "nutOrOther": "Roller nut ('twin roller on the first three strings'). The signature model has an LSR roller nut.",
+  "tremoloSetup": "Standard spring tremolo with spring tension set precisely, so the bar has enough upward travel and does not bottom out. The signature model has a two-point synchronized tremolo.",
+  "fretSize": "Signature model: 22 medium-jumbo frets, 9.5\" radius",
+  "otherNotes": "Beck: 'It's basically down to the string thickness — if the thickness of one string is off, it throws the whole thing out.' No exact gauge was confirmed: forum claims (9-52 variants) are unverified.",
+  "sources": [
+   {
+    "url": "https://www.guitarplayer.com/guitarists/jeff-becks-microtonal-guitar-approach",
+    "title": "Guitar Player: Jeff Beck's microtonal guitar approach (1999 interview)",
+    "quoteOrParaphrase": "\"The roller nut on my guitar has a twin roller on the first three strings\"; \"the tremolo is a standard spring tremolo\"; \"I just make sure that the spring tension on the tremolo arm is exactly what I want.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://shop.fender.com/en-US/jeff-beck-stratocaster/0119600805.html",
+    "title": "Fender: Jeff Beck Stratocaster (signature spec page)",
+    "quoteOrParaphrase": "LSR roller nut, two-point synchronized tremolo, 22 medium-jumbo frets, 9.5\" radius (from search excerpt).",
+    "viaSearch": true
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "롤러 너트와 정밀하게 맞춘 트레몰로 스프링 덕분에 아밍으로 음정을 노래하듯 움직여도 튜닝이 돌아오는 세팅.",
+  "id": "artist-13",
+  "needsCheck": false
+ },
+ {
+  "name": "Yngwie Malmsteen",
+  "instrument": "guitar",
+  "mainInstrument": "Fender Yngwie Malmsteen Stratocaster",
+  "fretSize": "Scalloped fingerboard with 21 'super jumbo' frets (Fender). Fender lists a 9.5\" radius; one Guitar Center listing says compound radius (CONFLICT).",
+  "nutOrOther": "Brass nut",
+  "otherNotes": "A retailer listing says the factory strings are Fender 3250L .009-.042. No primary source confirmed Yngwie's personal gauge.",
+  "sources": [
+   {
+    "url": "https://www.fender.com/articles/instruments/artist-signature-specs-yngwie-malmsteen-stratocaster",
+    "title": "Fender: Artist signature specs – Yngwie Malmsteen Stratocaster",
+    "quoteOrParaphrase": "9.5\"-radius scalloped maple or rosewood fingerboard, 21 super jumbo frets, brass nut (from search excerpt; the page returned 403 to the fetcher).",
+    "viaSearch": true
+   }
+  ],
+  "confidence": "medium",
+  "summaryKo": "프렛 사이를 파낸 스캘럽 지판과 아주 큰 프렛 덕분에 손가락이 지판에 닿지 않아, 가볍게 눌러도 빠른 속주와 비브라토가 쉬움.",
+  "id": "artist-14",
+  "needsCheck": true
+ },
+ {
+  "name": "Jack White",
+  "instrument": "guitar",
+  "mainInstrument": "Fender 'Triplecaster' Telecaster (2024 rig)",
+  "stringGauge": "Triplecasters: .010-.046. Mancini-modded Jazzmaster: .011-.049. Triplesonic Acoustasonic: listed as '.012–0.53s' (likely .012-.053).",
+  "tuning": "Hipshot Xtender for quick drop D. His Kay is kept in open A for slide (Guitar World).",
+  "action": "Touring Tele: 'medium to low' (Guitar World hands-on)",
+  "otherNotes": "B-bender, Bigsby B5 and kill switch on the Triplecaster. Tech and collaborator: Dan Mancini.",
+  "sources": [
+   {
+    "url": "https://www.premierguitar.com/videos/rig-rundown/jack-white",
+    "title": "Premier Guitar Rig Rundown: Jack White (2024)",
+    "quoteOrParaphrase": "\"They're all strung with .010–.046 strings.\" Jazzmaster: \"It takes .011–.049 strings.\" The Hipshot Xtender lets him \"jump into drop-D tuning.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.guitarworld.com/artists/guitarists/i-played-jack-whites-guitar-rig",
+    "title": "Guitar World: I played Jack White's guitar rig",
+    "quoteOrParaphrase": "\"action on White's touring guitar is medium to low\"; soft V-shape neck.",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "평범한 10-46 줄에 중간~낮은 액션. 특별한 세팅보다 B-벤더와 드롭 D 장치로 재미를 더한 실용적인 세팅.",
+  "id": "artist-15",
+  "needsCheck": false
+ },
+ {
+  "name": "Joe Bonamassa",
+  "instrument": "guitar",
+  "mainInstrument": "Gibson Les Paul (vintage 'Bursts')",
+  "stringGauge": "Ernie Ball 11s: Burly Slinky 11-52 on most electrics (Premier Guitar: .011-.052); .011-.056 on a '55 Strat tuned to D",
+  "action": "High, 'Higher than most people' (tech Mike Hickey). Measured on camera at the 12th fret: about 0.08\" and 0.09\" (MusicRadar). Hickey notes 0.05\" is considered low.",
+  "pickupHeight": "Bridge PAF about 0.110\" from the strings, bass and treble sides roughly equal (Hickey)",
+  "otherNotes": "Bonamassa: 'Too low, and I feel the instrument starts to choke.' He top-wraps (overwraps) the Les Paul tailpiece so 11s feel like 10.5s and break less.",
+  "sources": [
+   {
+    "url": "https://www.musicradar.com/news/joe-bonamassa-guitar-setup-mike-hickey",
+    "title": "MusicRadar: Joe Bonamassa's guitar setup (tech Mike Hickey)",
+    "quoteOrParaphrase": "Action \"Higher than most people\"; about 0.08\" and 0.09\" at the 12th fret; bridge PAF about 0.110\" from the strings; 11-gauge Ernie Ball, a hard ride for most people.",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.guitarworld.com/artists/guitarists/joe-bonamassa-les-paul-string-breakage-hack",
+    "title": "Guitar World: Joe Bonamassa's Les Paul string breakage hack",
+    "quoteOrParaphrase": "\"these 11s – I use Ernie Ball Burly Slinkies, 11-52s – feel like 10.5s.\" \"Too low, and I feel the instrument starts to choke.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.premierguitar.com/videos/rig-rundown/joe-bonamassa",
+    "title": "Premier Guitar Rig Rundown: Joe Bonamassa",
+    "quoteOrParaphrase": "\"Ernie Ball .011 to .052 sets\"; '55 Strat in D uses .011 to .056.",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "11 게이지 굵은 줄에 일부러 높은 액션을 줘서, 줄이 충분히 울리는 굵고 열린 블루스 록 톤을 냄. 대신 손힘이 필요함.",
+  "id": "artist-16",
+  "needsCheck": false
+ },
+ {
+  "name": "Zakk Wylde",
+  "instrument": "guitar",
+  "mainInstrument": "Wylde Audio guitars (Pantera tour)",
+  "stringGauge": "Pantera tour (tech Stephen Murillo): Dunlop .010-.013-.017-.032-.042-.052. Dunlop also sells a Zakk Wylde signature 10-60 set.",
+  "tuning": "Pantera tour: C# standard (C#-F#-B-E-G#-C#)",
+  "otherNotes": "EMG 81/85 pickups and a Floyd Rose on the Pantera-tour guitars",
+  "sources": [
+   {
+    "url": "https://www.guitarworld.com/features/zakk-wylde-pantera-gear-list",
+    "title": "Guitar World: Zakk Wylde's Pantera gear (from tech Stephen Murillo)",
+    "quoteOrParaphrase": "\"Dunlop .10 -.52 (.10, .13, .17, .32, .42, .52)\"; \"tuned to C# (low to high: C#, F#, B, E, G#, C#)\".",
+    "viaSearch": false
+   },
+   {
+    "url": "https://jimdunlop.com/zakk-wylde-string-lab-electric-guitar-strings-10-60",
+    "title": "Dunlop: Zakk Wylde String Lab 10-60 (signature product)",
+    "quoteOrParaphrase": "Signature set offered in 10-60 (also 10-46, 10-52, 10-54).",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "위는 10, 아래는 52 이상으로 아주 굵게 해서 낮게 내린 튜닝에서도 저음 줄이 흐물거리지 않게 한 헤비 메탈 세팅.",
+  "id": "artist-17",
+  "needsCheck": false
+ },
+ {
+  "name": "Jaco Pastorius",
+  "instrument": "bass",
+  "mainInstrument": "1962 Fender Jazz Bass, fretless ('Bass of Doom')",
+  "stringGauge": "Roundwound Rotosound Swing Bass (RS66LD, 45-105 per Equipboard; secondary)",
+  "fretSize": "Fretless. Fret slots and chips filled with Plastic Wood, then several brushed-on coats of Petit's (spelled 'Petite's' by Equipboard) Poly-Poxy marine epoxy to protect the board from roundwounds.",
+  "otherNotes": "Sources disagree on how many epoxy coats (six vs ten) and on whether he defretted the bass himself or bought it fretless. Tech Kevin Kaufman later replaced the peeling epoxy. Fender's current signature model has a urethane-coated pau ferro fretless board; the Custom Shop Tribute has an epoxy-coated rosewood board.",
+  "sources": [
+   {
+    "url": "https://equipboard.com/pros/jaco-pastorius",
+    "title": "Equipboard: Jaco Pastorius (citing Bill Milkowski, 1984 Guitar Player cover story)",
+    "quoteOrParaphrase": "Filled the fingerboard with Plastic Wood, \"followed by several brushed-on coats of Petite's Poly-Poxy\"; known for Rotosound RS66LD Swing Bass 45-105.",
+    "viaSearch": false
+   },
+   {
+    "url": "https://fender.com/en-US/e-b%C3%A4sse/jazz-bass/jaco-pastorius-jazz-bass/0196208800.html",
+    "title": "Fender: Jaco Pastorius Jazz Bass (signature spec page)",
+    "quoteOrParaphrase": "Fretless pau ferro fingerboard coated with urethane (from search excerpt).",
+    "viaSearch": true
+   }
+  ],
+  "confidence": "medium",
+  "summaryKo": "프렛을 없앤 지판에 에폭시 코팅 + 라운드와운드 줄로, 첼로처럼 노래하는 '므와~' 하는 프렛리스 톤을 냄.",
+  "id": "artist-18",
+  "needsCheck": false
+ },
+ {
+  "name": "Flea",
+  "instrument": "bass",
+  "mainInstrument": "Fender Custom Shop Jazz Bass by Jason Smith (2017 No. 1). Earlier Modulus Flea bass.",
+  "stringGauge": "GHS Boomers Flea signature, .045-.105 (2017 Rig Rundown). An older Rig Rundown printed '.105 - .145', which looks like a typo (CONFLICT).",
+  "action": "Very low: 4/64\" bass side down to 3/64\" treble side, which the graphite neck allows (tech Tracy Robar, 2017)",
+  "tuning": "Standard on the main bass. Spares tuned to drop D or down a half step for specific songs.",
+  "otherNotes": "He keeps his knobs taped at fixed settings (bass almost full up, treble rolled off) and uses only the volume knob live.",
+  "sources": [
+   {
+    "url": "https://www.premierguitar.com/gear/rig-rundown-red-hot-chili-peppers-2017?rebelltitem=19",
+    "title": "Premier Guitar Rig Rundown: Red Hot Chili Peppers 2017 (Flea / Tracy Robar)",
+    "quoteOrParaphrase": "Signature GHS Boomers (.045–.105). \"It has a graphite neck that allows Robar to set Flea's action very low\": \"4/64\" on the bass side down to a 3/64\" on the treble side.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.premierguitar.com/rig-rundown-red-hot-chili-peppers-flea",
+    "title": "Premier Guitar Rig Rundown: Red Hot Chili Peppers' Flea (earlier)",
+    "quoteOrParaphrase": "\"Flea uses his signature set of GHS Boomers (.105 - .145)\"; knobs taped \"(bass almost full up, treble rolled off)\"; alternates in drop D and down a half-step.",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "high",
+  "summaryKo": "표준 45-105 줄에 액션을 아주 낮게 해서, 슬랩과 빠른 펑크 연주가 가볍고 튀어 오르듯 되는 세팅.",
+  "id": "artist-19",
+  "needsCheck": false
+ },
+ {
+  "name": "Geddy Lee",
+  "instrument": "bass",
+  "mainInstrument": "Fender Jazz Bass (Fender Geddy Lee signature)",
+  "stringGauge": "Rotosound Swing Bass 66 roundwounds, reportedly the only strings of his professional career (Rotosound video, via fan site). Signature models ship with .045-.105 (Mexico) or .045-.100 (USA) Fender strings.",
+  "fretSize": "Mexico-made signature model: 9.5\" radius, 20 medium-jumbo frets, High-Mass bridge designed with Lee's input",
+  "otherNotes": "Guitar World says he credited very thin-gauge strings for his 1986 Power Windows sound. No published action numbers for his own basses were found.",
+  "sources": [
+   {
+    "url": "https://www.rushisaband.com/blog/2018/08/15/5136/Geddy-talks-Rotosound-bass-strings-in-new-video-interview",
+    "title": "Rush Is A Band: Geddy talks Rotosound bass strings in new video interview",
+    "quoteOrParaphrase": "In a Rotosound video, Geddy discusses Swing Bass 66, the only strings he has used throughout his professional career.",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.fender.com/en-US/electric-basses/jazz-bass/usa-geddy-lee-jazz-bass/0197702806.html",
+    "title": "Fender: USA Geddy Lee Jazz Bass (signature spec page)",
+    "quoteOrParaphrase": "Custom Thick 'C' neck, Geddy Lee High Mass bridge, Fender 7250ML .045-.100 strings (from search excerpts).",
+    "viaSearch": true
+   }
+  ],
+  "confidence": "medium",
+  "summaryKo": "밝은 스테인리스 라운드와운드 줄과 재즈베이스의 조합으로 피크처럼 또렷하고 '그르렁'거리는 프로그레시브 록 베이스 톤.",
+  "id": "artist-20",
+  "needsCheck": false
+ },
+ {
+  "name": "Marcus Miller",
+  "instrument": "bass",
+  "mainInstrument": "Marcus Miller signature basses (Sire)",
+  "stringGauge": "Dunlop Marcus Miller Super Bright signature: 45-65-85-105 (4-string), 45-125 (5-string)",
+  "otherNotes": "Dunlop says Marcus helped develop the strings to complement his sound and wanted 'a little more growl and urgency'. No published action specs for his own basses were found.",
+  "sources": [
+   {
+    "url": "https://www.jimdunlop.com/marcus-miller-super-bright-bass-strings/",
+    "title": "Dunlop: Marcus Miller Super Bright bass strings (signature product)",
+    "quoteOrParaphrase": "Gauges 45, 65, 85, 105; \"Marcus wanted to evolve his sound with a little more growl and urgency.\"",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "medium",
+  "summaryKo": "밝은 스테인리스 줄로 슬랩할 때 '짱짱'하게 튀는 고음과 단단한 저음을 강조한 세팅.",
+  "id": "artist-21",
+  "needsCheck": false
+ },
+ {
+  "name": "Victor Wooten",
+  "instrument": "bass",
+  "mainInstrument": "Fodera Monarch / Yin Yang signature",
+  "stringGauge": "DR Pure Blues (Quantum-Nickel) roundwounds. His PBVW-40 signature set is listed at .040-.055-.075-.095 (extra light).",
+  "tremoloSetup": "His first Fodera later had a Kahler tremolo bridge added.",
+  "otherNotes": "He also strings a regular Monarch as a tenor bass, A-D-G-C. No published action specs were found.",
+  "sources": [
+   {
+    "url": "https://victorwooten.com/gear",
+    "title": "victorwooten.com: Gear (official)",
+    "quoteOrParaphrase": "\"PURE BLUES™ bass strings featuring QUANTUM-Nickel™ alloy\"; \"It's a regular Monarch that I string up A-D-G-C\"; \"I added a Khaler tremolo bridge a few years later.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.thomannmusic.com/dr_strings_pure_blues_pbvw_40.htm",
+    "title": "Thomann: DR Strings Pure Blues PBVW-40 Victor Wooten (retail listing of signature set)",
+    "quoteOrParaphrase": "Extra light 40-95.",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "medium",
+  "summaryKo": "아주 가벼운 40-95 줄로 슬랩·태핑·더블썸 같은 빠르고 섬세한 테크닉이 쉽게 되는 세팅.",
+  "id": "artist-22",
+  "needsCheck": false
+ },
+ {
+  "name": "Les Claypool",
+  "instrument": "bass",
+  "mainInstrument": "Carl Thompson basses ('Rainbow Bass' 6-string fretless, 4-strings)",
+  "stringGauge": "Prefers lighter gauge strings on his thin-necked CT 6-string (Carl Thompson). Strings: DR Nickel Lo-Rider (hex core) signature models.",
+  "nutOrOther": "Uses tighter-than-standard string spacing on his 6-strings, leaving some room on either side of the neck. A new nut was cut for the narrower neck.",
+  "otherNotes": "The 'Antimatter' 4-string has a Kahler tremolo. CT bypassed the preamp on the Rainbow bass. No gauge numbers or action specs were confirmed.",
+  "sources": [
+   {
+    "url": "https://ctbasses.com/players/les-claypool",
+    "title": "Carl Thompson Basses: Les Claypool (builder page)",
+    "quoteOrParaphrase": "\"Les uses a tighter string spacing and therefore has a little room on either side of the neck to play with.\" \"Les loved it, especially with lighter gauge strings.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://drstrings.com/product-page/les-claypool",
+    "title": "DR Strings: Les Claypool (signature product page)",
+    "quoteOrParaphrase": "Nickel Lo-Rider: nickel-plated steel wound on a hexagonal core.",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "medium",
+  "summaryKo": "줄 간격을 좁히고 가벼운 줄을 써서, 넓은 6현 넥에서도 손이 덜 움직이며 독특한 탭·슬랩 연주가 가능하게 한 세팅.",
+  "id": "artist-23",
+  "needsCheck": false
+ },
+ {
+  "name": "Pino Palladino",
+  "instrument": "bass",
+  "mainInstrument": "Fender Precision Bass ('61 / '63, Fender Custom Shop Pino Palladino P-Bass)",
+  "stringGauge": "Flatwounds: Ernie Ball Pino Palladino Smoothie Flats signature (Extra Light .038-.098, Medium .043-.108). Thomastik-Infeld and La Bella Jamerson flats are also reported. Ernie Ball Cobalt roundwounds on the 2016 Who tour.",
+  "tuning": "Played tuned down to D-G-C-F on D'Angelo's Voodoo and Black Messiah (Mixdown)",
+  "otherNotes": "Palladino: flats give 'no string noise' and 'a real kind of thump'. His '63 P-Bass runs with the volume all the way up and the tone all the way down. Mixdown says he played the Voodoo-era tuned-down bass 'with a dampener'.",
+  "sources": [
+   {
+    "url": "https://www.notreble.com/buzz/2025/05/09/ernie-ball-releases-pino-palladino-smoothie-flats-bass-strings-they-have-a-real-kind-of-thump/",
+    "title": "No Treble: Ernie Ball releases Pino Palladino Smoothie Flats",
+    "quoteOrParaphrase": "\"The flats have a certain feel to them, just physically... You don't get any string noise. They have a real kind of thump to them and lots of low end.\"",
+    "viaSearch": false
+   },
+   {
+    "url": "https://ca.ernieball.com/guitar-strings/bass-strings/pino-palladino-smoothie-flats-electric-bass-strings",
+    "title": "Ernie Ball: Pino Palladino Smoothie Flats (signature product)",
+    "quoteOrParaphrase": "Extra Light 38-98; Medium .043-.108 (retail).",
+    "viaSearch": false
+   },
+   {
+    "url": "https://mixdownmag.com.au/features/rig-rundown-pino-palladino/",
+    "title": "Mixdown: Gear Rundown – Pino Palladino",
+    "quoteOrParaphrase": "Thomastik-Infeld flats are his preference; La Bella Jamerson flats on the '63 P-Bass; tuned to DGCF \"with a dampener\"; volume full up, tone all the way down.",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "medium",
+  "summaryKo": "플랫와운드 줄 + 톤 노브를 내린 P베이스로 손잡음 없이 둥글고 '쿵' 하는 빈티지 소울 베이스 톤.",
+  "id": "artist-24",
+  "needsCheck": false
+ },
+ {
+  "name": "Tim Commerford",
+  "instrument": "bass",
+  "mainInstrument": "Music Man StingRay (Tim Commerford signature)",
+  "stringGauge": "Ernie Ball Regular Slinky bass, 50-70-85-105 (factory set on his signature StingRay, retail listing)",
+  "tuning": "Wakrat: all basses in C#-G#-C#-F# or D#-G#-C#-F# (Premier Guitar). A German secondary source says that in the Rage era he was often a whole step down, sometimes with an added drop D (unverified).",
+  "sources": [
+   {
+    "url": "https://www.premierguitar.com/gear/rig-rundown-tim-commerford?rebelltitem=3",
+    "title": "Premier Guitar Rig Rundown: Tim Commerford (Wakrat)",
+    "quoteOrParaphrase": "\"For Wakrat, all the basses live in a pair of tunings: C#–G#–C#–F# or D#–G#–C#–F#\"; No. 2 is a StingRay with a rosewood fretboard.",
+    "viaSearch": false
+   },
+   {
+    "url": "https://www.zzounds.com/item--MUMTCSRP",
+    "title": "zZounds: Music Man Tim Commerford StingRay (retail listing of signature model)",
+    "quoteOrParaphrase": "Factory strings 50-70-85-105, Regular Slinky Bass #2832.",
+    "viaSearch": false
+   }
+  ],
+  "confidence": "medium",
+  "summaryKo": "굵은 50-105 줄로 낮게 내린 튜닝에서도 단단하고 공격적인 하드록·랩메탈 베이스 톤.",
+  "id": "artist-25",
+  "needsCheck": false
+ }
+]

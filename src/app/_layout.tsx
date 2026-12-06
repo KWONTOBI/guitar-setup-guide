@@ -21,6 +21,8 @@ export default function RootLayout() {
         <Stack.Screen name="guide/[id]" options={{ title: '' }} />
         <Stack.Screen name="step/[id]" options={{ title: '' }} />
         <Stack.Screen name="tools" options={{ title: '공구 모음' }} />
+        <Stack.Screen name="specs" options={{ title: '공장 출고 수치' }} />
+        <Stack.Screen name="artists" options={{ title: '아티스트 셋업' }} />
       </Stack>
     </InstrumentProvider>
   );
