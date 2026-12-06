@@ -2,8 +2,10 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { getGuide, instrumentLabel } from '@/content';
+import { humidityStatus } from '@/content/humidity';
 import { compare, specById, targetsOf, type Target } from '@/content/targets';
 import { historyOf, useGarage, type Measurement } from '@/state/garage';
+import { Callout } from '@/ui/callout';
 import { confirm } from '@/ui/confirm';
 import { Button } from '@/ui/form';
 import { delta, fmt } from '@/ui/format';
@@ -134,6 +136,14 @@ export default function InstrumentDetail() {
             <Text style={[styles.small, { color: p.muted }]}>공장 출고 수치와 연결하면 기준과 비교해 드려요.</Text>
           )}
         </Card>
+
+        {(() => {
+          const h = hist.find((m) => m.humidity !== undefined);
+          const st = humidityStatus(h?.humidity);
+          return st && (st.tone === 'dry' || st.tone === 'humid') ? (
+            <Callout kind="caution">{`최근 습도 ${h?.humidity}% · ${st.text}. ${st.advice}`}</Callout>
+          ) : null;
+        })()}
 
         <Button label="＋ 측정 기록 추가" onPress={() => router.push({ pathname: '/my/log', params: { instrument: inst.id } })} />
         {inst.bridge && inst.tuner ? (

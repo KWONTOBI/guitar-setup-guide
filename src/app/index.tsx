@@ -8,6 +8,8 @@ import { usePalette } from '@/ui/theme';
 
 const shortcuts: { icon: string; label: string; href: Href }[] = [
   { icon: '🎸', label: '내 악기', href: '/my' },
+  { icon: '🎵', label: '튜너', href: '/tuner' },
+  { icon: '💧', label: '습도 관리', href: '/care' },
   { icon: '🧰', label: '공구 모음', href: '/tools' },
   { icon: '🏭', label: '공장 수치', href: '/specs' },
   { icon: '🌟', label: '아티스트', href: '/artists' },
@@ -75,8 +77,8 @@ export default function Home() {
 const styles = StyleSheet.create({
   page: { padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
-  shortcuts: { flexDirection: 'row', gap: 10 },
-  shortcut: { flex: 1, borderWidth: 1, borderRadius: 14, paddingVertical: 14, alignItems: 'center', gap: 4 },
+  shortcuts: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  shortcut: { flexBasis: '30%', flexGrow: 1, borderWidth: 1, borderRadius: 14, paddingVertical: 14, alignItems: 'center', gap: 4 },
   shortcutIcon: { fontSize: 22 },
   shortcutLabel: { fontSize: 13, fontWeight: '700' },
   searchBar: { borderWidth: 1.5, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 14, gap: 2 },

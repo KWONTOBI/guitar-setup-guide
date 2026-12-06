@@ -26,6 +26,8 @@ export default function RootLayout() {
         <Stack.Screen name="specs" options={{ title: '공장 출고 수치' }} />
         <Stack.Screen name="artists" options={{ title: '아티스트 셋업' }} />
         <Stack.Screen name="symptoms" options={{ title: '증상으로 찾기' }} />
+        <Stack.Screen name="tuner" options={{ title: '튜너' }} />
+        <Stack.Screen name="care" options={{ title: '습도 관리' }} />
         <Stack.Screen name="my/index" options={{ title: '내 악기' }} />
         <Stack.Screen name="my/[id]" options={{ title: '' }} />
         <Stack.Screen name="my/edit" options={{ title: '악기 추가' }} />
