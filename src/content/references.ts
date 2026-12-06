@@ -2,7 +2,9 @@
 // 원본 조사 결과(출처 포함)를 그대로 JSON으로 두고, 여기서 타입만 붙입니다.
 // needsCheck: 공식 페이지를 직접 열지 못하고 검색 결과 발췌로 확인한 값 → 앱에서 “확인 필요”로 표시.
 
+import artistsKo from './data/artist-setups.ko.json';
 import artistsRaw from './data/artist-setups.json';
+import specsKo from './data/factory-specs.ko.json';
 import specsRaw from './data/factory-specs.json';
 
 export interface Measure {
@@ -59,8 +61,50 @@ export interface ArtistSetup {
   needsCheck: boolean;
 }
 
-export const factorySpecs = specsRaw as unknown as FactorySpec[];
-export const artistSetups = artistsRaw as unknown as ArtistSetup[];
+/**
+ * 한국어 번역(ko)을 원문 위에 겹칩니다. 번역이 없는 칸은 영어 원문 그대로.
+ * 숫자·단위는 번역 과정에서 바뀌지 않았는지 따로 검사했습니다.
+ */
+function overlay<T>(base: T, ko: unknown): T {
+  if (ko === undefined || ko === null) return base;
+  if (typeof base === 'string') return (typeof ko === 'string' && ko.trim() ? ko : base) as T;
+  if (Array.isArray(base)) {
+    const arr = Array.isArray(ko) ? ko : [];
+    return base.map((b, i) => overlay(b, arr[i])) as T;
+  }
+  if (base && typeof base === 'object' && typeof ko === 'object') {
+    const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+    for (const [k, v] of Object.entries(ko as Record<string, unknown>)) {
+      if (k in out) out[k] = overlay(out[k], v);
+    }
+    return out as T;
+  }
+  return base;
+}
+
+function withKo<T extends { id: string }>(raw: T[], ko: unknown): T[] {
+  const byId = new Map<string, unknown>();
+  for (const e of (ko as { id: string; ko: unknown }[]) ?? []) byId.set(e.id, e.ko);
+  return raw.map((r) => overlay(r, byId.get(r.id)));
+}
+
+export const factorySpecs = withKo(specsRaw as unknown as FactorySpec[], specsKo);
+export const artistSetups = withKo(artistsRaw as unknown as ArtistSetup[], artistsKo);
+
+/** otherSpecs 키 이름을 한국어로 */
+export const otherSpecLabel: Record<string, string> = {
+  tremoloFloat: '트레몰로 띄움',
+  stringBreakAngle: '줄 꺾임 각도',
+  note: '참고',
+  olderOwnerManualValues: '예전 매뉴얼 값',
+  tremoloSpringTension: '트레몰로 스프링',
+  extendedRange: '다현 악기',
+  trussRod: '트러스로드',
+  lockingTremoloAxis: '락킹 트레몰로',
+  tremolo: '트레몰로',
+  warranty: '보증',
+  pickupNotes: '픽업 메모',
+};
 
 /** “mm” 값 보기 좋게 */
 export function mmText(m?: Measure | null): string | undefined {

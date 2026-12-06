@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { factorySpecs, fretText, mmText, type FactorySpec, type Measure } from '@/content/references';
+import { factorySpecs, fretText, mmText, otherSpecLabel, type FactorySpec, type Measure } from '@/content/references';
 import { useInstrument } from '@/state/instrument';
 import { Callout } from '@/ui/callout';
 import { Card, InstrumentToggle } from '@/ui/parts';
@@ -42,7 +42,7 @@ function plain(v: unknown): string {
   if (typeof v === 'string' || typeof v === 'number') return String(v);
   if (Array.isArray(v)) return v.map(plain).join(' / ');
   return Object.entries(v as Record<string, unknown>)
-    .map(([k, x]) => (k === 'value' ? plain(x) : k === 'mm' ? `(${plain(x)}mm)` : `${k}: ${plain(x)}`))
+    .map(([k, x]) => (k === 'value' ? plain(x) : k === 'mm' ? `(${plain(x)}mm)` : `${otherSpecLabel[k] ?? k}: ${plain(x)}`))
     .join(' ');
 }
 
@@ -74,7 +74,7 @@ function SpecCard({ s }: { s: FactorySpec }) {
       <Text2 label="튜닝" value={s.tuning} />
 
       <Pressable onPress={() => setOpen(!open)}>
-        <Text style={[styles.more, { color: p.accent }]}>{open ? '▲ 접기' : '▼ 재는 법·원문·출처 보기'}</Text>
+        <Text style={[styles.more, { color: p.accent }]}>{open ? '▲ 접기' : '▼ 재는 법·자세한 설명·출처'}</Text>
       </Pressable>
       {open ? (
         <View style={styles.detail}>
@@ -85,7 +85,7 @@ function SpecCard({ s }: { s: FactorySpec }) {
           <Text2 label="너트" value={s.nutNotes} />
           {s.otherSpecs
             ? Object.entries(s.otherSpecs).map(([k, v]) => (
-                <Text2 key={k} label={k} value={plain(v)} />
+                <Text2 key={k} label={otherSpecLabel[k] ?? k} value={plain(v)} />
               ))
             : null}
           <Text2 label="확인 메모" value={s.retrievedNote} />

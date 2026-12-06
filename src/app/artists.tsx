@@ -47,7 +47,7 @@ function ArtistCard({ a }: { a: ArtistSetup }) {
       ) : null}
 
       <Pressable onPress={() => setOpen(!open)}>
-        <Text style={[styles.more, { color: p.accent }]}>{open ? '▲ 접기' : '▼ 자세히 (원문·출처)'}</Text>
+        <Text style={[styles.more, { color: p.accent }]}>{open ? '▲ 접기' : '▼ 자세히 (설명·출처)'}</Text>
       </Pressable>
       {open ? (
         <View style={styles.detail}>
