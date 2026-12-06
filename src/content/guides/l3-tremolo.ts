@@ -125,7 +125,7 @@ export const tremSprings: Guide = {
   ],
   tools: {
     essential: [
-      { name: '+ 드라이버 (2번)', note: '스프링 클로 나사용' },
+      { name: '십자(+) 드라이버 2번', note: '스프링 클로 나사용' },
       { name: '튜너' },
       { name: '자 (mm 눈금)', note: '브릿지 뒤쪽과 바디 사이 틈을 잴 때' },
     ],

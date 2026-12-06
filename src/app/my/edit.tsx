@@ -20,7 +20,8 @@ function restringOptions(choice: 'bridge' | 'tuner', kind: Instrument) {
 /** 악기 추가·수정 */
 export default function EditInstrument() {
   const p = usePalette();
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  // thenLog: 기록 화면에서 악기 추가로 넘어온 경우, 저장 후 기록 화면으로 돌아감
+  const { id, thenLog, work } = useLocalSearchParams<{ id?: string; thenLog?: string; work?: string }>();
   const { instruments, saveInstrument, removeInstrument } = useGarage();
   const existing = instruments.find((i) => i.id === id);
 
@@ -36,7 +37,8 @@ export default function EditInstrument() {
 
   const submit = () => {
     saveInstrument({ ...f, name: f.name.trim() });
-    router.back();
+    if (thenLog) router.replace({ pathname: '/my/log', params: work ? { instrument: f.id, work } : { instrument: f.id } });
+    else router.back();
   };
 
   return (

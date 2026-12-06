@@ -345,7 +345,7 @@ export const screwHoles: Guide = {
     '픽업·브릿지를 다른 종류로 바꿔 쓰지 않는 구멍이 남았을 때',
   ],
   tools: {
-    essential: [{ name: '+ 드라이버 (2번)', note: '나사가 헛도는지 확인' }],
+    essential: [{ name: '십자(+) 드라이버 2번', note: '나사가 헛도는지 확인' }],
     upgrade: [
       { name: '나무 심(다월)과 같은 크기의 드릴 비트', note: '헌 구멍을 넓혀 나무 심을 박음' },
       { name: '드릴 프레스', note: '새 나사 구멍을 정확히 수직으로' },

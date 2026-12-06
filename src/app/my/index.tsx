@@ -34,7 +34,14 @@ export default function MyInstruments() {
             ) : null}
             <Text style={[styles.sub, { color: p.text }]}>
               {last
-                ? `마지막 기록 ${last.date} · 넥 휨 ${fmt(last.relief)} · 줄 높이 ${fmt(last.actionBass)} / ${fmt(last.actionTreble)}`
+                ? [
+                    `마지막 기록 ${last.date}`,
+                    last.relief != null ? `넥 휨 ${fmt(last.relief)}` : null,
+                    last.actionBass != null || last.actionTreble != null ? `줄 높이 ${fmt(last.actionBass)} / ${fmt(last.actionTreble)}` : null,
+                    last.humidity != null ? `습도 ${last.humidity}%` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')
                 : '아직 기록이 없어요'}
             </Text>
           </Pressable>

@@ -38,7 +38,7 @@ export default function LogMeasurement() {
       <ScrollView contentContainerStyle={styles.page}>
         <Stack.Screen options={{ title: '측정 기록' }} />
         <Text style={[styles.text, { color: p.text }]}>먼저 악기를 등록해 주세요. 기록은 악기별로 저장돼요.</Text>
-        <Button label="＋ 악기 추가" onPress={() => router.replace('/my/edit')} />
+        <Button label="＋ 악기 추가" onPress={() => router.replace({ pathname: '/my/edit', params: params.work ? { thenLog: '1', work: params.work } : { thenLog: '1' } })} />
       </ScrollView>
     );
   }

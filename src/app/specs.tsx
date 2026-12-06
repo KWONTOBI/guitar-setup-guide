@@ -73,7 +73,7 @@ function SpecCard({ s }: { s: FactorySpec }) {
         <Text2
           key={v.pickupType ?? 'pickup'}
           label={`픽업 · ${v.pickupType ?? ''}`}
-          value={`저음 ${v.bass ?? '-'}${v.bassMm ? ` (${v.bassMm}mm)` : ''} / 고음 ${v.treble ?? '-'}${v.trebleMm ? ` (${v.trebleMm}mm)` : ''}`}
+          value={`저음 ${v.bassMm ? `${v.bassMm}mm` : (v.bass ?? '-')} / 고음 ${v.trebleMm ? `${v.trebleMm}mm` : (v.treble ?? '-')}`}
         />
       ))}
       <Text2 label="출고 줄" value={s.stringGauge} />

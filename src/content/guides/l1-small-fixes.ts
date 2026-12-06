@@ -78,7 +78,7 @@ export const strapButton: Guide = {
   when: ['스트랩 버튼이 손으로 돌아가거나 흔들릴 때'],
   tools: {
     essential: [
-      { name: '+자 드라이버' },
+      { name: '십자(+) 드라이버' },
       { name: '나무 이쑤시개 2~3개' },
       { name: '목공용 풀(흰색 PVA)' },
       { name: '커터 칼' },

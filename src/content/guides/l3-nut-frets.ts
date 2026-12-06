@@ -188,7 +188,7 @@ export const neckShim: Guide = {
   ],
   tools: {
     essential: [
-      { name: '+ 드라이버 (2번)', note: '넥 나사에 딱 맞는 크기' },
+      { name: '십자(+) 드라이버 2번', note: '넥 나사에 딱 맞는 크기' },
       { name: '쐐기형 넥 심', note: '포켓 전체 길이로, 끝 두께 0.5~1mm. 기타용·베이스용이 따로 있어요' },
       { name: '카포', note: '줄을 빼지 않고 넥을 분리할 때' },
       { name: '자 (mm 눈금)' },
