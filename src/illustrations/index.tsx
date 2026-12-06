@@ -670,6 +670,152 @@ function SolderJoint({ k }: { k: Ink }) {
   );
 }
 
+/* ---------- 기초 지식 ---------- */
+
+/** 포텐쇼미터 안쪽 구조 (뒤 뚜껑을 연 모습) */
+function PotStructure({ k }: { k: Ink }) {
+  const cx = 100;
+  const cy = 82;
+  const r = 48;
+  const pt = (deg: number) => [cx + r * Math.cos((deg * Math.PI) / 180), cy + r * Math.sin((deg * Math.PI) / 180)];
+  const [lx, ly] = pt(120);
+  const [rx, ry] = pt(60);
+  const [wx, wy] = pt(320);
+  return (
+    <G>
+      <Circle cx={cx} cy={cy} r={62} fill={k.metal} opacity={0.25} stroke={k.line} strokeWidth={1} />
+      {/* 저항 트랙: 아래가 뚫린 말굽 모양 */}
+      <Path d={`M${lx} ${ly} A${r} ${r} 0 1 1 ${rx} ${ry}`} stroke={k.wood} strokeWidth={10} fill="none" />
+      {/* 단자 */}
+      <Rect x={lx - 5} y={ly} width={10} height={162 - ly} fill={k.metal} stroke={k.line} strokeWidth={0.8} />
+      <Rect x={rx - 5} y={ry} width={10} height={162 - ry} fill={k.metal} stroke={k.line} strokeWidth={0.8} />
+      <Rect x={cx - 5} y={cy} width={10} height={80} fill={k.metal} stroke={k.line} strokeWidth={0.8} />
+      {/* 와이퍼 */}
+      <Line x1={cx} y1={cy} x2={wx} y2={wy} stroke={k.accent} strokeWidth={4} strokeLinecap="round" />
+      <Circle cx={cx} cy={cy} r={9} fill={k.line} />
+      <Path d={`M${cx + 30} ${cy - 66} A70 70 0 0 1 ${cx + 66} ${cy - 28}`} stroke={k.accent} strokeWidth={2} fill="none" strokeDasharray="3 3" />
+      <Label x={196} y={34} color={k.wood} anchor="start" bold>저항 트랙</Label>
+      <Label x={196} y={48} color={k.text} anchor="start" size={10}>끝에서 끝까지 저항값(예: 500k)</Label>
+      <Label x={196} y={72} color={k.accent} anchor="start" bold>와이퍼</Label>
+      <Label x={196} y={86} color={k.text} anchor="start" size={10}>노브를 돌리면 트랙 위를 미끄러짐</Label>
+      <Label x={196} y={110} color={k.text} anchor="start" bold>가운데 단자</Label>
+      <Label x={196} y={124} color={k.text} anchor="start" size={10}>와이퍼와 연결된 출력</Label>
+      <Label x={196} y={148} color={k.text} anchor="start" bold>양쪽 끝 단자</Label>
+      <Label x={196} y={162} color={k.text} anchor="start" size={10}>트랙의 양 끝 (입력·접지)</Label>
+      <Label x={100} y={176} color={k.text} size={10}>단자 쪽에서 본 모습</Label>
+    </G>
+  );
+}
+
+/** 스트랫 5단 셀렉터: 위치별로 켜지는 픽업 */
+function Switch5Way({ k }: { k: Ink }) {
+  const rows = [
+    { n: '1', on: [false, false, true], note: '레버가 브릿지 쪽 끝' },
+    { n: '2', on: [false, true, true], note: '두 픽업 함께' },
+    { n: '3', on: [false, true, false], note: '가운데' },
+    { n: '4', on: [true, true, false], note: '두 픽업 함께' },
+    { n: '5', on: [true, false, false], note: '레버가 넥 쪽 끝' },
+  ];
+  const cols = [
+    { x: 92, label: '넥' },
+    { x: 142, label: '미들' },
+    { x: 192, label: '브릿지' },
+  ];
+  return (
+    <G>
+      {cols.map((c) => (
+        <Label key={c.label} x={c.x} y={22} color={k.text} size={10} bold>{c.label}</Label>
+      ))}
+      <Label x={36} y={22} color={k.text} size={10} bold>위치</Label>
+      {rows.map((r, i) => {
+        const y = 32 + i * 27;
+        return (
+          <G key={r.n}>
+            <Label x={36} y={y + 15} color={k.accent} bold>{r.n}</Label>
+            {cols.map((c, j) => (
+              <Rect key={c.label} x={c.x - 18} y={y + 3} width={36} height={14} rx={7} fill={r.on[j] ? k.accent : 'none'} stroke={r.on[j] ? k.accent : k.metal} strokeWidth={1.5} />
+            ))}
+            <Label x={222} y={y + 15} color={k.text} size={10} anchor="start">{r.note}</Label>
+          </G>
+        );
+      })}
+      <Label x={160} y={175} color={k.good} size={10} bold>2·4번: 미들 픽업이 반대로 감겨 있으면 잡음이 줄어요</Label>
+    </G>
+  );
+}
+
+/** 픽업 구조: 싱글코일과 험버커 (옆에서 본 단면) */
+function PickupStructure({ k }: { k: Ink }) {
+  const copper = '#C77B30';
+  const bobbin = (x: number, w: number, poles: number) => (
+    <G>
+      <Rect x={x} y={62} width={w} height={6} fill={k.line} />
+      <Rect x={x} y={112} width={w} height={6} fill={k.line} />
+      <Rect x={x + 8} y={68} width={w - 16} height={44} fill={copper} opacity={0.8} />
+      {Array.from({ length: 5 }, (_, i) => (
+        <Line key={i} x1={x + 8} y1={74 + i * 8} x2={x + w - 8} y2={74 + i * 8} stroke={k.line} strokeWidth={0.6} opacity={0.4} />
+      ))}
+      {Array.from({ length: poles }, (_, i) => {
+        const px = x + 14 + (i * (w - 28)) / Math.max(1, poles - 1);
+        return <Rect key={i} x={px - 2.5} y={54} width={5} height={64} fill={k.metal} stroke={k.line} strokeWidth={0.5} />;
+      })}
+    </G>
+  );
+  return (
+    <G>
+      {/* 싱글코일 */}
+      {bobbin(20, 110, 6)}
+      <Label x={75} y={30} color={k.text} bold>싱글코일</Label>
+      <Label x={75} y={44} color={k.text} size={10}>자석 폴피스 6개 + 코일 하나</Label>
+      <Label x={75} y={138} color={k.bad} size={10} bold>“지~” 잡음을 함께 잡음</Label>
+      {/* 험버커 */}
+      {bobbin(168, 64, 3)}
+      {bobbin(236, 64, 3)}
+      <Rect x={200} y={120} width={68} height={10} fill={k.metal} stroke={k.line} strokeWidth={0.6} />
+      <Label x={234} y={146} color={k.text} size={9}>아래에 막대 자석</Label>
+      <Label x={234} y={30} color={k.text} bold>험버커</Label>
+      <Label x={234} y={44} color={k.text} size={10}>코일 두 개를 반대로 감음</Label>
+      <Arrow x1={200} y1={164} x2={200} y2={150} color={k.accent} />
+      <Arrow x1={268} y1={150} x2={268} y2={164} color={k.accent} />
+      <Label x={234} y={176} color={k.good} size={10} bold>잡음은 서로 상쇄</Label>
+      <Label x={75} y={162} color={k.text} size={9}>(옆에서 자른 단면)</Label>
+    </G>
+  );
+}
+
+/** 스케일 길이: 너트~새들, 12프렛은 정확히 절반 */
+function ScaleLength({ k }: { k: Ink }) {
+  const bars = [
+    { mm: 610, label: '610mm · 숏 스케일 기타' },
+    { mm: 628, label: '628mm · 깁슨 계열' },
+    { mm: 648, label: '648mm · 펜더 계열' },
+    { mm: 864, label: '864mm · 롱 스케일 베이스' },
+  ];
+  const sc = 0.3;
+  return (
+    <G>
+      {/* 위: 길이 재는 법 */}
+      <Rect x={20} y={50} width={230} height={10} fill={k.wood} />
+      <Rect x={20} y={40} width={6} height={20} fill="#EFE8DA" stroke={k.line} strokeWidth={0.8} />
+      <Rect x={280} y={44} width={12} height={16} rx={2} fill={k.metal} />
+      <Line x1={23} y1={40} x2={286} y2={44} stroke={k.string} strokeWidth={1.6} />
+      <Rect x={152} y={42} width={4} height={8} fill={k.accent} />
+      <Arrow x1={23} y1={28} x2={286} y2={28} color={k.text} both />
+      <Label x={154} y={22} color={k.text} size={10} bold>스케일 = 너트 ~ 새들 (12프렛 거리 × 2)</Label>
+      <Label x={23} y={74} color={k.text} size={9} anchor="start">너트</Label>
+      <Label x={154} y={74} color={k.accent} size={9} bold>12프렛 = 절반</Label>
+      <Label x={286} y={74} color={k.text} size={9} anchor="end">새들</Label>
+      {/* 아래: 길이 비교 (같은 비율) */}
+      {bars.map((b, i) => (
+        <G key={b.mm}>
+          <Label x={20} y={92 + i * 22} color={k.text} size={9} anchor="start">{b.label}</Label>
+          <Rect x={20} y={96 + i * 22} width={b.mm * sc} height={6} rx={2} fill={i === 3 ? k.metal : k.accent} opacity={0.85} />
+        </G>
+      ))}
+    </G>
+  );
+}
+
 /* ---------- 레지스트리 ---------- */
 
 const registry = {
@@ -696,6 +842,10 @@ const registry = {
   'floyd-parts': { C: FloydParts, caption: '플로이드로즈의 두 잠금 장치' },
   'fret-rocker': { C: FretRocker, caption: '프렛 로커로 높은 프렛 찾기' },
   'solder-joint': { C: SolderJoint, caption: '좋은 납땜과 냉납' },
+  'pot-structure': { C: PotStructure, caption: '포텐쇼미터 안쪽 구조' },
+  'switch-5way': { C: Switch5Way, caption: '5단 셀렉터: 위치별로 켜지는 픽업' },
+  'pickup-structure': { C: PickupStructure, caption: '싱글코일과 험버커의 구조' },
+  'scale-length': { C: ScaleLength, caption: '스케일 길이 재는 법과 길이 비교' },
 } satisfies Record<string, { C: (p: { k: Ink }) => ReactNode; caption: string }>;
 
 export type IllustrationKey = keyof typeof registry;

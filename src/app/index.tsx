@@ -2,6 +2,7 @@ import { router, type Href } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { guides, levels } from '@/content';
+import { articles } from '@/content/learn';
 import { useInstrument } from '@/state/instrument';
 import { InstrumentToggle } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
@@ -48,6 +49,15 @@ export default function Home() {
         ))}
       </View>
 
+      {articles.length ? (
+      <Pressable
+        onPress={() => router.push('/learn')}
+        style={[styles.learn, { backgroundColor: p.card, borderColor: p.border }]}>
+        <Text style={[styles.searchText, { color: p.text }]}>📖  기초 지식</Text>
+        <Text style={[styles.searchSub, { color: p.muted }]}>기타 형태 · 스케일 · 픽업 · 포텐 · 셀렉터 · 널리 퍼진 속설</Text>
+      </Pressable>
+      ) : null}
+
       {levels.map((lv) => {
         const list = visible.filter((g) => g.level === lv.level);
         return (
@@ -77,6 +87,7 @@ export default function Home() {
 const styles = StyleSheet.create({
   page: { padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
+  learn: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 4 },
   shortcuts: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   shortcut: { flexBasis: '30%', flexGrow: 1, borderWidth: 1, borderRadius: 14, paddingVertical: 14, alignItems: 'center', gap: 4 },
   shortcutIcon: { fontSize: 22 },
