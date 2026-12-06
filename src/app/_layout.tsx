@@ -1,18 +1,24 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { usePalette } from '@/ui/theme';
 
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
+  const p = usePalette();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <>
+      <StatusBar style="auto" />
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: p.bg },
+          headerTintColor: p.text,
+          headerShadowVisible: false,
+          contentStyle: { backgroundColor: p.bg },
+        }}>
+        <Stack.Screen name="index" options={{ title: '기타 셋업 가이드' }} />
+        <Stack.Screen name="guide/[id]" options={{ title: '' }} />
+        <Stack.Screen name="step/[id]" options={{ title: '' }} />
+      </Stack>
+    </>
   );
 }

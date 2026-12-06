@@ -1,56 +1,34 @@
-# Welcome to your Expo app 👋
+# 기타 셋업 가이드
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+내 기타나 베이스를 처음 직접 셋업하고 리페어하는 사람을 위한 단계별 가이드 앱입니다. (iOS / Android, Expo)
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## 실행
 
 ```bash
-npm run reset-project
+npm install
+npx expo start      # 폰에 Expo Go 앱을 설치하고 QR 코드를 스캔
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## 구조
 
-### Other setup steps
+```
+src/
+  types/guide.ts          가이드 데이터 구조 (Guide, Step, Tool)
+  content/guides/*.ts     가이드 콘텐츠: 새 가이드는 여기에 파일 하나 추가
+  content/index.ts        가이드 목록과 순서
+  app/index.tsx           가이드 목록
+  app/guide/[id].tsx      개요: 준비물, 시작 전 경고, 멈춰야 할 때
+  app/step/[id].tsx       한 화면에 한 단계씩 보여주는 스텝 화면
+  ui/                     색상 테마, 팁/주의/확인 박스
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## 로드맵
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- [x] 1. 뼈대: 목록 → 개요 → 스텝 화면, 첫 가이드 2개 (줄 교체, 넥 릴리프)
+- [ ] 2. 셋업 핵심 가이드 추가: 줄 높이(액션), 인토네이션, 너트 높이 점검, 지판 청소와 오일링
+- [ ] 3. 단계별 사진과 일러스트 (`Step.image`)
+- [ ] 4. 진행 상태 저장 (중간에 나갔다 와도 이어서 하기)
+- [ ] 5. 내 악기 등록 (기타/베이스, 브릿지 종류) → 맞는 가이드만 보여 주기
+- [ ] 6. 측정값 기록 (릴리프, 액션 mm), 작업 이력
+- [ ] 7. 내장 튜너
+- [ ] 8. EAS 빌드 → TestFlight / 구글 플레이 내부 테스트

@@ -1,0 +1,94 @@
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { getGuide } from '@/content';
+import { Callout } from '@/ui/callout';
+import { usePalette } from '@/ui/theme';
+
+/** 한 화면에 한 단계씩 보여주는 작업 화면 */
+export default function StepRunner() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const guide = getGuide(id);
+  const p = usePalette();
+  const insets = useSafeAreaInsets();
+  const [index, setIndex] = useState(0);
+
+  if (!guide) {
+    return <Text style={{ color: p.text, padding: 16 }}>가이드를 찾을 수 없습니다.</Text>;
+  }
+
+  const step = guide.steps[index];
+  const total = guide.steps.length;
+  const isLast = index === total - 1;
+
+  return (
+    <>
+      <Stack.Screen options={{ title: `${index + 1} / ${total}` }} />
+
+      <View style={[styles.progressTrack, { backgroundColor: p.border }]}>
+        <View
+          style={[
+            styles.progressFill,
+            { backgroundColor: p.accent, width: `${((index + 1) / total) * 100}%` },
+          ]}
+        />
+      </View>
+
+      <ScrollView contentContainerStyle={styles.page}>
+        <Text style={[styles.stepNo, { color: p.accent }]}>{index + 1}단계</Text>
+        <Text style={[styles.title, { color: p.text }]}>{step.title}</Text>
+
+        <View style={styles.instructions}>
+          {step.instructions.map((line, i) => (
+            <View key={line} style={styles.row}>
+              <Text style={[styles.bullet, { color: p.accent }]}>{i + 1}</Text>
+              <Text style={[styles.line, { color: p.text }]}>{line}</Text>
+            </View>
+          ))}
+        </View>
+
+        {step.caution ? <Callout kind="caution">{step.caution}</Callout> : null}
+        {step.tip ? <Callout kind="tip">{step.tip}</Callout> : null}
+        {step.checkpoint ? <Callout kind="check">{step.checkpoint}</Callout> : null}
+      </ScrollView>
+
+      <View
+        style={[
+          styles.footer,
+          { borderColor: p.border, backgroundColor: p.bg, paddingBottom: insets.bottom + 12 },
+        ]}>
+        <Pressable
+          disabled={index === 0}
+          onPress={() => setIndex(index - 1)}
+          style={[styles.btn, { borderColor: p.border, opacity: index === 0 ? 0.4 : 1 }]}>
+          <Text style={[styles.btnText, { color: p.text }]}>이전</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => (isLast ? router.dismissTo('/') : setIndex(index + 1))}
+          style={[styles.btn, styles.primary, { backgroundColor: p.accent }]}>
+          <Text style={[styles.btnText, { color: p.accentText }]}>
+            {isLast ? '완료 🎸' : '다음'}
+          </Text>
+        </Pressable>
+      </View>
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  progressTrack: { height: 4 },
+  progressFill: { height: 4 },
+  page: { padding: 20, gap: 14, paddingBottom: 32 },
+  stepNo: { fontSize: 14, fontWeight: '800' },
+  title: { fontSize: 26, fontWeight: '800', lineHeight: 34 },
+  instructions: { gap: 14, marginVertical: 6 },
+  row: { flexDirection: 'row', gap: 12 },
+  bullet: { fontSize: 18, fontWeight: '800', width: 18 },
+  line: { flex: 1, fontSize: 18, lineHeight: 27 },
+  footer: { flexDirection: 'row', gap: 12, paddingHorizontal: 16, paddingTop: 12, borderTopWidth: 1 },
+  btn: { flex: 1, borderWidth: 1, borderRadius: 14, paddingVertical: 16, alignItems: 'center' },
+  primary: { flex: 2, borderWidth: 0 },
+  btnText: { fontSize: 17, fontWeight: '700' },
+});

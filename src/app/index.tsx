@@ -1,98 +1,47 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { difficultyLabel, guides, instrumentLabel } from '@/content';
+import { usePalette } from '@/ui/theme';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function GuideList() {
+  const p = usePalette();
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
-
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+    <FlatList
+      data={guides}
+      keyExtractor={(g) => g.id}
+      contentContainerStyle={styles.list}
+      ListHeaderComponent={
+        <Text style={[styles.intro, { color: p.muted }]}>
+          내 악기를 처음 직접 셋업해 보는 분을 위한 단계별 가이드입니다. 위에서부터 순서대로 해 보세요.
+        </Text>
+      }
+      renderItem={({ item, index }) => (
+        <Pressable
+          onPress={() => router.push({ pathname: '/guide/[id]', params: { id: item.id } })}
+          style={[styles.card, { backgroundColor: p.card, borderColor: p.border }]}>
+          <Text style={[styles.order, { color: p.accent }]}>STEP {index + 1}</Text>
+          <Text style={[styles.title, { color: p.text }]}>{item.title}</Text>
+          <Text style={[styles.summary, { color: p.muted }]}>{item.summary}</Text>
+          <View style={styles.meta}>
+            <Text style={[styles.metaText, { color: p.muted }]}>
+              {difficultyLabel[item.difficulty]} · 약 {item.minutes}분 ·{' '}
+              {item.instruments.map((i) => instrumentLabel[i]).join(', ')}
+            </Text>
+          </View>
+        </Pressable>
+      )}
+    />
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+  list: { padding: 16, gap: 12 },
+  intro: { fontSize: 15, lineHeight: 22, marginBottom: 4 },
+  card: { borderWidth: 1, borderRadius: 16, padding: 16, gap: 6 },
+  order: { fontSize: 12, fontWeight: '800', letterSpacing: 1 },
+  title: { fontSize: 20, fontWeight: '700' },
+  summary: { fontSize: 15, lineHeight: 21 },
+  meta: { marginTop: 4 },
+  metaText: { fontSize: 13 },
 });
