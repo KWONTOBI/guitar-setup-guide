@@ -4,7 +4,9 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { guides } from '@/content';
 import { specById, targetsOf } from '@/content/targets';
-import { newId, today, trussText, useGarage, type Measurement } from '@/state/garage';
+import { historyOf, newId, today, trussText, useGarage, type Measurement, type MyInstrument } from '@/state/garage';
+import { syncRestring } from '@/state/restring';
+import { Photos } from '@/ui/photos';
 import { Button, Chips, Field, toNum } from '@/ui/form';
 import { usePalette } from '@/ui/theme';
 
@@ -43,6 +45,25 @@ export default function LogMeasurement() {
   const [puNT, setPuNT] = useState(str(pu?.neckTreble));
   const [puBB, setPuBB] = useState(str(pu?.bridgeBass));
   const [puBT, setPuBT] = useState(str(pu?.bridgeTreble));
+  const [photos, setPhotos] = useState<string[]>(existing?.photos ?? []);
+
+  // 지난번 노트 (이 노트보다 앞선 것 중 가장 최근)
+  const prev = instId
+    ? historyOf(measurements, instId).find((m) => m.id !== existing?.id && (!existing || m.date <= existing.date))
+    : undefined;
+  const loadPrev = () => {
+    if (!prev) return;
+    const keep = (cur: string, v?: number) => (cur ? cur : str(v));
+    setRelief(keep(relief, prev.relief));
+    if (prev.actionFret) setFret(String(prev.actionFret));
+    setBass(keep(bass, prev.actionBass));
+    setTreble(keep(treble, prev.actionTreble));
+    setNut(keep(nut, prev.nutGap));
+    setPuNB(keep(puNB, prev.pickup?.neckBass));
+    setPuNT(keep(puNT, prev.pickup?.neckTreble));
+    setPuBB(keep(puBB, prev.pickup?.bridgeBass));
+    setPuBT(keep(puBT, prev.pickup?.bridgeTreble));
+  };
 
   if (!instruments.length) {
     return (
@@ -68,7 +89,7 @@ export default function LogMeasurement() {
   };
   const hasPickup = Object.values(pickup).some((v) => v !== undefined);
 
-  const submit = () => {
+  const submit = async () => {
     if (!instId) return;
     const m: Measurement = {
       id: existing?.id ?? newId(),
@@ -85,14 +106,21 @@ export default function LogMeasurement() {
       tuning: tuning.trim() || undefined,
       truss: trussVal || undefined,
       pickup: hasPickup ? pickup : undefined,
+      photos: photos.length ? photos : undefined,
       memo: memo.trim() || undefined,
     };
     // 가장 최근 노트라면 악기 정보의 줄·튜닝도 따라 바꿈
     const latest = !measurements.some((x) => x.instrumentId === instId && x.id !== m.id && x.date > date);
-    const instPatch =
+    let instPatch: MyInstrument | undefined =
       inst && latest && (m.strings || m.tuning)
         ? { ...inst, stringGauge: m.strings ?? inst.stringGauge, tuning: m.tuning ?? inst.tuning }
         : undefined;
+    // 줄을 갈았다면 다음 교체 알림을 새로 잡음
+    const base = instPatch ?? inst;
+    if (base?.restringDays && (m.strings || m.work?.includes('restring'))) {
+      const all = [...measurements.filter((x) => x.id !== m.id), m];
+      instPatch = await syncRestring(base, all);
+    }
     saveMeasurement(m, instPatch);
     if (existing || params.instrument) router.back();
     else router.replace({ pathname: '/my/[id]', params: { id: instId } });
@@ -116,6 +144,18 @@ export default function LogMeasurement() {
         <Text style={[styles.small, { color: p.muted }]}>모든 칸은 선택이에요. 한 것만 적고 나머지는 비워 두세요.</Text>
 
         <Text style={[styles.section, { color: p.text }]}>잰 값</Text>
+        {prev ? (
+          <Button
+            kind="secondary"
+            label={`지난번(${prev.date}) 값 불러오기`}
+            onPress={loadPrev}
+          />
+        ) : null}
+        {prev ? (
+          <Text style={[styles.small, { color: p.muted }]}>
+            줄을 갈거나 부품을 풀었다 다시 맞출 때, 지난번에 맞춰 둔 값을 목표로 삼을 수 있어요. 이미 적은 칸은 그대로 둬요.
+          </Text>
+        ) : null}
         <Field label="넥 휨" value={relief} onChange={setRelief} unit="mm" keyboardType="decimal-pad" placeholder="예: 0.25" hint={hintFor(t.relief)} />
         <Field label="줄 높이를 잰 프렛" value={fret} onChange={setFret} unit="프렛" keyboardType="number-pad" />
         <Field label="줄 높이 · 저음 쪽" value={bass} onChange={setBass} unit="mm" keyboardType="decimal-pad" placeholder="예: 1.8" hint={hintFor(t.actionBass)} />
@@ -160,6 +200,8 @@ export default function LogMeasurement() {
         </View>
 
 
+        <Text style={[styles.label, { color: p.text }]}>사진</Text>
+        <Photos value={photos} onChange={setPhotos} />
         <Field label="메모" value={memo} onChange={setMemo} multiline placeholder="예: 버징이 사라짐. 3번 줄 인토네이션이 조금 높음. 다음엔 브릿지 새들 살짝 뒤로." />
         <Button label="저장" onPress={submit} disabled={!instId || !validDate} />
       </ScrollView>

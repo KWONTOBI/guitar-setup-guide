@@ -5,7 +5,10 @@ import { getGuide, instrumentLabel } from '@/content';
 import { humidityStatus } from '@/content/humidity';
 import { compare, specById, targetsOf, type Target } from '@/content/targets';
 import { daysSince, historyOf, lastRestring, trussText, useGarage, type Measurement } from '@/state/garage';
+import { nextRestring } from '@/state/restring';
 import { Callout } from '@/ui/callout';
+import { Photos } from '@/ui/photos';
+import { Trend } from '@/ui/trend';
 import { confirm } from '@/ui/confirm';
 import { Button } from '@/ui/form';
 import { delta, fmt } from '@/ui/format';
@@ -90,6 +93,7 @@ function Record({ m, prev }: { m: Measurement; prev?: Measurement }) {
         </Text>
       ) : null}
       {m.memo ? <Text style={{ color: p.muted, fontSize: 13 }}>{m.memo}</Text> : null}
+      {m.photos?.length ? <Photos value={m.photos} /> : null}
     </View>
   );
 }
@@ -106,6 +110,10 @@ export default function InstrumentDetail() {
   const last = hist.find((m) => m.relief !== undefined || m.actionBass !== undefined || m.actionTreble !== undefined) ?? hist[0];
   const rs = lastRestring(measurements, inst.id);
   const rsDays = rs ? daysSince(rs.date) : undefined;
+  const due = nextRestring(inst, measurements);
+  const dueIn = due ? -daysSince(due) : undefined;
+  const pts = (k: 'relief' | 'actionBass' | 'actionTreble' | 'humidity') =>
+    hist.filter((m) => m[k] !== undefined).map((m) => ({ date: m.date, v: m[k] as number }));
   const spec = specById(inst.specId);
   const t = targetsOf(spec);
   const restring = getGuide('restring');
@@ -142,6 +150,29 @@ export default function InstrumentDetail() {
               </Text>
             </View>
           ) : null}
+          {due ? (
+            <View style={styles.trow}>
+              <Text style={[styles.tlabel, { color: p.muted }]}>다음 줄 교체</Text>
+              <Text style={{ color: dueIn !== undefined && dueIn <= 0 ? p.cautionText : p.text, flex: 1, fontSize: 14, fontWeight: dueIn !== undefined && dueIn <= 0 ? '700' : '400' }}>
+                {due}
+                {dueIn !== undefined ? (dueIn > 0 ? ` (${dueIn}일 남음)` : dueIn === 0 ? ' (오늘)' : ` (${-dueIn}일 지남)`) : ''}
+              </Text>
+            </View>
+          ) : null}
+          {[
+            ['구매일', inst.purchaseDate],
+            ['구매 가격', inst.purchasePrice],
+            ['구매처', inst.purchasePlace],
+            ['시리얼 번호', inst.serial],
+          ]
+            .filter(([, v]) => v)
+            .map(([k, v]) => (
+              <View key={k} style={styles.trow}>
+                <Text style={[styles.tlabel, { color: p.muted }]}>{k}</Text>
+                <Text style={{ color: p.text, flex: 1, fontSize: 14 }} selectable>{v}</Text>
+              </View>
+            ))}
+          {inst.photos?.length ? <Photos value={inst.photos} /> : null}
           <Pressable onPress={() => router.push({ pathname: '/my/edit', params: { id: inst.id } })}>
             <Text style={{ color: p.accent, fontWeight: '700' }}>정보 수정</Text>
           </Pressable>
@@ -182,6 +213,27 @@ export default function InstrumentDetail() {
               })
             }
           />
+        ) : null}
+
+        {pts('relief').length + pts('actionBass').length + pts('humidity').length > 2 ? (
+          <>
+            <H2>변화 그래프</H2>
+            <Card>
+              <Trend title="넥 휨" unit="mm" series={[{ label: '넥 휨', color: p.accent, points: pts('relief') }]} />
+              <Trend
+                title="줄 높이"
+                unit="mm"
+                series={[
+                  { label: '저음 쪽', color: p.accent, points: pts('actionBass') },
+                  { label: '고음 쪽', color: p.checkText, points: pts('actionTreble') },
+                ]}
+              />
+              <Trend title="습도" unit="%" series={[{ label: '습도', color: p.tipText, points: pts('humidity') }]} />
+              <Text style={[styles.small, { color: p.muted }]}>
+                습도가 오르면 넥이 앞으로 휘어 넥 휨과 줄 높이가 커지고, 마르면 반대로 움직이는 경우가 많아요. 두 그래프를 나란히 보면 내 기타의 계절 패턴이 보여요.
+              </Text>
+            </Card>
+          </>
         ) : null}
 
         <H2>셋업 노트</H2>

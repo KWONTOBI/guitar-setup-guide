@@ -64,3 +64,15 @@ export async function scheduleSeasonal(): Promise<string[] | null> {
 export async function cancel(ids: string[]): Promise<void> {
   await Promise.all(ids.map((id) => Notifications.cancelScheduledNotificationAsync(id)));
 }
+
+/** 줄 교체 알림 하나를 예약 (date: YYYY-MM-DD, 오전 10시). 지난 날짜면 예약하지 않음 */
+export async function scheduleRestring(name: string, date: string): Promise<string | null> {
+  const [y, m, d] = date.split('-').map(Number);
+  const when = new Date(y, m - 1, d, 10, 0, 0);
+  if (when.getTime() <= Date.now()) return null;
+  if (!(await ensurePermission())) return null;
+  return Notifications.scheduleNotificationAsync({
+    content: { title: `${name} 줄 갈 때가 됐어요`, body: '소리가 먹먹하거나 튜닝이 자주 틀어지면 줄을 바꿔 보세요. 갈고 나서 노트에 남기면 다음 날짜를 다시 알려 드려요.' },
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: when, channelId: CHANNEL },
+  });
+}

@@ -2,7 +2,11 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { instrumentLabel } from '@/content';
-import { historyOf, useGarage } from '@/state/garage';
+import { useState } from 'react';
+
+import { exportBackup, importBackup } from '@/state/files';
+import { historyOf, parseBackup, today, useGarage } from '@/state/garage';
+import { confirm } from '@/ui/confirm';
 import { Button } from '@/ui/form';
 import { usePalette } from '@/ui/theme';
 import { fmt } from '@/ui/format';
@@ -10,7 +14,8 @@ import { fmt } from '@/ui/format';
 /** 내 기타 목록 */
 export default function MyInstruments() {
   const p = usePalette();
-  const { instruments, measurements } = useGarage();
+  const { instruments, measurements, mergeBackup } = useGarage();
+  const [msg, setMsg] = useState('');
   const count = (id: string) => measurements.filter((m) => m.instrumentId === id).length;
 
   return (
@@ -59,6 +64,48 @@ export default function MyInstruments() {
       ) : null}
 
       <Button label="＋ 기타 추가" onPress={() => router.push('/my/edit')} />
+
+      <View style={[styles.backup, { borderColor: p.border }]}>
+        <Text style={[styles.emptyTitle, { color: p.text }]}>백업</Text>
+        <Text style={[styles.sub, { color: p.muted }]}>
+          노트는 이 기기에만 있어서 앱을 지우거나 폰을 바꾸면 사라져요. 가끔 백업 파일을 만들어 메일이나 클라우드에 보관해 두세요. 사진은 백업 파일에 들어가지 않아요.
+        </Text>
+        <View style={styles.btns}>
+          <View style={{ flex: 1 }}>
+            <Button
+              kind="secondary"
+              label="백업 파일 만들기"
+              disabled={!instruments.length}
+              onPress={async () => {
+                const json = JSON.stringify({ app: 'set-it-yourself', version: 1, exportedAt: today(), instruments, measurements }, null, 2);
+                const ok = await exportBackup(json, `셋업노트-${today()}.json`);
+                setMsg(ok ? '' : '이 기기에서는 파일 공유를 쓸 수 없어요.');
+              }}
+            />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Button
+              kind="secondary"
+              label="백업 불러오기"
+              onPress={async () => {
+                const raw = await importBackup();
+                if (!raw) return;
+                const d = parseBackup(raw);
+                if (!d) return setMsg('셋업 노트 백업 파일이 아니에요.');
+                confirm(
+                  '백업을 불러올까요?',
+                  `기타 ${d.instruments.length}대, 노트 ${d.measurements.length}개. 지금 있는 노트는 그대로 두고 합쳐요.`,
+                  () => {
+                    mergeBackup(d);
+                    setMsg('불러왔어요.');
+                  },
+                );
+              }}
+            />
+          </View>
+        </View>
+        {msg ? <Text style={[styles.sub, { color: p.muted }]}>{msg}</Text> : null}
+      </View>
     </ScrollView>
   );
 }
@@ -73,4 +120,6 @@ const styles = StyleSheet.create({
   sub: { fontSize: 14, lineHeight: 20 },
   empty: { borderWidth: 1, borderStyle: 'dashed', borderRadius: 16, padding: 20, gap: 6, alignItems: 'center' },
   emptyTitle: { fontSize: 16, fontWeight: '700' },
+  backup: { borderWidth: 1, borderRadius: 16, padding: 16, gap: 8, marginTop: 12 },
+  btns: { flexDirection: 'row', gap: 8 },
 });

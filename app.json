@@ -39,13 +39,22 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "튜너가 줄 소리를 듣기 위해 마이크를 사용해요.",
+          "microphonePermission": "튜너로 줄 소리를 듣고, 셋업 전후 소리를 녹음해 비교하기 위해 마이크를 사용해요.",
           "enableBackgroundPlayback": false,
           "enableBackgroundRecording": false
         }
       ],
       "expo-notifications",
-      "expo-asset"
+      "expo-asset",
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "셋업 노트에 기타 사진을 붙이기 위해 사진 보관함을 사용해요.",
+          "cameraPermission": "셋업 노트에 붙일 기타 사진을 찍기 위해 카메라를 사용해요."
+        }
+      ],
+      "expo-document-picker"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -8,6 +8,8 @@ import { newId, useGarage, type MyInstrument } from '@/state/garage';
 import type { Instrument } from '@/types/guide';
 import { confirm } from '@/ui/confirm';
 import { Button, Chips, Field } from '@/ui/form';
+import { Photos } from '@/ui/photos';
+import { syncRestring } from '@/state/restring';
 import { usePalette } from '@/ui/theme';
 
 const kinds: Instrument[] = ['electric-guitar', 'bass'];
@@ -22,7 +24,7 @@ export default function EditInstrument() {
   const p = usePalette();
   // thenLog: 기록 화면에서 악기 추가로 넘어온 경우, 저장 후 기록 화면으로 돌아감
   const { id, thenLog, work } = useLocalSearchParams<{ id?: string; thenLog?: string; work?: string }>();
-  const { instruments, saveInstrument, removeInstrument } = useGarage();
+  const { instruments, measurements, saveInstrument, removeInstrument } = useGarage();
   const existing = instruments.find((i) => i.id === id);
 
   const [f, setF] = useState<MyInstrument>(
@@ -35,8 +37,9 @@ export default function EditInstrument() {
   const specs = factorySpecs.filter((s) => s.instrument === specKind);
   const spec = specs.find((s) => s.id === f.specId);
 
-  const submit = () => {
-    saveInstrument({ ...f, name: f.name.trim() });
+  const submit = async () => {
+    const synced = await syncRestring({ ...f, name: f.name.trim() }, measurements);
+    saveInstrument(synced);
     if (thenLog) router.replace({ pathname: '/my/log', params: work ? { instrument: f.id, work } : { instrument: f.id } });
     else router.back();
   };
@@ -90,7 +93,33 @@ export default function EditInstrument() {
         <Text style={[styles.label, { color: p.text }]}>줄감개</Text>
         <Chips options={restringOptions('tuner', f.kind)} selected={f.tuner ? [f.tuner] : []} onToggle={(t) => set({ tuner: f.tuner === t ? undefined : t })} />
 
-        <Field label="메모" value={f.memo ?? ''} onChange={(v) => set({ memo: v })} multiline placeholder="구입 시기, 개조한 부분 등" />
+        <Text style={[styles.label, { color: p.text }]}>줄 교체 주기</Text>
+        <Chips
+          options={[
+            { id: '0', label: '안 정함' },
+            { id: '30', label: '1달' },
+            { id: '60', label: '2달' },
+            { id: '90', label: '3달' },
+            { id: '180', label: '6달' },
+          ]}
+          selected={[String(f.restringDays ?? 0)]}
+          onToggle={(d) => set({ restringDays: Number(d) || undefined })}
+        />
+        <Text style={[styles.hint, { color: p.muted }]}>
+          노트에 줄 교체를 남기면 그날부터 계산해서 다음 교체일을 알려 드려요. 매일 오래 치거나 손에 땀이 많으면 더 짧게 잡으세요.
+        </Text>
+
+        <Text style={[styles.section, { color: p.text }]}>사진</Text>
+        <Photos value={f.photos ?? []} onChange={(photos) => set({ photos })} />
+
+        <Text style={[styles.section, { color: p.text }]}>구매 기록</Text>
+        <Text style={[styles.hint, { color: p.muted }]}>보증 수리를 받거나, 잃어버렸을 때 신고하거나, 나중에 팔 때 도움이 돼요.</Text>
+        <Field label="구매일" value={f.purchaseDate ?? ''} onChange={(v) => set({ purchaseDate: v })} placeholder="YYYY-MM-DD" />
+        <Field label="구매 가격" value={f.purchasePrice ?? ''} onChange={(v) => set({ purchasePrice: v })} placeholder="예: 85만 원" />
+        <Field label="구매처" value={f.purchasePlace ?? ''} onChange={(v) => set({ purchasePlace: v })} placeholder="예: OO악기, 중고 직거래" />
+        <Field label="시리얼 번호" value={f.serial ?? ''} onChange={(v) => set({ serial: v })} placeholder="헤드 뒷면이나 넥 조인트 판에 있어요" />
+
+        <Field label="메모" value={f.memo ?? ''} onChange={(v) => set({ memo: v })} multiline placeholder="개조한 부분, 수리 이력 등" />
 
         <Button label="저장" onPress={submit} disabled={!f.name.trim()} />
         {existing ? (
@@ -113,6 +142,8 @@ export default function EditInstrument() {
 const styles = StyleSheet.create({
   page: { padding: 16, gap: 14, paddingBottom: 48 },
   label: { fontSize: 14, fontWeight: '700' },
+  section: { fontSize: 17, fontWeight: '800', marginTop: 8 },
+  hint: { fontSize: 12, lineHeight: 17 },
   picker: { borderWidth: 1, borderRadius: 12, padding: 14 },
   list: { borderWidth: 1, borderRadius: 12, overflow: 'hidden' },
   item: { padding: 12, borderBottomWidth: 1, gap: 2 },

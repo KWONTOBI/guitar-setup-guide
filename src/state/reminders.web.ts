@@ -10,3 +10,7 @@ export async function scheduleSeasonal(): Promise<string[] | null> {
 }
 
 export async function cancel(): Promise<void> {}
+
+export async function scheduleRestring(): Promise<string | null> {
+  return null;
+}
