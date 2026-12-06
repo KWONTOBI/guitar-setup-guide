@@ -6,6 +6,7 @@ import artistsKo from './data/artist-setups.ko.json';
 import artistsRaw from './data/artist-setups.json';
 import specsKo from './data/factory-specs.ko.json';
 import specsRaw from './data/factory-specs.json';
+import { deepMetric } from './metric';
 
 export interface Measure {
   value?: string;
@@ -88,8 +89,9 @@ function withKo<T extends { id: string }>(raw: T[], ko: unknown): T[] {
   return raw.map((r) => overlay(r, byId.get(r.id)));
 }
 
-export const factorySpecs = withKo(specsRaw as unknown as FactorySpec[], specsKo);
-export const artistSetups = withKo(artistsRaw as unknown as ArtistSetup[], artistsKo);
+// 화면에는 미터법(mm)으로: 한국어를 겹친 뒤 인치 값을 모두 mm로 바꿉니다.
+export const factorySpecs = deepMetric(withKo(specsRaw as unknown as FactorySpec[], specsKo));
+export const artistSetups = deepMetric(withKo(artistsRaw as unknown as ArtistSetup[], artistsKo));
 
 /** otherSpecs 키 이름을 한국어로 */
 export const otherSpecLabel: Record<string, string> = {

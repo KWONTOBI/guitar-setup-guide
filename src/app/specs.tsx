@@ -18,7 +18,9 @@ function Row({ label, m }: { label: string; m?: Measure | null }) {
       <View style={{ flex: 1 }}>
         <Text style={[styles.big, { color: p.text }]}>{mm ?? m.value}</Text>
         <Text style={[styles.small, { color: p.muted }]}>
-          {[m.value && mm ? m.value : null, where ? `${where}에서` : null].filter(Boolean).join(' · ')}
+          {[m.value && mm && m.value.replace(/\s/g, '') !== mm ? m.value : null, where ? `${where}에서 잼` : null]
+            .filter(Boolean)
+            .join(' · ')}
         </Text>
       </View>
     </View>
@@ -41,7 +43,11 @@ function plain(v: unknown): string {
   if (v == null) return '';
   if (typeof v === 'string' || typeof v === 'number') return String(v);
   if (Array.isArray(v)) return v.map(plain).join(' / ');
-  return Object.entries(v as Record<string, unknown>)
+  const o = v as Record<string, unknown>;
+  // value 문장에 이미 mm 값이 들어 있으면 따로 붙은 mm 칸은 생략
+  const hasMm = typeof o.value === 'string' && /mm/.test(o.value);
+  return Object.entries(o)
+    .filter(([k]) => !(k === 'mm' && hasMm))
     .map(([k, x]) => (k === 'value' ? plain(x) : k === 'mm' ? `(${plain(x)}mm)` : `${otherSpecLabel[k] ?? k}: ${plain(x)}`))
     .join(' ');
 }

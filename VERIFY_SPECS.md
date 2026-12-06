@@ -3,6 +3,8 @@
 앱에서 **“확인 필요”**로 표시된 항목입니다. 이 사이트들은 자동 접속을 막아서, 검색 결과 발췌로만 값을 확인했어요.
 브라우저로 링크를 열어 아래 값과 같은지 보고, 맞으면 `[ ]`를 `[x]`로 바꿔 주세요. 다르면 옆에 실제 값을 적어 주시면 앱에 반영할게요.
 
+> 아래 값은 원문과 바로 비교할 수 있도록 **원문 단위(인치)** 그대로 적었어요. 앱 화면에는 mm로 바뀌어 나옵니다.
+
 > 팁: 표가 “fret”, “relief”, “string height”, “action” 같은 단어 근처에 있어요.
 
 ## Fender — Fender electric guitars with 7.25" fingerboard radius (Stratocaster, Telecaster, etc.)
