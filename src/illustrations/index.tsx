@@ -117,14 +117,14 @@ function TrussDirection({ k }: { k: Ink }) {
     <G>
       <Circle cx={160} cy={92} r={26} fill={k.metal} />
       <Polygon points="160,74 175,83 175,101 160,110 145,101 145,83" fill={k.line} opacity={0.75} />
-      {/* 시계 방향 */}
-      <Path d="M200 92 A40 40 0 0 0 160 52" stroke={k.good} strokeWidth={3} fill="none" />
-      <Polygon points="160,52 170,46 170,58" fill={k.good} />
+      {/* 시계 방향: 12시 → 3시 */}
+      <Path d="M160 52 A40 40 0 0 1 199 84" stroke={k.good} strokeWidth={3} fill="none" />
+      <Polygon points="200,98 193,84 207,84" fill={k.good} />
       <Label x={250} y={60} color={k.good} bold>시계 방향 = 조이기</Label>
       <Label x={250} y={76} color={k.text} size={10}>넥이 펴짐 · 줄이 낮아짐</Label>
-      {/* 반시계 */}
-      <Path d="M120 92 A40 40 0 0 0 160 132" stroke={k.accent} strokeWidth={3} fill="none" />
-      <Polygon points="160,132 150,126 150,138" fill={k.accent} />
+      {/* 반시계 방향: 9시 → 6시 */}
+      <Path d="M120 92 A40 40 0 0 0 152 131" stroke={k.accent} strokeWidth={3} fill="none" />
+      <Polygon points="166,132 152,125 152,139" fill={k.accent} />
       <Label x={70} y={128} color={k.accent} bold>반시계 = 풀기</Label>
       <Label x={70} y={144} color={k.text} size={10}>넥이 더 휨 · 줄이 높아짐</Label>
       <Label x={160} y={22} color={k.text} bold>렌치를 넣는 쪽에서 바라볼 때</Label>
@@ -143,17 +143,17 @@ function ActionMeasure({ k }: { k: Ink }) {
       {[60, 130, 200, 270].map((x) => (
         <Rect key={x} x={x - 3} y={112} width={6} height={8} rx={2} fill={k.metal} />
       ))}
-      <Label x={130} y={168} color={k.text}>12프렛 (기타는 17프렛에서 재기도 함)</Label>
+      <Label x={200} y={168} color={k.text}>12프렛 (기타는 17프렛에서 재기도 함)</Label>
       <Line x1={10} y1={84} x2={310} y2={84} stroke={k.string} strokeWidth={3} />
       <Label x={300} y={76} color={k.text} anchor="end">줄</Label>
-      {/* 자 */}
-      <Rect x={150} y={40} width={12} height={72} fill="none" stroke={k.line} strokeWidth={1.5} />
+      {/* 자: 0 눈금 끝이 프렛 윗면에 닿게 */}
+      <Rect x={194} y={40} width={12} height={72} fill={k.metal} opacity={0.25} stroke={k.line} strokeWidth={1.5} />
       {Array.from({ length: 9 }, (_, i) => (
-        <Line key={i} x1={150} y1={48 + i * 8} x2={i % 2 ? 155 : 158} y2={48 + i * 8} stroke={k.line} strokeWidth={1} />
+        <Line key={i} x1={194} y1={112 - i * 8} x2={i % 2 ? 199 : 202} y2={112 - i * 8} stroke={k.line} strokeWidth={1} />
       ))}
-      <Arrow x1={178} y1={85.5} x2={178} y2={112} color={k.accent} both />
-      <Label x={186} y={103} color={k.accent} anchor="start" bold>프렛 윗면 ↔ 줄 아랫면</Label>
-      <Label x={60} y={30} color={k.text}>자를 프렛 위에 세우고</Label>
+      <Arrow x1={182} y1={85.5} x2={182} y2={112} color={k.accent} both />
+      <Label x={176} y={103} color={k.accent} anchor="end" bold>프렛 윗면 ↔ 줄 아랫면</Label>
+      <Label x={200} y={30} color={k.text}>자를 프렛 위에 세우고</Label>
     </G>
   );
 }
@@ -232,44 +232,60 @@ function Post({ k, x, y, h = 70 }: { k: Ink; x: number; y: number; h?: number })
   return <Rect x={x - 9} y={y} width={18} height={h} rx={3} fill={k.metal} />;
 }
 
-/** 일반 줄감개: 위에서 아래로 감기 */
-function WindStandard({ k }: { k: Ink }) {
-  const wraps = [70, 80, 90];
+/** 옆에서 본 헤드와 너트. 너트 윗면이 줄감개에 감긴 줄보다 높다 */
+function HeadSide({ k, nutLabel = true }: { k: Ink; nutLabel?: boolean }) {
   return (
     <G>
-      <Rect x={20} y={130} width={280} height={16} fill={k.wood} />
-      <Label x={160} y={164} color={k.text}>헤드</Label>
-      <Post k={k} x={110} y={56} />
+      <Rect x={20} y={126} width={222} height={16} fill={k.wood} />
+      <Rect x={240} y={118} width={80} height={28} fill={k.wood} />
+      <Rect x={252} y={110} width={68} height={8} fill={k.line} opacity={0.45} />
+      <Rect x={240} y={100} width={12} height={18} rx={2} fill="#EFE8DA" stroke={k.line} strokeWidth={1} />
+      {nutLabel ? <Label x={246} y={160} color={k.text} size={10}>너트</Label> : null}
+    </G>
+  );
+}
+
+/** 일반 줄감개: 위에서 아래로 감기 */
+function WindStandard({ k }: { k: Ink }) {
+  const wraps = [100, 107, 114];
+  return (
+    <G>
+      <HeadSide k={k} />
+      <Label x={110} y={160} color={k.text} size={10}>헤드</Label>
+      <Post k={k} x={110} y={72} h={54} />
       {wraps.map((y) => (
         <Path key={y} d={`M101 ${y} Q110 ${y + 6} 119 ${y + 4}`} stroke={k.string} strokeWidth={2.4} fill="none" />
       ))}
-      <Line x1={119} y1={100} x2={300} y2={114} stroke={k.string} strokeWidth={2.4} />
-      <Label x={250} y={102} color={k.text}>너트 방향 →</Label>
-      <Arrow x1={145} y1={62} x2={145} y2={100} color={k.accent} />
-      <Label x={152} y={60} color={k.accent} anchor="start" bold>위에서 아래로 차곡차곡</Label>
+      <Path d="M119 118 L241 100 L320 100" stroke={k.string} strokeWidth={2.4} fill="none" />
+      <Arrow x1={134} y1={78} x2={134} y2={108} color={k.accent} />
+      <Label x={142} y={84} color={k.accent} anchor="start" bold>위에서 아래로 차곡차곡</Label>
       <Label x={60} y={30} color={k.text} size={11} bold>감은 줄 2~3바퀴</Label>
       <Label x={60} y={46} color={k.text} size={11} bold>민 줄 3~5바퀴</Label>
-      <Label x={160} y={178} color={k.text} size={10}>줄이 헤드 안쪽을 지나도록, 너트 쪽 각도가 깊어지게</Label>
+      <Label x={160} y={176} color={k.text} size={10}>아래쪽에 감길수록 너트에서 내려오는 각도가 깊어져요</Label>
     </G>
   );
 }
 
 /** 빈티지(구멍이 가운데 수직으로 뚫린) 줄감개 */
 function WindVintage({ k }: { k: Ink }) {
+  const wraps = [100, 107, 114];
   return (
     <G>
-      <Rect x={20} y={130} width={280} height={16} fill={k.wood} />
-      <Post k={k} x={90} y={56} />
-      <Rect x={87} y={52} width={6} height={30} fill={k.line} />
-      <Label x={90} y={140} color={k.text} size={10}>가운데 구멍 + 세로 홈</Label>
-      <Path d="M90 62 L90 80 Q90 90 104 90" stroke={k.string} strokeWidth={2.4} fill="none" />
-      <Line x1={104} y1={90} x2={300} y2={110} stroke={k.string} strokeWidth={2.4} />
+      <HeadSide k={k} />
+      <Post k={k} x={90} y={72} h={54} />
+      <Rect x={87} y={68} width={6} height={30} fill={k.line} />
+      <Line x1={90} y1={76} x2={90} y2={98} stroke={k.string} strokeWidth={2.4} />
+      {wraps.map((y) => (
+        <Path key={y} d={`M81 ${y} Q90 ${y + 6} 99 ${y + 4}`} stroke={k.string} strokeWidth={2.4} fill="none" />
+      ))}
+      <Path d="M99 118 L241 100 L320 100" stroke={k.string} strokeWidth={2.4} fill="none" />
+      <Label x={90} y={160} color={k.text} size={10}>가운데 구멍 + 세로 홈</Label>
       <G>
-        <Label x={124} y={36} color={k.accent} anchor="start" size={10} bold>① 다음 기둥쯤 길이에서 직각으로 꺾기</Label>
-        <Label x={124} y={54} color={k.accent} anchor="start" size={10} bold>② 꺾은 곳에서 2~3cm 남기고 자르기</Label>
-        <Label x={124} y={72} color={k.accent} anchor="start" size={10} bold>③ 구멍에 꽂고 아래로 감기</Label>
+        <Label x={118} y={30} color={k.accent} anchor="start" size={10} bold>① 다음 기둥쯤 길이에서 직각으로 꺾기</Label>
+        <Label x={118} y={46} color={k.accent} anchor="start" size={10} bold>② 꺾은 곳에서 2~3cm 남기고 자르기</Label>
+        <Label x={118} y={62} color={k.accent} anchor="start" size={10} bold>③ 구멍에 꽂고 아래로 감기</Label>
       </G>
-      <Label x={160} y={170} color={k.text} size={10}>줄 끝이 구멍 안에 숨어 손을 찌르지 않는 방식</Label>
+      <Label x={160} y={176} color={k.text} size={10}>줄 끝이 구멍 안에 숨어 손을 찌르지 않는 방식</Label>
     </G>
   );
 }
@@ -278,17 +294,27 @@ function WindVintage({ k }: { k: Ink }) {
 function WindLocking({ k }: { k: Ink }) {
   return (
     <G>
-      <Rect x={20} y={130} width={280} height={16} fill={k.wood} />
-      <Post k={k} x={110} y={66} h={60} />
-      <Rect x={98} y={40} width={24} height={22} rx={4} fill={k.line} opacity={0.8} />
-      <Label x={110} y={32} color={k.text} size={10}>뒤쪽 잠금 다이얼</Label>
-      <Line x1={40} y1={96} x2={300} y2={106} stroke={k.string} strokeWidth={2.4} />
-      <Arrow x1={70} y1={84} x2={30} y2={84} color={k.accent} />
-      <Label x={136} y={46} color={k.accent} anchor="start" size={10} bold>① 구멍에 통과시켜 팽팽하게 당기고</Label>
-      <Label x={136} y={62} color={k.accent} anchor="start" size={10} bold>② 다이얼로 잠그고</Label>
-      <Label x={136} y={78} color={k.accent} anchor="start" size={10} bold>③ 1바퀴 미만만 감아 튜닝</Label>
-      <Label x={50} y={78} color={k.accent} size={10}>당기기</Label>
-      <Label x={160} y={170} color={k.text} size={10}>감는 양이 적어 튜닝이 빨리 안정됩니다</Label>
+      <HeadSide k={k} nutLabel={false} />
+      <Label x={24} y={122} color={k.text} size={9} anchor="start">헤드 앞면</Label>
+      <Label x={24} y={153} color={k.text} size={9} anchor="start">헤드 뒷면</Label>
+      <Post k={k} x={110} y={80} h={46} />
+      {/* 헤드 뒷면의 몸통과 잠금 다이얼 */}
+      <Rect x={98} y={142} width={24} height={8} fill={k.metal} />
+      <Rect x={94} y={150} width={32} height={12} rx={4} fill={k.line} opacity={0.85} />
+      {[100, 106, 112, 118].map((x) => (
+        <Line key={x} x1={x + 2} y1={151} x2={x + 2} y2={161} stroke={k.metal} strokeWidth={1.2} />
+      ))}
+      <Arrow x1={160} y1={157} x2={132} y2={157} color={k.accent} />
+      <Label x={164} y={161} color={k.accent} size={10} anchor="start" bold>뒷면 잠금 다이얼</Label>
+      {/* 줄: 기둥 구멍을 지나 왼쪽으로 당김 */}
+      <Line x1={30} y1={112} x2={241} y2={100} stroke={k.string} strokeWidth={2.4} />
+      <Circle cx={110} cy={107.5} r={3} fill={k.line} />
+      <Arrow x1={70} y1={98} x2={30} y2={100} color={k.accent} />
+      <Label x={50} y={92} color={k.accent} size={10}>당기기</Label>
+      <Label x={136} y={34} color={k.accent} anchor="start" size={10} bold>① 구멍에 통과시켜 팽팽하게 당기고</Label>
+      <Label x={136} y={50} color={k.accent} anchor="start" size={10} bold>② 뒷면 다이얼을 돌려 잠그고</Label>
+      <Label x={136} y={66} color={k.accent} anchor="start" size={10} bold>③ 1바퀴 미만만 감아 튜닝</Label>
+      <Label x={160} y={177} color={k.text} size={10}>감는 양이 적어 튜닝이 빨리 안정됩니다</Label>
     </G>
   );
 }
@@ -300,15 +326,24 @@ function BridgeThroughBody({ k }: { k: Ink }) {
   return (
     <G>
       <Rect x={20} y={70} width={280} height={60} fill={k.wood} />
-      <Label x={40} y={104} color={k.text} anchor="start">바디 (옆에서 본 단면)</Label>
-      <Rect x={180} y={60} width={50} height={12} fill={k.metal} />
-      <Rect x={196} y={72} width={24} height={50} fill={k.metal} opacity={0.75} />
-      <Circle cx={208} cy={140} r={5} fill={k.accent} />
-      <Path d="M208 136 L208 66 L160 50 L20 50" stroke={k.string} strokeWidth={2.2} fill="none" />
-      <Arrow x1={240} y1={160} x2={214} y2={142} color={k.accent} />
-      <Label x={252} y={166} color={k.accent} anchor="start" bold>뒷면에서 넣기</Label>
-      <Label x={90} y={40} color={k.text}>← 넥 방향으로 당기기</Label>
-      <Label x={160} y={22} color={k.text} size={10}>볼엔드(동그란 끝)가 블록·페룰에 걸릴 때까지</Label>
+      <Label x={30} y={104} color={k.text} anchor="start">바디 (옆에서 본 단면)</Label>
+      {/* 뒷면 공간과 트레몰로 블록 */}
+      <Rect x={160} y={72} width={44} height={58} fill={k.line} opacity={0.2} />
+      <Rect x={150} y={60} width={56} height={12} fill={k.metal} />
+      <Rect x={172} y={52} width={16} height={8} rx={2} fill={k.metal} />
+      <Rect x={168} y={72} width={24} height={50} fill={k.metal} />
+      <Rect x={178.5} y={72} width={3} height={36} fill={k.line} opacity={0.35} />
+      <Rect x={174} y={108} width={12} height={14} fill={k.line} opacity={0.35} />
+      <Circle cx={180} cy={114} r={5} fill={k.accent} />
+      <Path d="M180 110 L180 52 L20 44" stroke={k.string} strokeWidth={2.2} fill="none" />
+      {/* 표시 */}
+      <Arrow x1={220} y1={108} x2={188} y2={114} color={k.accent} />
+      <Label x={224} y={104} color={k.accent} anchor="start" size={10} bold>볼엔드가 여기,</Label>
+      <Label x={224} y={118} color={k.accent} anchor="start" size={10} bold>블록 안에 걸려요</Label>
+      <Arrow x1={214} y1={160} x2={184} y2={127} color={k.text} />
+      <Label x={220} y={166} color={k.text} anchor="start" size={10}>뒷면에서 넣기</Label>
+      <Label x={80} y={34} color={k.text} size={10}>← 넥 방향으로 당기기</Label>
+      <Label x={160} y={16} color={k.text} size={10}>하드테일은 블록 대신 뒷면 페룰(쇠 컵)에 걸립니다</Label>
     </G>
   );
 }
@@ -339,15 +374,21 @@ function BridgeTOM({ k }: { k: Ink }) {
 function BridgeWrap({ k }: { k: Ink }) {
   return (
     <G>
-      <Rect x={20} y={110} width={280} height={30} fill={k.wood} />
-      <Rect x={150} y={80} width={44} height={22} rx={10} fill={k.metal} />
-      <Rect x={166} y={102} width={10} height={8} fill={k.line} opacity={0.7} />
-      <Circle cx={140} cy={94} r={4} fill={k.accent} />
-      <Path d="M144 94 L152 92 Q172 70 194 84 L196 80 Q172 62 150 80 L20 80" stroke={k.string} strokeWidth={2.2} fill="none" />
-      <Arrow x1={90} y1={130} x2={132} y2={100} color={k.accent} />
-      <Label x={80} y={150} color={k.accent} bold>앞(넥 쪽)에서 넣어</Label>
-      <Label x={200} y={52} color={k.accent} bold>위로 감아 넘기기</Label>
-      <Label x={160} y={172} color={k.text} size={10}>스톱바와 넣는 방향이 반대인 경우가 많아요</Label>
+      <Rect x={20} y={112} width={280} height={30} fill={k.wood} />
+      <Rect x={170} y={102} width={10} height={10} fill={k.line} opacity={0.7} />
+      <Rect x={150} y={78} width={50} height={24} rx={10} fill={k.metal} />
+      {/* 바 안을 지나는 부분 */}
+      <Line x1={150} y1={92} x2={200} y2={92} stroke={k.string} strokeWidth={2.2} strokeDasharray="4 3" />
+      <Circle cx={146} cy={92} r={4.5} fill={k.accent} />
+      {/* 뒤로 나와 위로 감아 넘김 */}
+      <Path d="M200 92 Q212 92 211 84 Q209 75 196 75 L158 75 L20 70" stroke={k.string} strokeWidth={2.2} fill="none" />
+      <Arrow x1={96} y1={124} x2={138} y2={96} color={k.accent} />
+      <Label x={86} y={160} color={k.accent} bold>① 앞(넥 쪽)에서 구멍으로 넣고</Label>
+      <Arrow x1={244} y1={58} x2={216} y2={78} color={k.accent} />
+      <Label x={256} y={34} color={k.accent} bold>② 뒤로 나온 줄을</Label>
+      <Label x={256} y={50} color={k.accent} bold>위로 넘겨 앞으로</Label>
+      <Label x={175} y={124} color={k.text} size={9}>바 브릿지</Label>
+      <Label x={160} y={176} color={k.text} size={10}>볼엔드는 앞쪽 구멍에 걸리고, 줄은 바 윗면을 타고 넘어가요</Label>
     </G>
   );
 }
@@ -372,18 +413,31 @@ function BridgeBass({ k }: { k: Ink }) {
 
 /** 프렛 광택: 지판 보호 */
 function FretGuard({ k }: { k: Ink }) {
+  const frets = [80, 170, 250];
+  const tape = '#E6D3A3';
   return (
     <G>
-      <Rect x={20} y={90} width={280} height={50} fill={k.wood} />
-      {[70, 160, 250].map((x) => (
-        <Rect key={x} x={x - 3} y={82} width={6} height={8} rx={2} fill={k.metal} />
+      {/* 위에서 내려다본 지판 */}
+      <Rect x={20} y={50} width={280} height={76} fill={k.wood} />
+      {/* 마스킹 테이프: 프렛 사이 나무를 덮음 */}
+      {[
+        [126, 40],
+        [176, 70],
+        [256, 40],
+      ].map(([x, w]) => (
+        <Rect key={x} x={x} y={50} width={w} height={76} fill={tape} opacity={0.92} stroke={k.line} strokeWidth={0.5} />
       ))}
-      <Rect x={130} y={84} width={60} height={20} fill={k.line} opacity={0.35} />
-      <Rect x={130} y={84} width={60} height={20} fill="none" stroke={k.line} strokeWidth={1.5} />
-      <Label x={160} y={124} color={k.text}>프렛 가드 / 마스킹 테이프</Label>
-      <Arrow x1={120} y1={60} x2={200} y2={60} color={k.accent} both />
-      <Label x={160} y={48} color={k.accent} bold>프렛 방향으로 문지르기</Label>
-      <Label x={160} y={164} color={k.text} size={10}>지판 나무는 가리고 프렛만 드러나게</Label>
+      {/* 프렛 가드: 프렛 하나만 드러나는 홈 */}
+      <Rect x={56} y={42} width={48} height={92} rx={4} fill={k.metal} opacity={0.55} stroke={k.line} strokeWidth={1.2} />
+      <Rect x={75} y={52} width={10} height={72} fill={k.wood} />
+      {frets.map((x) => (
+        <Rect key={x} x={x - 3} y={50} width={6} height={76} fill={k.metal} stroke={k.line} strokeWidth={0.5} />
+      ))}
+      <Label x={80} y={32} color={k.text} size={10} bold>프렛 가드</Label>
+      <Label x={213} y={32} color={k.text} size={10} bold>마스킹 테이프</Label>
+      <Arrow x1={186} y1={58} x2={186} y2={118} color={k.accent} both />
+      <Label x={160} y={148} color={k.accent} bold>프렛 길이 방향으로 문지르기</Label>
+      <Label x={160} y={168} color={k.text} size={10}>지판 나무는 가리고 프렛만 드러나게 (위에서 본 모습)</Label>
     </G>
   );
 }
@@ -459,20 +513,28 @@ function NutCheck({ k }: { k: Ink }) {
 
 /** 프렛 끝 정리: 줄 방향으로 비스듬히 */
 function FretEnd({ k }: { k: Ink }) {
+  const frets = [60, 140, 220, 290];
   return (
     <G>
-      {/* 넥 단면 */}
-      <Path d="M60 120 Q160 150 260 120 L260 150 L60 150 Z" fill={k.wood} />
-      <Path d="M60 120 Q160 104 260 120" stroke={k.metal} strokeWidth={8} fill="none" />
-      <Path d="M260 120 L276 118" stroke={k.bad} strokeWidth={6} />
-      <Label x={272} y={142} color={k.bad} size={10} bold>튀어나옴</Label>
-      {/* 줄 */}
-      <G transform="rotate(-35 250 80)">
-        <Rect x={200} y={70} width={110} height={14} rx={3} fill={k.line} opacity={0.8} />
-      </G>
-      <Label x={120} y={40} color={k.accent} bold>쇠줄을 약 35° 기울여서</Label>
-      <Label x={120} y={56} color={k.accent} size={10}>넥 옆면을 따라 가볍게 한 방향으로</Label>
-      <Label x={160} y={172} color={k.text} size={10}>지판 옆면과 바디는 마스킹 테이프로 보호 (넥을 옆에서 본 단면)</Label>
+      {/* 위에서 내려다본 지판, 아래쪽 가장자리가 지판 옆면 */}
+      <Rect x={20} y={28} width={290} height={68} fill={k.wood} />
+      {frets.map((x) => (
+        <G key={x}>
+          <Rect x={x - 2.5} y={28} width={5} height={68} fill={k.metal} />
+          <Rect x={x - 2.5} y={96} width={5} height={6} fill={k.bad} />
+        </G>
+      ))}
+      {/* 쇠줄 */}
+      <Rect x={30} y={98} width={170} height={14} rx={3} fill={k.line} opacity={0.55} />
+      {Array.from({ length: 20 }, (_, i) => (
+        <Line key={i} x1={36 + i * 8} y1={110} x2={42 + i * 8} y2={100} stroke={k.metal} strokeWidth={1} />
+      ))}
+      <Label x={306} y={118} color={k.bad} size={10} anchor="end" bold>튀어나온 프렛 끝</Label>
+      <Arrow x1={50} y1={126} x2={190} y2={126} color={k.accent} />
+      <Label x={120} y={142} color={k.accent} bold>쇠줄을 넥 옆면을 따라 한 방향으로</Label>
+      <Label x={165} y={20} color={k.text} size={10}>위에서 내려다본 지판 (아래쪽 끝이 지판 옆면)</Label>
+      <Label x={160} y={160} color={k.text} size={10}>쇠줄은 지판 쪽으로 약 35° 눕혀서 대기</Label>
+      <Label x={160} y={175} color={k.text} size={10}>지판 옆면과 바디는 마스킹 테이프로 보호</Label>
     </G>
   );
 }
@@ -481,16 +543,24 @@ function FretEnd({ k }: { k: Ink }) {
 function NeckShim({ k }: { k: Ink }) {
   return (
     <G>
-      <Rect x={20} y={110} width={280} height={40} fill={k.wood} />
-      <Label x={250} y={140} color={k.text} size={10}>바디</Label>
-      {/* 쐐기 심 */}
-      <Polygon points="40,110 200,110 200,104" fill={k.accent} />
-      <Label x={120} y={98} color={k.accent} bold>쐐기형 심 (포켓 전체 길이)</Label>
-      <Label x={206} y={106} color={k.accent} size={10} anchor="start">끝 0.5~1mm</Label>
-      <Label x={40} y={128} color={k.text} size={10} anchor="start">← 넥 쪽(얇게)</Label>
-      {/* 넥 힐 */}
-      <Polygon points="20,70 200,64 200,104 40,110 20,110" fill={k.wood} opacity={0.65} />
-      <Label x={110} y={60} color={k.text} size={10}>넥 힐</Label>
+      {/* 넥: 들어 올린 상태 */}
+      <Polygon points="0,46 206,42 206,72 0,72" fill={k.wood} stroke={k.line} strokeWidth={1} />
+      <Rect x={0} y={38} width={206} height={7} fill={k.line} opacity={0.4} />
+      <Label x={110} y={63} color={k.text} size={10}>넥 힐 (아랫면)</Label>
+      <Arrow x1={60} y1={76} x2={60} y2={92} color={k.text} />
+      <Arrow x1={170} y1={76} x2={170} y2={92} color={k.text} />
+      {/* 바디와 넥 포켓 */}
+      <Polygon points="20,122 212,122 212,96 300,96 300,150 20,150" fill={k.wood} stroke={k.line} strokeWidth={1} />
+      <Rect x={20} y={96} width={192} height={26} fill={k.line} opacity={0.12} />
+      {Array.from({ length: 12 }, (_, i) => (
+        <Line key={i} x1={28 + i * 16} y1={121} x2={40 + i * 16} y2={97} stroke={k.line} strokeWidth={0.6} opacity={0.35} />
+      ))}
+      <Line x1={20} y1={96} x2={212} y2={96} stroke={k.line} strokeWidth={1} strokeDasharray="4 3" />
+      <Label x={110} y={110} color={k.text} size={11} bold>넥 포켓 (바디의 홈)</Label>
+      <Label x={256} y={128} color={k.text} size={10}>바디</Label>
+      {/* 쐐기 심: 포켓 바닥 전체 */}
+      <Polygon points="22,122 210,122 210,115" fill={k.accent} />
+      <Label x={26} y={138} color={k.accent} size={10} anchor="start" bold>쐐기형 심: 넥 쪽은 얇게 → 끝 0.5~1mm</Label>
       <Label x={160} y={172} color={k.text} size={10}>짧은 종이 조각은 빈 틈이 생겨 넥이 휠 수 있어요</Label>
     </G>
   );
@@ -500,21 +570,31 @@ function NeckShim({ k }: { k: Ink }) {
 function FloydParts({ k }: { k: Ink }) {
   return (
     <G>
-      {/* 새들 */}
-      <Rect x={30} y={80} width={110} height={30} rx={4} fill={k.metal} />
-      <Rect x={44} y={70} width={20} height={12} fill={k.line} opacity={0.8} />
-      <Label x={54} y={64} color={k.accent} size={10} bold>클램프 볼트</Label>
-      <Line x1={70} y1={90} x2={160} y2={90} stroke={k.string} strokeWidth={2.2} />
-      <Label x={85} y={130} color={k.text} size={10}>볼엔드를 잘라낸 줄 끝을 끼움</Label>
-      <Label x={85} y={146} color={k.text} size={10} bold>① 새들</Label>
-      {/* 너트 */}
-      <Rect x={200} y={84} width={90} height={14} fill={k.metal} />
-      <Rect x={210} y={70} width={30} height={14} rx={3} fill={k.line} opacity={0.8} />
-      <Rect x={250} y={70} width={30} height={14} rx={3} fill={k.line} opacity={0.8} />
-      <Line x1={160} y1={90} x2={300} y2={90} stroke={k.string} strokeWidth={2.2} />
-      <Label x={245} y={62} color={k.accent} size={10} bold>너트 잠금 블록</Label>
-      <Label x={245} y={130} color={k.text} size={10}>튜닝을 다 맞춘 뒤 마지막에 잠금</Label>
-      <Label x={245} y={146} color={k.text} size={10} bold>② 락킹 너트</Label>
+      {/* ① 새들 (옆에서 본 모습, 왼쪽이 넥 쪽) */}
+      <Rect x={20} y={118} width={130} height={8} fill={k.metal} opacity={0.6} />
+      <Path d="M30 118 L30 94 Q30 84 40 84 L62 84 L62 118 Z" fill={k.metal} />
+      <Rect x={68} y={92} width={24} height={26} fill={k.line} opacity={0.5} />
+      <Rect x={100} y={88} width={18} height={30} fill={k.metal} />
+      <Rect x={92} y={100} width={38} height={7} fill={k.line} />
+      <Rect x={130} y={95} width={8} height={17} rx={2} fill={k.line} />
+      <Path d="M10 80 L40 84 Q60 84 65 94 L65 114" stroke={k.string} strokeWidth={2.2} fill="none" />
+      <Arrow x1={160} y1={86} x2={142} y2={99} color={k.accent} />
+      <Label x={86} y={58} color={k.accent} size={10} bold>뒤쪽 나사를 조이면</Label>
+      <Label x={86} y={72} color={k.accent} size={10} bold>블록이 줄 끝을 물어요</Label>
+      <Label x={86} y={144} color={k.text} size={10}>볼엔드를 잘라낸 줄 끝</Label>
+      <Label x={86} y={162} color={k.text} size={10} bold>① 새들</Label>
+      <Line x1={172} y1={40} x2={172} y2={168} stroke={k.line} strokeWidth={1} strokeDasharray="3 3" opacity={0.5} />
+      {/* ② 락킹 너트 (옆에서 본 모습) */}
+      <Rect x={182} y={110} width={128} height={22} fill={k.wood} />
+      <Rect x={228} y={96} width={34} height={14} fill={k.metal} />
+      <Line x1={182} y1={95} x2={310} y2={95} stroke={k.string} strokeWidth={2.2} />
+      <Rect x={230} y={84} width={30} height={10} rx={2} fill={k.line} opacity={0.8} />
+      <Rect x={242} y={72} width={6} height={12} fill={k.line} />
+      <Rect x={237} y={66} width={16} height={6} rx={1.5} fill={k.line} />
+      <Arrow x1={280} y1={56} x2={257} y2={68} color={k.accent} />
+      <Label x={246} y={48} color={k.accent} size={10} bold>위에서 볼트로 눌러 잠금</Label>
+      <Label x={246} y={144} color={k.text} size={10}>튜닝을 다 맞춘 뒤 잠금</Label>
+      <Label x={246} y={162} color={k.text} size={10} bold>② 락킹 너트</Label>
       <Label x={160} y={24} color={k.text} bold>플로이드로즈는 줄을 양쪽에서 “잠가” 고정해요</Label>
     </G>
   );
@@ -544,29 +624,43 @@ function FretRocker({ k }: { k: Ink }) {
 
 /** 좋은 납땜과 냉납 */
 function SolderJoint({ k }: { k: Ink }) {
-  const lug = (x: number) => (
+  const copper = '#C77B30';
+  const joint = (cx: number) => (
     <G>
-      <Rect x={x - 10} y={96} width={20} height={50} rx={3} fill={k.metal} />
-      <Circle cx={x} cy={108} r={4} fill={k.line} opacity={0.5} />
+      {/* 피복 선 → 벗긴 구리선 → 단자 구멍 */}
+      <Line x1={cx} y1={36} x2={cx} y2={70} stroke={k.accent} strokeWidth={7} strokeLinecap="round" />
+      <Line x1={cx} y1={70} x2={cx} y2={134} stroke={copper} strokeWidth={3} />
+      <Rect x={cx - 42} y={118} width={84} height={8} rx={2} fill={k.metal} stroke={k.line} strokeWidth={0.8} />
     </G>
   );
   return (
     <G>
       {/* 좋은 납땜 */}
-      {lug(90)}
-      <Line x1={30} y1={70} x2={88} y2={106} stroke={k.accent} strokeWidth={3} />
-      <Path d="M72 120 Q90 86 108 120 Z" fill={k.metal} stroke={k.line} strokeWidth={1} opacity={0.95} />
-      <Path d="M82 112 Q88 100 94 108" stroke="#ffffff" strokeWidth={2} fill="none" opacity={0.9} />
-      <Label x={90} y={40} color={k.good} bold>좋은 납땜</Label>
-      <Label x={90} y={164} color={k.text} size={10}>반짝이고 매끈한 산 모양</Label>
+      {joint(85)}
+      <Path d="M57 118 C73 117 80 108 82 86 L88 86 C90 108 97 117 113 118 Z" fill="#D9DEE3" stroke={k.line} strokeWidth={1} />
+      <Path d="M80 112 C84 108 85 100 85 92" stroke="#FFFFFF" strokeWidth={2} fill="none" />
+      <Label x={70} y={54} color={k.text} size={9} anchor="end">선</Label>
+      <Label x={40} y={126} color={k.text} size={9} anchor="end">단자</Label>
+      <Label x={85} y={22} color={k.good} bold>○ 좋은 납땜</Label>
+      <Label x={85} y={150} color={k.text} size={10}>반짝이는 매끈한 원뿔</Label>
+      <Label x={85} y={163} color={k.text} size={10}>단자와 선에 넓게 퍼져 붙음</Label>
+      <Line x1={160} y1={14} x2={160} y2={166} stroke={k.line} strokeWidth={1} strokeDasharray="3 3" opacity={0.5} />
       {/* 냉납 */}
-      {lug(230)}
-      <Line x1={170} y1={70} x2={228} y2={106} stroke={k.accent} strokeWidth={3} />
-      <Circle cx={232} cy={104} r={14} fill={k.line} opacity={0.45} />
-      <Circle cx={226} cy={100} r={2} fill={k.line} opacity={0.4} />
-      <Circle cx={238} cy={108} r={2} fill={k.line} opacity={0.4} />
-      <Label x={230} y={40} color={k.bad} bold>냉납</Label>
-      <Label x={230} y={164} color={k.text} size={10}>회색 방울처럼 얹혀 있음</Label>
+      {joint(235)}
+      <Circle cx={235} cy={100} r={16} fill="#8E8C84" stroke={k.line} strokeWidth={1} />
+      {[
+        [228, 94],
+        [242, 98],
+        [232, 106],
+        [240, 90],
+        [226, 104],
+      ].map(([x, y]) => (
+        <Circle key={`${x}-${y}`} cx={x} cy={y} r={1.4} fill={k.line} opacity={0.45} />
+      ))}
+      <Path d="M219 117 L251 117" stroke={k.bad} strokeWidth={1.5} strokeDasharray="2 2" />
+      <Label x={235} y={22} color={k.bad} bold>✕ 냉납</Label>
+      <Label x={235} y={150} color={k.text} size={10}>탁한 회색 공처럼 얹혀 있음</Label>
+      <Label x={235} y={163} color={k.text} size={10}>단자에 녹아 붙지 않음</Label>
       <Label x={160} y={178} color={k.text} size={9}>인두는 선과 단자에 함께 대고, 실납은 그 반대편에</Label>
     </G>
   );
