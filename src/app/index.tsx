@@ -7,9 +7,10 @@ import { InstrumentToggle } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
 
 const shortcuts: { icon: string; label: string; href: Href }[] = [
+  { icon: '🎸', label: '내 악기', href: '/my' },
   { icon: '🧰', label: '공구 모음', href: '/tools' },
-  { icon: '🏭', label: '공장 출고 수치', href: '/specs' },
-  { icon: '🌟', label: '아티스트 셋업', href: '/artists' },
+  { icon: '🏭', label: '공장 수치', href: '/specs' },
+  { icon: '🌟', label: '아티스트', href: '/artists' },
 ];
 
 export default function Home() {
@@ -22,6 +23,14 @@ export default function Home() {
       <Text style={[styles.intro, { color: p.muted }]}>
         내 악기를 처음 직접 셋업해 보는 분을 위한 단계별 가이드. 레벨 1부터 순서대로 해 보세요.
       </Text>
+
+      <Pressable
+        onPress={() => router.push('/symptoms')}
+        accessibilityRole="search"
+        style={[styles.searchBar, { backgroundColor: p.card, borderColor: p.accent }]}>
+        <Text style={[styles.searchText, { color: p.text }]}>🔍  어디가 이상한가요?</Text>
+        <Text style={[styles.searchSub, { color: p.muted }]}>버징, 튜닝, 잡음처럼 증상으로 찾기</Text>
+      </Pressable>
 
       <InstrumentToggle />
 
@@ -70,6 +79,9 @@ const styles = StyleSheet.create({
   shortcut: { flex: 1, borderWidth: 1, borderRadius: 14, paddingVertical: 14, alignItems: 'center', gap: 4 },
   shortcutIcon: { fontSize: 22 },
   shortcutLabel: { fontSize: 13, fontWeight: '700' },
+  searchBar: { borderWidth: 1.5, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 14, gap: 2 },
+  searchText: { fontSize: 17, fontWeight: '700' },
+  searchSub: { fontSize: 13 },
   section: { gap: 10, marginTop: 10 },
   levelTitle: { fontSize: 19, fontWeight: '800' },
   levelDesc: { fontSize: 14, marginTop: -6 },

@@ -65,6 +65,16 @@ export default function StepRunner() {
         {step.caution ? <Callout kind="caution">{step.caution}</Callout> : null}
         {step.tip ? <Callout kind="tip">{step.tip}</Callout> : null}
         {step.checkpoint ? <Callout kind="check">{step.checkpoint}</Callout> : null}
+
+        {isLast && guide.level <= 3 ? (
+          <Pressable
+            onPress={() => router.push({ pathname: '/my/log', params: { work: guide.id } })}
+            style={[styles.log, { borderColor: p.accent }]}
+            accessibilityRole="button">
+            <Text style={[styles.logText, { color: p.accent }]}>＋ 내 악기 기록에 남기기</Text>
+            <Text style={[styles.logSub, { color: p.muted }]}>잰 값과 오늘 한 작업을 날짜별로 저장해요</Text>
+          </Pressable>
+        ) : null}
       </ScrollView>
 
       <View style={[styles.footer, { borderColor: p.border, backgroundColor: p.bg, paddingBottom: insets.bottom + 12 }]}>
@@ -98,4 +108,7 @@ const styles = StyleSheet.create({
   btn: { flex: 1, borderWidth: 1, borderRadius: 14, paddingVertical: 16, alignItems: 'center' },
   primary: { flex: 2, borderWidth: 0 },
   btnText: { fontSize: 17, fontWeight: '700' },
+  log: { borderWidth: 1.5, borderStyle: 'dashed', borderRadius: 14, padding: 14, gap: 2, marginTop: 6 },
+  logText: { fontSize: 16, fontWeight: '800' },
+  logSub: { fontSize: 13 },
 });

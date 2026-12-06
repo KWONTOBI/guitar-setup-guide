@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import { GarageProvider } from '@/state/garage';
 import { InstrumentProvider } from '@/state/instrument';
 import { usePalette } from '@/ui/theme';
 
@@ -8,6 +9,7 @@ export default function RootLayout() {
   const p = usePalette();
   return (
     <InstrumentProvider>
+      <GarageProvider>
       <StatusBar style="auto" />
       <Stack
         screenOptions={{
@@ -23,7 +25,13 @@ export default function RootLayout() {
         <Stack.Screen name="tools" options={{ title: '공구 모음' }} />
         <Stack.Screen name="specs" options={{ title: '공장 출고 수치' }} />
         <Stack.Screen name="artists" options={{ title: '아티스트 셋업' }} />
+        <Stack.Screen name="symptoms" options={{ title: '증상으로 찾기' }} />
+        <Stack.Screen name="my/index" options={{ title: '내 악기' }} />
+        <Stack.Screen name="my/[id]" options={{ title: '' }} />
+        <Stack.Screen name="my/edit" options={{ title: '악기 추가' }} />
+        <Stack.Screen name="my/log" options={{ title: '측정 기록' }} />
       </Stack>
+      </GarageProvider>
     </InstrumentProvider>
   );
 }
