@@ -94,7 +94,7 @@ export default function LogMeasurement() {
         <Text style={[styles.label, { color: p.text }]}>이날 한 작업</Text>
         <Chips options={workOptions} selected={work} onToggle={(w) => setWork(work.includes(w) ? work.filter((x) => x !== w) : [...work, w])} />
 
-        <Field label="메모" value={memo} onChange={setMemo} multiline placeholder="예: 트러스로드 1/8바퀴 조임, 10-46 새 줄" />
+        <Field label="메모" value={memo} onChange={setMemo} multiline placeholder="예: 트러스로드 1/16바퀴 조임, 10-46 새 줄" />
         <Button label="저장" onPress={submit} disabled={!instId || !validDate} />
       </ScrollView>
     </>

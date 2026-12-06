@@ -128,7 +128,7 @@ function TrussDirection({ k }: { k: Ink }) {
       <Label x={70} y={128} color={k.accent} bold>반시계 = 풀기</Label>
       <Label x={70} y={144} color={k.text} size={10}>넥이 더 휨 · 줄이 높아짐</Label>
       <Label x={160} y={22} color={k.text} bold>렌치를 넣는 쪽에서 바라볼 때</Label>
-      <Label x={160} y={172} color={k.bad} size={11} bold>한 번에 1/8바퀴(45°)씩만!</Label>
+      <Label x={160} y={172} color={k.bad} size={11} bold>한 번에 1/16바퀴(22.5°)씩만!</Label>
     </G>
   );
 }
