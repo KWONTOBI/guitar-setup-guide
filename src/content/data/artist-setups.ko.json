@@ -1,468 +1,468 @@
 [
-  {
-    "id": "artist-0",
-    "ko": {
-      "mainInstrument": "Fender 스트라토캐스터 'Number One'",
-      "stringGauge": "굵은 줄: 하이 E 약 .013부터 로우 E .058-.060까지 (SRV 연구가 크레이그 홉킨스(Craig Hopkins)에 따르면 GHS Nickel Rockers .013-.015-.019p-.028-.038-.058). 손끝이 상했을 때는 하이 E를 .011로 낮추기도 했음.",
-      "tuning": "반음 내림(E♭)",
-      "action": "높은 편. 기타 테크(담당 엔지니어) 르네 마르티네스(Rene Martinez, Mojotone 인터뷰): 12프렛 기준 로우 E·A·D 줄은 5/32\", G·B·하이 E 줄은 4/32\". 크레이그 홉킨스의 페이지에는 트레블 E 5/64\", 베이스 E 7/64\"로 나와 있음 (자료 간 차이, 노트 참고).",
-      "neckRelief": "크레이그 홉킨스의 페이지: 7~9프렛 부근에서 넥 휨 .012\" (측정한 사람은 명시되지 않음). 마르티네스는 다른 조정을 하기 전에 먼저 넥을 “곧게(straight)” 맞췄음.",
-      "fretSize": "그가 프렛을 빨리 닳게 해서, 마르티네스가 미디엄 프렛에서 점보 프렛(“달 수 있는 가장 큰 프렛”)으로 바꿔 주었음. Fender의 SRV 시그니처 양산 모델은 내로우-톨(narrow-tall) 프렛에 12\" 지판 반경(라디우스).",
-      "tremoloSetup": "오른손잡이용 기타에 왼손잡이용(위아래가 뒤집힌) 빈티지 트레몰로를 달았음. 마르티네스는 브리지를 바디에 평평하게 붙이고 스프링 다섯 개를 모두 걸었음.",
-      "pickupHeight": "마르티네스: 연주에 방해가 되지 않는 선에서 최대한 줄에 가깝게. 이렇게 늘어나는 출력은 톤이 아니라 볼륨이라고 설명했음.",
-      "otherNotes": "마르티네스는 굵은 줄을 새들 부분에서 눌러 내려 새들에서 너트까지 곧게 지나가도록 했음. 튜닝에 대한 본인의 말: “난 E로는 노래를 못 해요. E♭이어야 해요.”",
-      "sources": [
-        {
-          "quoteOrParaphrase": "“12프렛에서 굵은 E줄 측정값은 5/32인치였고, A와 D도 같았어요.” G, B, E 줄은 그보다 낮은 4/32인치. “먼저 트레몰로 브리지를 바디에 평평하게 붙여야 했어요”; “스프링 다섯 개 전부”; “.013부터 58이나 60 정도까지 썼어요.”"
-        },
-        {
-          "quoteOrParaphrase": "“.013으로 시작해서 .060으로 끝났죠.” E♭ 튜닝: “난 E로는 노래를 못 해요. E♭이어야 해요.” 원래 미디엄 프렛을 썼지만 금방 닳아서 마르티네스가 점보 프렛을 권했음. 오른손잡이용 기타에 왼손잡이용 트레몰로."
-        },
-        {
-          "quoteOrParaphrase": "SRV: “쓰기엔 아프지만, 그 소리가 정말, 정말 좋아요.” “손가락에 구멍이 나서 지금은 좀 더 가벼운 세팅을 쓰고 있어요.”"
-        },
-        {
-          "quoteOrParaphrase": "Number One: “12프렛에서 트레블 E 5/64″, 베이스 E 7/64″”; “7프렛과 9프렛에서 넥 휨 .012″”; GHS Nickel Rockers .013-.058; “항상 반음 내림 튜닝.”"
-        },
-        {
-          "quoteOrParaphrase": "사양(검색 결과 발췌문에서 읽음. 페이지는 수집 도구에 403을 반환): 12\" 지판 반경, 내로우-톨 프렛, 왼손잡이용 American Vintage 트레몰로."
-        }
-      ]
+ {
+  "id": "artist-0",
+  "ko": {
+   "mainInstrument": "Fender 스트라토캐스터 'Number One'",
+   "stringGauge": "굵은 줄: 하이 E 약 .013부터 로우 E .058-.060까지 (SRV 연구가 크레이그 홉킨스(Craig Hopkins)에 따르면 GHS Nickel Rockers .013-.015-.019p-.028-.038-.058). 손끝이 상했을 때는 하이 E를 .011로 낮추기도 했음.",
+   "tuning": "반음 내림(E♭)",
+   "action": "높은 편. 기타 테크(담당 엔지니어) 르네 마르티네스(Rene Martinez, Mojotone 인터뷰): 12프렛 기준 로우 E·A·D 줄은 5/32\", G·B·하이 E 줄은 4/32\". 크레이그 홉킨스의 페이지에는 트레블 E 5/64\", 베이스 E 7/64\"로 나와 있음 (자료마다 다름).",
+   "neckRelief": "크레이그 홉킨스의 페이지: 7~9프렛 부근에서 넥 휨 .012\" (측정한 사람은 명시되지 않음). 마르티네스는 다른 조정을 하기 전에 먼저 넥을 “곧게(straight)” 맞췄음.",
+   "fretSize": "그가 프렛을 빨리 닳게 해서, 마르티네스가 미디엄 프렛에서 점보 프렛(“달 수 있는 가장 큰 프렛”)으로 바꿔 주었음. Fender의 SRV 시그니처 양산 모델은 내로우-톨(narrow-tall) 프렛에 12\" 지판 반경(라디우스).",
+   "tremoloSetup": "오른손잡이용 기타에 왼손잡이용(위아래가 뒤집힌) 빈티지 트레몰로를 달았음. 마르티네스는 브리지를 바디에 평평하게 붙이고 스프링 다섯 개를 모두 걸었음.",
+   "pickupHeight": "마르티네스: 연주에 방해가 되지 않는 선에서 최대한 줄에 가깝게. 이렇게 늘어나는 출력은 톤이 아니라 볼륨이라고 설명했음.",
+   "otherNotes": "마르티네스는 굵은 줄을 새들 부분에서 눌러 내려 새들에서 너트까지 곧게 지나가도록 했음. 튜닝에 대한 본인의 말: “난 E로는 노래를 못 해요. E♭이어야 해요.”",
+   "sources": [
+    {
+     "quoteOrParaphrase": "“12프렛에서 굵은 E줄 측정값은 5/32인치였고, A와 D도 같았어요.” G, B, E 줄은 그보다 낮은 4/32인치. “먼저 트레몰로 브리지를 바디에 평평하게 붙여야 했어요”; “스프링 다섯 개 전부”; “.013부터 58이나 60 정도까지 썼어요.”"
+    },
+    {
+     "quoteOrParaphrase": "“.013으로 시작해서 .060으로 끝났죠.” E♭ 튜닝: “난 E로는 노래를 못 해요. E♭이어야 해요.” 원래 미디엄 프렛을 썼지만 금방 닳아서 마르티네스가 점보 프렛을 권했음. 오른손잡이용 기타에 왼손잡이용 트레몰로."
+    },
+    {
+     "quoteOrParaphrase": "SRV: “쓰기엔 아프지만, 그 소리가 정말, 정말 좋아요.” “손가락에 구멍이 나서 지금은 좀 더 가벼운 세팅을 쓰고 있어요.”"
+    },
+    {
+     "quoteOrParaphrase": "Number One: “12프렛에서 트레블 E 5/64″, 베이스 E 7/64″”; “7프렛과 9프렛에서 넥 휨 .012″”; GHS Nickel Rockers .013-.058; “항상 반음 내림 튜닝.”"
+    },
+    {
+     "quoteOrParaphrase": "사양: 12\" 지판 반경, 내로우-톨 프렛, 왼손잡이용 American Vintage 트레몰로."
     }
-  },
-  {
-    "id": "artist-1",
-    "ko": {
-      "mainInstrument": "Fender 스트라토캐스터 'Blackie' / Fender 에릭 클랩튼 시그니처 스트라토캐스터",
-      "stringGauge": "일렉 기타에는 Ernie Ball .010-.046 (Regular Slinky) — 팬 사이트 Where's Eric과 Ernie Ball의 2026 Crossroads 시그니처 10-46 팩 기준. 1970년 인터뷰에서는 Super Slinky .009-.042를 썼다고 나옴 (2차 자료).",
-      "nutOrOther": "Blackie는 아주 슬림하고 얇은, 많이 닳은 넥이었음. 기타 테크(담당 엔지니어) 리 딕슨(Lee Dickson): 너트를 더 좁게 다시 깎을 수도 있었지만 “에릭이 원래 상태를 좋아해서” 손대지 않으려 했음.",
-      "tremoloSetup": "고정(블록) 방식. Fender 시그니처 모델은 빈티지 스타일 싱크로나이즈드 트레몰로가 클랩튼이 “지정한 대로” 탈착식 나무 블록으로 고정된 상태로 출고됨.",
-      "otherNotes": "시그니처 스트랫: 소프트 'V' 넥 쉐입, 9.5\" 지판 반경(판매점 사양), 미드 부스트 회로. 리 딕슨은 Blackie를 “늘 버징(잡음)이 좀 있는 기타”라고 하면서도 “지금 그대로도 충분히 연주할 만하다”고 말했음.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "리 딕슨: “아주 슬림하고 얇은 넥이에요”; 너트에 대해서는 “에릭이 원래 상태를 좋아해서 늘 손대지 않으려고 했어요.” 클랩튼: “줄만 갈고, 프렛은 깨끗하게, 넥은 좋은 상태로 유지하려고 하면 돼요.”"
-        },
-        {
-          "quoteOrParaphrase": "소프트 'V' 넥. 빈티지 스타일 싱크로나이즈드 트레몰로를 클랩튼이 지정한 대로 탈착식 나무 블록으로 고정 (페이지의 검색 발췌문 기준)."
-        },
-        {
-          "quoteOrParaphrase": "일렉 기타에 Ernie Ball .10~.46 게이지를 쓴다고 기재. Ground Guitar는 Ernie Ball 사용을 기타 테크 리 딕슨의 영향으로 봄."
-        },
-        {
-          "quoteOrParaphrase": "10-46 Regular Slinky 세트가 들어 있는 시그니처 틴 케이스."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-2",
-    "ko": {
-      "mainInstrument": "Fender 스트라토캐스터 (오른손잡이용 기타에 왼손 연주용으로 줄을 거꾸로 걸어 사용)",
-      "stringGauge": ".010-.013-.015-.026-.032-.038 (위쪽 줄은 가볍고 아래쪽 줄은 아주 가벼운 구성, G줄은 .015) — 로저 메이어(Roger Mayer) 증언",
-      "tuning": "“조금” 내려서 튜닝. 흔히 반음 내림(E♭)으로 알려져 있지만, 메이어 본인은 내려서 튜닝했다고만 말함.",
-      "otherNotes": "메이어는 3번 줄을 .017보다 .015로 하는 게 기타에 더 잘 맞는다고 했음 (.017은 “G줄 소리가 너무 무겁게” 들림). 지판 반경은 보통이었고, 평평하지 않고 “확실히 둥글었다”고 함. 메이어: “픽업은 기타에서 가장 심하게 과대평가된 부품 중 하나예요.”",
-      "sources": [
-        {
-          "quoteOrParaphrase": "“줄 게이지는 .010, .013, .015, .026, .032, .038이었어요.” 오른손잡이용 기타를 왼손으로 치는 것이 “기타를 조금 내려서 튜닝했던 이유 중 하나”였음. “보통 반경을 썼어요. 아주 심하게 둥근 건 아니지만 확실히 둥근 지판이요.”"
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-3",
-    "ko": {
-      "mainInstrument": "Fender 스트라토캐스터 'The Black Strat'",
-      "stringGauge": "스트랫에는 GHS Boomers .010-.012-.016-.028-.038-.048 (GHS GB-DGF 'Blue' 시그니처 세트). 레스폴에는 더 굵은 GB-DGG 'Red' 세트 .0105-.050을 씀.",
-      "otherNotes": "기타 테크(담당 엔지니어) 필 테일러(Phil Taylor, 재게시된 인터뷰)에 따르면, 길모어는 아주 깨끗하고 찌그러짐 없는 기타 소리에서 출발해 디스토션과 이펙트는 전부 페달로 더함. 한 issuu 장비 문서에는 GHS Boomers 10-46으로 나와 있음 (자료 간 차이, 경미함).",
-      "sources": [
-        {
-          "quoteOrParaphrase": "길모어가 스트라토캐스터에 10, 12, 16, 28, 38, 48 게이지를 쓴다고 함. GHS와의 인연은 1979년('The Wall')부터 시작됨."
-        },
-        {
-          "quoteOrParaphrase": "레스폴용 Red 세트, 10.5-50."
-        },
-        {
-          "quoteOrParaphrase": "테일러: GHS Boomers 맞춤 세트, .010, .012, .016, .028, .038, .048. (검색 발췌문으로 확인. 페이지는 수집 도구에 403을 반환.)"
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-4",
-    "ko": {
-      "mainInstrument": "'Frankenstein'(프랑켄스트랫) / EVH Wolfgang",
-      "stringGauge": "1978년: .009-.011-.015-.024-.032-.040 (“꽤 가벼운 편”)",
-      "tuning": "가끔 로우 E를 D로 내림 (1978년). 1990년대 초부터는 그의 기타에 EVH D-Tuna가 달려 있어 바로 드롭 D로 바꿀 수 있었음 (EVH).",
-      "fretSize": "1978년: “큰 깁슨 프렛을 써서” 직접 리프렛함 (깁슨 스타일의 큰 프렛). EVH Wolfgang USA 시그니처는 12\"-16\" 컴파운드 반경에 스테인리스 스틸 프렛.",
-      "tremoloSetup": "1978년: 스프링을 다섯 개가 아니라 네 개만 쓰고, Fender에서 따로 산 조금 더 느슨한 스프링을 사용. 튜닝이 틀어지지 않도록 비브라토(트레몰로)를 세팅하는 법을 익히는 데 “오랜 시간이 걸렸다”고 함.",
-      "otherNotes": "아래쪽 굵은 줄과 위쪽 가는 줄을 섞어 쓰는 것보다 게이지가 맞춰진 세트가 더 낫다는 걸 알게 됐음. 스트링 리테이너(줄 누름쇠)를 너무 꽉 조이면 줄이 걸린다고 경고했음. 픽업 하나와 볼륨 노브 하나, 그 외에는 아무것도 없음.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "“사실 꽤 가벼워요: .040, .032, .024, .015, .011, .009.” “스프링이 다섯 개 들어 있지만 저는 네 개만 써요.” “가끔 로우 E를 D로 내려요.”"
-        },
-        {
-          "quoteOrParaphrase": "“프렛도 큰 깁슨 프렛으로 제가 직접 박았어요.” “비브라토용 스프링도 Fender에서 조금 더 느슨한 걸 따로 사요.” “예전엔 아래쪽은 굵은 줄, 위쪽은 가는 줄을 섞어 썼는데 별로 잘 안 됐어요.”"
-        },
-        {
-          "quoteOrParaphrase": "12\"-16\" 컴파운드 반경, 스테인리스 스틸 프렛, EVH Floyd Rose, '90년대 초부터 에디의 개인 기타에 기본 장착된 D-Tuna (검색 발췌문 기준. 페이지는 수집 도구에 403을 반환)."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-5",
-    "ko": {
-      "mainInstrument": "1959 Gibson Les Paul 'Pearly Gates'",
-      "stringGauge": "극도로 가는 .007 세트 (Dunlop Rev. Willy's 시그니처 세트: .007-.009-.011-.020w-.030-.038). 굵은 줄에서 9 게이지, 8 게이지, 그다음 7 게이지로 점점 내려왔음.",
-      "otherNotes": "B.B. 킹(B.B. King)이 그의 굵은 줄 기타를 쳐 보고 “왜 그렇게 힘들게 쳐?”라고 물었음. 기번스: 가는 게이지는 “훨씬 편한 연주감”을 주지만, “줄을 가늘게 바꾸면 피킹 세기, 접근 방식, 손의 감각을 어느 정도 조정해야 한다.” Dunlop은 8-40 'Fine' 버전도 판매함.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "짐 던롭(Jim Dunlop)을 통해 “9 세트, 그다음 8 세트”, 그리고 7 세트로 옮겨 감: “잘 늘어나고, 튜닝도 유지되고, 끊어지지도 않아요.” 킹: “왜 그렇게 힘들게 쳐?” / “가벼운 게 좋은 거야!”"
-        },
-        {
-          "quoteOrParaphrase": "“저도 한때는 굵은 게이지 줄이 더 좋은 톤을 낸다고 믿었어요... 가는 게이지 줄은 훨씬 편한 연주감을 줍니다.”"
-        },
-        {
-          "quoteOrParaphrase": "게이지 7, 9, 11, 20(와운드), 30, 38. 기번스와 함께 개발."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-6",
-    "ko": {
-      "mainInstrument": "Gibson Les Paul (2024년에는 1963 Firebird V도 사용)",
-      "stringGauge": "Ernie Ball .011-.048 (Power Slinky / 슬래시 시그니처 세트: 11-14-18-28-38-48)",
-      "tuning": "대부분의 기타를 반음 내림(E♭)으로 튜닝. GN'R 공연 세트에는 스탠다드, 드롭 D, 드롭 C# 곡도 있음.",
-      "otherNotes": "기타 테크(담당 엔지니어) 에이스 버그먼(Ace Bergman): “그가 기타에서 가장 중요하게 보는 것 중 하나는 넥이에요.”",
-      "sources": [
-        {
-          "quoteOrParaphrase": "대부분의 기타를 반음 내림으로 튜닝하고 Ernie Ball .011–.048 줄을 씀. 버그먼: “그가 기타에서 가장 중요하게 보는 것 중 하나는 넥이에요.”"
-        },
-        {
-          "quoteOrParaphrase": "GN'R에서는 보통 E♭ 튜닝이었고, 세트리스트에는 스탠다드, 드롭 D, 드롭 C# 곡도 있음."
-        },
-        {
-          "quoteOrParaphrase": "시그니처 세트, 11-48."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-7",
-    "ko": {
-      "mainInstrument": "PRS Silver Sky (시그니처) / Fender 스트라토캐스터",
-      "stringGauge": "Ernie Ball Silver Slinky 시그니처 세트, 10.5-47 (10 게이지와 11 게이지의 중간)",
-      "otherNotes": "메이어(2010년): “줄 게이지 논쟁은 기타리스트가 할 수 있는 일 중 가장 쓸데없는 일이에요.” 같은 게이지, 같은 사양이라도 다섯 대의 기타가 완전히 다르게 될 수 있다고 했음.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "Silver Slinky에 대한 메이어의 말: “장력이 제가 늘 원하던 딱 그 지점이에요... 좋은 톤이 나올 만큼 충분히 굵으면서도, 노래하듯 섬세한 벤딩을 할 수 있을 만큼 다루기 쉬워요.”"
-        },
-        {
-          "quoteOrParaphrase": "독특한 10.5-47 게이지 세트."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-8",
-    "ko": {
-      "mainInstrument": "Ibanez 시그니처 기타 ('Evo', 'Flo III')",
-      "stringGauge": "스탠다드 튜닝 기타: Ernie Ball Super Slinky .009-.042. 'Bo': 드롭 C용 .010-.052 Skinny Top Heavy Bottom. 'Zeus': .009-.056 (스탠다드 튜닝에 로우 A 줄 추가).",
-      "tuning": "대부분 스탠다드. 일부 기타는 드롭 C.",
-      "tremoloSetup": "메인 기타에는 Ibanez Lo-Pro (Edge) 락킹 트레몰로",
-      "otherNotes": "오랜 기타 테크(담당 엔지니어) 토마스 노르데그(Thomas Nordegg)는 Graph Tech Ratio 튜너를 추천함 (검색 발췌문 기준).",
-      "sources": [
-        {
-          "quoteOrParaphrase": "“바이는 이 기타를 .009-.042 Ernie Ball Super Slinky로 스탠다드 튜닝으로 써요.” Bo는 “.010-.052 Ernie Ball Skinny Top Heavy Bottom 세트로 드롭 C 튜닝을 써요.”"
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-9",
-    "ko": {
-      "mainInstrument": "Ibanez JS 시그니처",
-      "stringGauge": "D'Addario XL Nickel 10-46 (D'Addario 아티스트 페이지). guitarguitar(2024년 12월)는 9-42라고 하며, E♭ 튜닝을 쓰는 Chickenfoot용 기타에는 더 굵은 세트를 쓴다고 함 (자료 간 차이).",
-      "otherNotes": "새트리아니는 라디오 공연 때 11 게이지를 써 본 적이 있는데 “큰 실수였다”고 말했음 (2차 보도).",
-      "sources": [
-        {
-          "quoteOrParaphrase": "“조의 줄: XL Nickel 10-46.”"
-        },
-        {
-          "quoteOrParaphrase": "새치(Satch)는 9-42 D'Addario를 아주 좋아하고, 기타를 E♭으로 튜닝하는 Chickenfoot에서는 더 굵은 줄을 쓴다고 함."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-10",
-    "ko": {
-      "mainInstrument": "'Arm the Homeless' 커스텀 슈퍼스트랫",
-      "stringGauge": "Arm the Homeless 등 비브라토(트레몰로)가 달린 기타: Ernie Ball Hybrid Slinky .009-.046. 텔레캐스터: Arm the Homeless와 장력을 맞추려고 고른 Regular Slinky .010-.046.",
-      "tuning": "텔레캐스터가 드롭 D 전용 기타.",
-      "tremoloSetup": "Arm the Homeless에는 Ibanez Edge 락킹 트레몰로",
-      "otherNotes": "드롭 D로 곡을 쓰고 싶었는데 다른 기타들은 락킹 트레몰로/락킹 너트였기 때문에 고정 브리지 텔레캐스터를 샀음. 이 텔레는 “스티커만 빼면 완전히 순정 상태”임.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "Ernie Ball Hybrid Slinky “(.009–.046, 비브라토가 달린 모든 기타)”; 텔레캐스터는 Arm the Homeless와 장력을 비슷하게 맞추려고 Regular Slinky(.010–.046)를 씀; “드롭 D 튜닝으로 곡을 쓰고 연주하기 시작하고 싶었다.”"
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-11",
-    "ko": {
-      "stringGauge": "혼합 세트: 위쪽 세 줄은 .010 세트에서, 아래쪽 세 줄은 .048로 끝나는 세트에서 가져옴. Ernie Ball 자료에는 위쪽 세 줄은 RPS-10, 아래쪽 세 줄은 RPS-11에서 가져온다고 나옴.",
-      "otherNotes": "해밋: .011을 쓰면 투어 동안 손이 지치지만 .010은 괜찮음. 초창기에는 더 굵은 세트를 썼음.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "“위쪽 세 줄은 .010 세트에서, 아래쪽 세 줄은 .048 세트에서 가져와요”; “리드 기타리스트로서 가는 줄을 벤딩할 수 있어야 해요”; “.011을 걸면 투어를 도는 동안 손이 지치는 게 느껴져요.”"
-        },
-        {
-          "quoteOrParaphrase": "RPS-10(위쪽)과 RPS-11(아래쪽) 세트를 섞어 씀 (검색 발췌문 기준. 페이지는 수집 도구에 403을 반환)."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-12",
-    "ko": {
-      "mainInstrument": "Fender 스트라토캐스터 (시그니처 및 빈티지 스트랫)",
-      "stringGauge": "2019년 투어: 스트랫 한 대(XL115, .011-.049)를 빼고 모든 일렉 기타에 D'Addario XL110(.010-.046). 단일렉트로(Danelectro)에는 EJ21. 팬 리서치에 따르면 1980~90년대에는 9 게이지를 썼음 (투어에 따라 09-40, 09-46, 09-42).",
-      "tuning": "단일렉트로 59 DC는 슬라이드용 오픈 C. 기타 테크(담당 엔지니어) 글렌 새거스(Glenn Saggers)는 기타를 반음 내려 튜닝할 때 게이지를 한 단계(또는 세트의 절반만) 올림.",
-      "tremoloSetup": "팬 리서치(mk-guitar.com, 사진 기준): Sultans 시절 스트랫은 스프링 다섯 개를 걸고, 브리지를 띄우지 않고 바디에 평평하게 붙였음.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "“스트랫 한 대만 D'Addario XL115를 걸고, 나머지 일렉 기타는 모두 D'Addario XL110을 겁니다.” 단일렉트로는 “오픈 C로 튜닝하고 슬라이드용으로 세팅”."
-        },
-        {
-          "quoteOrParaphrase": "스프링 다섯 개, “트레몰로를 띄우지 않고 바디에 평평하게”; 1977-79년의 줄 정보는 믿을 만한 것이 없음 (“08 – 010 사이 무엇이든 가능”)."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-13",
-    "ko": {
-      "mainInstrument": "Fender 제프 벡 스트라토캐스터",
-      "fretSize": "시그니처 모델: 미디엄 점보 프렛 22개, 9.5\" 지판 반경",
-      "nutOrOther": "롤러 너트 (“위쪽 세 줄에 트윈 롤러”). 시그니처 모델에는 LSR 롤러 너트.",
-      "tremoloSetup": "일반 스프링 트레몰로로, 스프링 장력을 정확하게 맞춰 암을 당겨 올리는 방향으로도 충분히 움직이고 바닥에 닿지 않게 함. 시그니처 모델은 2점식 싱크로나이즈드 트레몰로.",
-      "otherNotes": "벡: “결국 줄 굵기가 핵심이에요. 한 줄의 굵기만 어긋나도 전체가 틀어져요.” 정확한 게이지는 확인되지 않았음: 포럼에 도는 주장(9-52 변형 세트들)은 검증되지 않음.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "“제 기타의 롤러 너트는 위쪽 세 줄에 트윈 롤러가 있어요”; “트레몰로는 일반 스프링 트레몰로예요”; “트레몰로 암의 스프링 장력이 딱 제가 원하는 만큼인지만 확인해요.”"
-        },
-        {
-          "quoteOrParaphrase": "LSR 롤러 너트, 2점식 싱크로나이즈드 트레몰로, 미디엄 점보 프렛 22개, 9.5\" 지판 반경 (검색 발췌문 기준)."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-14",
-    "ko": {
-      "mainInstrument": "Fender 잉베이 맘스틴 스트라토캐스터",
-      "fretSize": "스캘럽 지판에 '슈퍼 점보' 프렛 21개 (Fender). Fender는 9.5\" 지판 반경으로 표기하지만, Guitar Center의 한 판매 목록에는 컴파운드 반경으로 나와 있음 (자료 간 차이).",
-      "nutOrOther": "황동(브라스) 너트",
-      "otherNotes": "한 판매점 목록에 따르면 공장 출고 줄은 Fender 3250L .009-.042. 잉베이 본인이 쓰는 게이지를 확인해 주는 1차 자료는 없었음.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "9.5\" 반경의 스캘럽 메이플 또는 로즈우드 지판, 슈퍼 점보 프렛 21개, 황동 너트 (검색 발췌문 기준. 페이지는 수집 도구에 403을 반환)."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-15",
-    "ko": {
-      "mainInstrument": "Fender 'Triplecaster' 텔레캐스터 (2024년 장비)",
-      "stringGauge": "Triplecaster: .010-.046. 맨시니(Mancini)가 개조한 재즈마스터: .011-.049. Triplesonic Acoustasonic: '.012–0.53s'로 표기됨 (.012-.053의 오기로 보임).",
-      "tuning": "빠른 드롭 D 전환을 위한 Hipshot Xtender. Kay 기타는 슬라이드용으로 오픈 A에 맞춰 둠 (Guitar World).",
-      "action": "투어용 텔레: “중간에서 낮은 편” (Guitar World 직접 사용 리뷰)",
-      "otherNotes": "Triplecaster에는 B-벤더, Bigsby B5, 킬 스위치가 달려 있음. 기타 테크 겸 협업자: 댄 맨시니(Dan Mancini).",
-      "sources": [
-        {
-          "quoteOrParaphrase": "“전부 .010–.046 줄을 걸어요.” 재즈마스터: “.011–.049 줄을 써요.” Hipshot Xtender 덕분에 “드롭 D 튜닝으로 바로 넘어갈” 수 있음."
-        },
-        {
-          "quoteOrParaphrase": "“화이트의 투어용 기타 줄 높이(액션)는 중간에서 낮은 편”; 소프트 V 쉐입 넥."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-16",
-    "ko": {
-      "mainInstrument": "Gibson Les Paul (빈티지 '버스트')",
-      "stringGauge": "Ernie Ball 11 게이지: 대부분의 일렉 기타에 Burly Slinky 11-52 (Premier Guitar: .011-.052); D로 튜닝한 '55 스트랫에는 .011-.056",
-      "action": "높음, “대부분의 사람보다 높다” (기타 테크(담당 엔지니어) 마이크 히키(Mike Hickey)). 카메라 앞에서 12프렛 기준으로 잰 값: 약 0.08\"와 0.09\" (MusicRadar). 히키는 0.05\"면 낮은 편으로 본다고 함.",
-      "pickupHeight": "브리지 PAF는 줄에서 약 0.110\", 베이스 쪽과 트레블 쪽이 거의 같음 (히키)",
-      "otherNotes": "보나마사: “너무 낮으면 악기가 숨이 막히는 느낌이에요.” 레스폴 테일피스에 줄을 위로 감아 넘기는 탑랩(오버랩) 방식을 써서 11 게이지가 10.5처럼 느껴지고 덜 끊어지게 함.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "줄 높이(액션)는 “대부분의 사람보다 높음”; 12프렛에서 약 0.08\"와 0.09\"; 브리지 PAF는 줄에서 약 0.110\"; Ernie Ball 11 게이지 — 대부분의 사람에게는 힘든 세팅."
-        },
-        {
-          "quoteOrParaphrase": "“이 11 게이지들은 – Ernie Ball Burly Slinky 11-52를 쓰는데 – 10.5처럼 느껴져요.” “너무 낮으면 악기가 숨이 막히는 느낌이에요.”"
-        },
-        {
-          "quoteOrParaphrase": "“Ernie Ball .011~.052 세트”; D로 튜닝한 '55 스트랫에는 .011~.056."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-17",
-    "ko": {
-      "mainInstrument": "Wylde Audio 기타 (Pantera 투어)",
-      "stringGauge": "Pantera 투어 (기타 테크 스티븐 무리요(Stephen Murillo)): Dunlop .010-.013-.017-.032-.042-.052. Dunlop은 잭 와일드 시그니처 10-60 세트도 판매함.",
-      "tuning": "Pantera 투어: C# 스탠다드 (C#-F#-B-E-G#-C#)",
-      "otherNotes": "Pantera 투어 기타에는 EMG 81/85 픽업과 Floyd Rose",
-      "sources": [
-        {
-          "quoteOrParaphrase": "“Dunlop .10 -.52 (.10, .13, .17, .32, .42, .52)”; “C#으로 튜닝 (낮은 줄부터: C#, F#, B, E, G#, C#)”."
-        },
-        {
-          "quoteOrParaphrase": "시그니처 세트는 10-60으로 판매됨 (10-46, 10-52, 10-54도 있음)."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-18",
-    "ko": {
-      "mainInstrument": "1962 Fender 재즈 베이스, 프렛리스 ('Bass of Doom')",
-      "stringGauge": "라운드와운드 Rotosound Swing Bass (RS66LD, Equipboard 기준 45-105; 2차 자료)",
-      "fretSize": "프렛리스. 프렛 홈과 깨진 부분을 Plastic Wood(목재 퍼티)로 메운 뒤, 라운드와운드 줄로부터 지판을 보호하려고 Petit's(Equipboard는 'Petite's'로 표기) Poly-Poxy 선박용 에폭시를 붓으로 여러 겹 칠했음.",
-      "otherNotes": "에폭시를 몇 겹 칠했는지(여섯 겹 vs 열 겹), 그리고 그가 직접 프렛을 뽑았는지 아니면 프렛리스로 샀는지에 대해서는 자료마다 다름. 나중에 기타 테크(담당 엔지니어) 케빈 카우프먼(Kevin Kaufman)이 벗겨지던 에폭시를 교체했음. Fender의 현행 시그니처 모델은 우레탄 코팅된 파우페로 프렛리스 지판이고, Custom Shop Tribute는 에폭시 코팅된 로즈우드 지판.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "지판을 Plastic Wood로 메우고 “이어서 Petite's Poly-Poxy를 붓으로 여러 겹 칠함”; Rotosound RS66LD Swing Bass 45-105로 알려져 있음."
-        },
-        {
-          "quoteOrParaphrase": "우레탄 코팅된 파우페로 프렛리스 지판 (검색 발췌문 기준)."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-19",
-    "ko": {
-      "mainInstrument": "제이슨 스미스(Jason Smith)가 만든 Fender Custom Shop 재즈 베이스 (2017 No. 1). 이전에는 Modulus 플리 베이스.",
-      "stringGauge": "GHS Boomers 플리 시그니처, .045-.105 (2017 리그 런다운). 이전 리그 런다운에는 '.105 - .145'로 적혀 있는데 오타로 보임 (자료 간 차이).",
-      "tuning": "메인 베이스는 스탠다드. 특정 곡을 위한 예비 베이스는 드롭 D 또는 반음 내림으로 튜닝.",
-      "action": "매우 낮음: 베이스 쪽 4/64\"에서 트레블 쪽 3/64\"까지. 그래파이트 넥이라 이렇게 낮게 할 수 있음 (기타 테크 트레이시 로바(Tracy Robar), 2017)",
-      "otherNotes": "노브를 테이프로 고정해 둔 채(베이스는 거의 최대, 트레블은 줄여 둠) 라이브에서는 볼륨 노브만 사용함.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "시그니처 GHS Boomers (.045–.105). “그래파이트 넥이라 로바가 플리의 줄 높이(액션)를 아주 낮게 세팅할 수 있어요”: “베이스 쪽 4/64\"에서 트레블 쪽 3/64\"까지.”"
-        },
-        {
-          "quoteOrParaphrase": "“플리는 시그니처 GHS Boomers 세트(.105 - .145)를 써요”; 노브는 테이프로 고정 “(베이스는 거의 최대, 트레블은 줄여 둠)”; 드롭 D와 반음 내림 베이스를 번갈아 씀."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-20",
-    "ko": {
-      "mainInstrument": "Fender 재즈 베이스 (Fender 게디 리 시그니처)",
-      "stringGauge": "Rotosound Swing Bass 66 라운드와운드 — 프로 경력 내내 쓴 유일한 줄이라고 함 (Rotosound 영상, 팬 사이트 경유). 시그니처 모델은 Fender 줄 .045-.105(멕시코산) 또는 .045-.100(미국산)으로 출고됨.",
-      "fretSize": "멕시코산 시그니처 모델: 9.5\" 지판 반경, 미디엄 점보 프렛 20개, 리의 의견을 반영해 설계한 High-Mass 브리지",
-      "otherNotes": "Guitar World에 따르면 그는 1986년 Power Windows의 사운드가 아주 가는 게이지의 줄 덕분이라고 했음. 그의 베이스에 대한 줄 높이(액션) 수치는 공개된 것을 찾지 못했음.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "Rotosound 영상에서 게디는 프로 경력 내내 써 온 유일한 줄인 Swing Bass 66에 대해 이야기함."
-        },
-        {
-          "quoteOrParaphrase": "커스텀 Thick 'C' 넥, 게디 리 High Mass 브리지, Fender 7250ML .045-.100 줄 (검색 발췌문 기준)."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-21",
-    "ko": {
-      "mainInstrument": "마커스 밀러 시그니처 베이스 (Sire)",
-      "stringGauge": "Dunlop 마커스 밀러 Super Bright 시그니처: 45-65-85-105 (4현), 45-125 (5현)",
-      "otherNotes": "Dunlop에 따르면 마커스는 자신의 사운드에 어울리도록 줄 개발에 참여했고 “조금 더 그르렁거리는 느낌과 긴박감”을 원했음. 그의 베이스에 대한 줄 높이(액션) 사양은 공개된 것을 찾지 못했음.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "게이지 45, 65, 85, 105; “마커스는 조금 더 그르렁거리고 긴박감 있는 쪽으로 사운드를 발전시키고 싶어 했어요.”"
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-22",
-    "ko": {
-      "mainInstrument": "Fodera Monarch / Yin Yang 시그니처",
-      "stringGauge": "DR Pure Blues (Quantum-Nickel) 라운드와운드. PBVW-40 시그니처 세트는 .040-.055-.075-.095 (엑스트라 라이트)로 표기됨.",
-      "tremoloSetup": "첫 Fodera 베이스에는 나중에 Kahler 트레몰로 브리지를 달았음.",
-      "otherNotes": "일반 Monarch 한 대에는 A-D-G-C로 줄을 걸어 테너 베이스로 씀. 줄 높이(액션) 사양은 공개된 것을 찾지 못했음.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "“QUANTUM-Nickel™ 합금을 쓴 PURE BLUES™ 베이스 줄”; “일반 Monarch인데 A-D-G-C로 줄을 걸어요”; “몇 년 뒤에 Khaler 트레몰로 브리지를 달았어요.”"
-        },
-        {
-          "quoteOrParaphrase": "엑스트라 라이트 40-95."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-23",
-    "ko": {
-      "mainInstrument": "Carl Thompson 베이스 ('Rainbow Bass' 6현 프렛리스, 4현 베이스들)",
-      "stringGauge": "넥이 얇은 CT 6현에는 가는 게이지 줄을 선호함 (Carl Thompson). 줄: DR Nickel Lo-Rider(헥스 코어) 시그니처 모델.",
-      "nutOrOther": "6현 베이스에서 표준보다 좁은 줄 간격을 써서 넥 양옆에 여유 공간을 남김. 좁은 넥에 맞춰 너트를 새로 깎았음.",
-      "otherNotes": "'Antimatter' 4현에는 Kahler 트레몰로가 달려 있음. CT는 Rainbow 베이스의 프리앰프를 바이패스함. 게이지 수치나 줄 높이(액션) 사양은 확인되지 않았음.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "“레스는 줄 간격을 더 좁게 써서 넥 양옆에 활용할 여유가 조금 있어요.” “레스는 그걸 정말 좋아했어요, 특히 가는 게이지 줄과 함께요.”"
-        },
-        {
-          "quoteOrParaphrase": "Nickel Lo-Rider: 육각형 코어에 니켈 도금 스틸을 감은 줄."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-24",
-    "ko": {
-      "mainInstrument": "Fender 프레시전 베이스 ('61 / '63, Fender Custom Shop 피노 팔라디노 P-Bass)",
-      "stringGauge": "플랫와운드: Ernie Ball 피노 팔라디노 Smoothie Flats 시그니처 (Extra Light .038-.098, Medium .043-.108). Thomastik-Infeld와 La Bella Jamerson 플랫와운드도 쓴다고 알려짐. 2016년 The Who 투어에서는 Ernie Ball Cobalt 라운드와운드.",
-      "tuning": "디안젤로(D'Angelo)의 Voodoo와 Black Messiah에서는 D-G-C-F로 내려 튜닝해 연주함 (Mixdown)",
-      "otherNotes": "팔라디노: 플랫와운드는 “줄 소음이 없고” “진짜 쿵 하는 느낌(thump)”이 있음. '63 P-Bass는 볼륨은 끝까지 올리고 톤은 끝까지 내린 상태로 씀. Mixdown에 따르면 Voodoo 시절 내려 튜닝한 베이스는 “댐퍼(뮤트)를 달고” 연주했음.",
-      "sources": [
-        {
-          "quoteOrParaphrase": "“플랫와운드는 물리적으로 특유의 느낌이 있어요... 줄 소음이 전혀 없죠. 진짜 쿵 하는 느낌(thump)이 있고 저음이 아주 풍부해요.”"
-        },
-        {
-          "quoteOrParaphrase": "Extra Light 38-98; Medium .043-.108 (판매 정보)."
-        },
-        {
-          "quoteOrParaphrase": "Thomastik-Infeld 플랫와운드를 선호; '63 P-Bass에는 La Bella Jamerson 플랫와운드; DGCF로 튜닝하고 “댐퍼(뮤트)를 달고” 연주; 볼륨은 최대, 톤은 끝까지 내림."
-        }
-      ]
-    }
-  },
-  {
-    "id": "artist-25",
-    "ko": {
-      "mainInstrument": "Music Man StingRay (팀 커머포드 시그니처)",
-      "stringGauge": "Ernie Ball Regular Slinky 베이스 줄, 50-70-85-105 (시그니처 StingRay의 공장 출고 세트, 판매 목록 기준)",
-      "tuning": "Wakrat: 모든 베이스를 C#-G#-C#-F# 또는 D#-G#-C#-F#로 튜닝 (Premier Guitar). 독일의 2차 자료에 따르면 Rage 시절에는 온음 내림 튜닝을 자주 썼고, 때로는 드롭 D를 더하기도 했다고 함 (미확인).",
-      "sources": [
-        {
-          "quoteOrParaphrase": "“Wakrat에서는 모든 베이스가 두 가지 튜닝 중 하나예요: C#–G#–C#–F# 또는 D#–G#–C#–F#”; 2번 베이스는 로즈우드 지판의 StingRay."
-        },
-        {
-          "quoteOrParaphrase": "공장 출고 줄 50-70-85-105, Regular Slinky Bass #2832."
-        }
-      ]
-    }
+   ]
   }
+ },
+ {
+  "id": "artist-1",
+  "ko": {
+   "mainInstrument": "Fender 스트라토캐스터 'Blackie' / Fender 에릭 클랩튼 시그니처 스트라토캐스터",
+   "stringGauge": "일렉 기타에는 Ernie Ball .010-.046 (Regular Slinky) — 팬 사이트 Where's Eric과 Ernie Ball의 2026 Crossroads 시그니처 10-46 팩 기준. 1970년 인터뷰에서는 Super Slinky .009-.042를 썼다고 나옴 (2차 자료).",
+   "nutOrOther": "Blackie는 아주 슬림하고 얇은, 많이 닳은 넥이었음. 기타 테크(담당 엔지니어) 리 딕슨(Lee Dickson): 너트를 더 좁게 다시 깎을 수도 있었지만 “에릭이 원래 상태를 좋아해서” 손대지 않으려 했음.",
+   "tremoloSetup": "고정(블록) 방식. Fender 시그니처 모델은 빈티지 스타일 싱크로나이즈드 트레몰로가 클랩튼이 “지정한 대로” 탈착식 나무 블록으로 고정된 상태로 출고됨.",
+   "otherNotes": "시그니처 스트랫: 소프트 'V' 넥 쉐입, 9.5\" 지판 반경(판매점 사양), 미드 부스트 회로. 리 딕슨은 Blackie를 “늘 버징(잡음)이 좀 있는 기타”라고 하면서도 “지금 그대로도 충분히 연주할 만하다”고 말했음.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "리 딕슨: “아주 슬림하고 얇은 넥이에요”; 너트에 대해서는 “에릭이 원래 상태를 좋아해서 늘 손대지 않으려고 했어요.” 클랩튼: “줄만 갈고, 프렛은 깨끗하게, 넥은 좋은 상태로 유지하려고 하면 돼요.”"
+    },
+    {
+     "quoteOrParaphrase": "소프트 'V' 넥. 빈티지 스타일 싱크로나이즈드 트레몰로를 클랩튼이 지정한 대로 탈착식 나무 블록으로 고정."
+    },
+    {
+     "quoteOrParaphrase": "일렉 기타에 Ernie Ball .10~.46 게이지를 쓴다고 기재. Ground Guitar는 Ernie Ball 사용을 기타 테크 리 딕슨의 영향으로 봄."
+    },
+    {
+     "quoteOrParaphrase": "10-46 Regular Slinky 세트가 들어 있는 시그니처 틴 케이스."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-2",
+  "ko": {
+   "mainInstrument": "Fender 스트라토캐스터 (오른손잡이용 기타에 왼손 연주용으로 줄을 거꾸로 걸어 사용)",
+   "stringGauge": ".010-.013-.015-.026-.032-.038 (위쪽 줄은 가볍고 아래쪽 줄은 아주 가벼운 구성, G줄은 .015) — 로저 메이어(Roger Mayer) 증언",
+   "tuning": "“조금” 내려서 튜닝. 흔히 반음 내림(E♭)으로 알려져 있지만, 메이어 본인은 내려서 튜닝했다고만 말함.",
+   "otherNotes": "메이어는 3번 줄을 .017보다 .015로 하는 게 기타에 더 잘 맞는다고 했음 (.017은 “G줄 소리가 너무 무겁게” 들림). 지판 반경은 보통이었고, 평평하지 않고 “확실히 둥글었다”고 함. 메이어: “픽업은 기타에서 가장 심하게 과대평가된 부품 중 하나예요.”",
+   "sources": [
+    {
+     "quoteOrParaphrase": "“줄 게이지는 .010, .013, .015, .026, .032, .038이었어요.” 오른손잡이용 기타를 왼손으로 치는 것이 “기타를 조금 내려서 튜닝했던 이유 중 하나”였음. “보통 반경을 썼어요. 아주 심하게 둥근 건 아니지만 확실히 둥근 지판이요.”"
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-3",
+  "ko": {
+   "mainInstrument": "Fender 스트라토캐스터 'The Black Strat'",
+   "stringGauge": "스트랫에는 GHS Boomers .010-.012-.016-.028-.038-.048 (GHS GB-DGF 'Blue' 시그니처 세트). 레스폴에는 더 굵은 GB-DGG 'Red' 세트 .0105-.050을 씀.",
+   "otherNotes": "기타 테크(담당 엔지니어) 필 테일러(Phil Taylor, 재게시된 인터뷰)에 따르면, 길모어는 아주 깨끗하고 찌그러짐 없는 기타 소리에서 출발해 디스토션과 이펙트는 전부 페달로 더함. 한 issuu 장비 문서에는 GHS Boomers 10-46으로 나와 있음 (자료마다 조금 다름).",
+   "sources": [
+    {
+     "quoteOrParaphrase": "길모어가 스트라토캐스터에 10, 12, 16, 28, 38, 48 게이지를 쓴다고 함. GHS와의 인연은 1979년('The Wall')부터 시작됨."
+    },
+    {
+     "quoteOrParaphrase": "레스폴용 Red 세트, 10.5-50."
+    },
+    {
+     "quoteOrParaphrase": "테일러: GHS Boomers 맞춤 세트, .010, .012, .016, .028, .038, .048."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-4",
+  "ko": {
+   "mainInstrument": "'Frankenstein'(프랑켄스트랫) / EVH Wolfgang",
+   "stringGauge": "1978년: .009-.011-.015-.024-.032-.040 (“꽤 가벼운 편”)",
+   "tuning": "가끔 로우 E를 D로 내림 (1978년). 1990년대 초부터는 그의 기타에 EVH D-Tuna가 달려 있어 바로 드롭 D로 바꿀 수 있었음 (EVH).",
+   "fretSize": "1978년: “큰 깁슨 프렛을 써서” 직접 리프렛함 (깁슨 스타일의 큰 프렛). EVH Wolfgang USA 시그니처는 12\"-16\" 컴파운드 반경에 스테인리스 스틸 프렛.",
+   "tremoloSetup": "1978년: 스프링을 다섯 개가 아니라 네 개만 쓰고, Fender에서 따로 산 조금 더 느슨한 스프링을 사용. 튜닝이 틀어지지 않도록 비브라토(트레몰로)를 세팅하는 법을 익히는 데 “오랜 시간이 걸렸다”고 함.",
+   "otherNotes": "아래쪽 굵은 줄과 위쪽 가는 줄을 섞어 쓰는 것보다 게이지가 맞춰진 세트가 더 낫다는 걸 알게 됐음. 스트링 리테이너(줄 누름쇠)를 너무 꽉 조이면 줄이 걸린다고 경고했음. 픽업 하나와 볼륨 노브 하나, 그 외에는 아무것도 없음.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "“사실 꽤 가벼워요: .040, .032, .024, .015, .011, .009.” “스프링이 다섯 개 들어 있지만 저는 네 개만 써요.” “가끔 로우 E를 D로 내려요.”"
+    },
+    {
+     "quoteOrParaphrase": "“프렛도 큰 깁슨 프렛으로 제가 직접 박았어요.” “비브라토용 스프링도 Fender에서 조금 더 느슨한 걸 따로 사요.” “예전엔 아래쪽은 굵은 줄, 위쪽은 가는 줄을 섞어 썼는데 별로 잘 안 됐어요.”"
+    },
+    {
+     "quoteOrParaphrase": "12\"-16\" 컴파운드 반경, 스테인리스 스틸 프렛, EVH Floyd Rose, '90년대 초부터 에디의 개인 기타에 기본 장착된 D-Tuna."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-5",
+  "ko": {
+   "mainInstrument": "1959 Gibson Les Paul 'Pearly Gates'",
+   "stringGauge": "극도로 가는 .007 세트 (Dunlop Rev. Willy's 시그니처 세트: .007-.009-.011-.020w-.030-.038). 굵은 줄에서 9 게이지, 8 게이지, 그다음 7 게이지로 점점 내려왔음.",
+   "otherNotes": "B.B. 킹(B.B. King)이 그의 굵은 줄 기타를 쳐 보고 “왜 그렇게 힘들게 쳐?”라고 물었음. 기번스: 가는 게이지는 “훨씬 편한 연주감”을 주지만, “줄을 가늘게 바꾸면 피킹 세기, 접근 방식, 손의 감각을 어느 정도 조정해야 한다.” Dunlop은 8-40 'Fine' 버전도 판매함.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "짐 던롭(Jim Dunlop)을 통해 “9 세트, 그다음 8 세트”, 그리고 7 세트로 옮겨 감: “잘 늘어나고, 튜닝도 유지되고, 끊어지지도 않아요.” 킹: “왜 그렇게 힘들게 쳐?” / “가벼운 게 좋은 거야!”"
+    },
+    {
+     "quoteOrParaphrase": "“저도 한때는 굵은 게이지 줄이 더 좋은 톤을 낸다고 믿었어요... 가는 게이지 줄은 훨씬 편한 연주감을 줍니다.”"
+    },
+    {
+     "quoteOrParaphrase": "게이지 7, 9, 11, 20(와운드), 30, 38. 기번스와 함께 개발."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-6",
+  "ko": {
+   "mainInstrument": "Gibson Les Paul (2024년에는 1963 Firebird V도 사용)",
+   "stringGauge": "Ernie Ball .011-.048 (Power Slinky / 슬래시 시그니처 세트: 11-14-18-28-38-48)",
+   "tuning": "대부분의 기타를 반음 내림(E♭)으로 튜닝. GN'R 공연 세트에는 스탠다드, 드롭 D, 드롭 C# 곡도 있음.",
+   "otherNotes": "기타 테크(담당 엔지니어) 에이스 버그먼(Ace Bergman): “그가 기타에서 가장 중요하게 보는 것 중 하나는 넥이에요.”",
+   "sources": [
+    {
+     "quoteOrParaphrase": "대부분의 기타를 반음 내림으로 튜닝하고 Ernie Ball .011–.048 줄을 씀. 버그먼: “그가 기타에서 가장 중요하게 보는 것 중 하나는 넥이에요.”"
+    },
+    {
+     "quoteOrParaphrase": "GN'R에서는 보통 E♭ 튜닝이었고, 세트리스트에는 스탠다드, 드롭 D, 드롭 C# 곡도 있음."
+    },
+    {
+     "quoteOrParaphrase": "시그니처 세트, 11-48."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-7",
+  "ko": {
+   "mainInstrument": "PRS Silver Sky (시그니처) / Fender 스트라토캐스터",
+   "stringGauge": "Ernie Ball Silver Slinky 시그니처 세트, 10.5-47 (10 게이지와 11 게이지의 중간)",
+   "otherNotes": "메이어(2010년): “줄 게이지 논쟁은 기타리스트가 할 수 있는 일 중 가장 쓸데없는 일이에요.” 같은 게이지, 같은 사양이라도 다섯 대의 기타가 완전히 다르게 될 수 있다고 했음.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "Silver Slinky에 대한 메이어의 말: “장력이 제가 늘 원하던 딱 그 지점이에요... 좋은 톤이 나올 만큼 충분히 굵으면서도, 노래하듯 섬세한 벤딩을 할 수 있을 만큼 다루기 쉬워요.”"
+    },
+    {
+     "quoteOrParaphrase": "독특한 10.5-47 게이지 세트."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-8",
+  "ko": {
+   "mainInstrument": "Ibanez 시그니처 기타 ('Evo', 'Flo III')",
+   "stringGauge": "스탠다드 튜닝 기타: Ernie Ball Super Slinky .009-.042. 'Bo': 드롭 C용 .010-.052 Skinny Top Heavy Bottom. 'Zeus': .009-.056 (스탠다드 튜닝에 로우 A 줄 추가).",
+   "tuning": "대부분 스탠다드. 일부 기타는 드롭 C.",
+   "tremoloSetup": "메인 기타에는 Ibanez Lo-Pro (Edge) 락킹 트레몰로",
+   "otherNotes": "오랜 기타 테크(담당 엔지니어) 토마스 노르데그(Thomas Nordegg)는 Graph Tech Ratio 튜너를 추천함.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "“바이는 이 기타를 .009-.042 Ernie Ball Super Slinky로 스탠다드 튜닝으로 써요.” Bo는 “.010-.052 Ernie Ball Skinny Top Heavy Bottom 세트로 드롭 C 튜닝을 써요.”"
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-9",
+  "ko": {
+   "mainInstrument": "Ibanez JS 시그니처",
+   "stringGauge": "D'Addario XL Nickel 10-46 (D'Addario 아티스트 페이지). guitarguitar(2024년 12월)는 9-42라고 하며, E♭ 튜닝을 쓰는 Chickenfoot용 기타에는 더 굵은 세트를 쓴다고 함 (자료마다 다름).",
+   "otherNotes": "새트리아니는 라디오 공연 때 11 게이지를 써 본 적이 있는데 “큰 실수였다”고 말했음 (2차 보도).",
+   "sources": [
+    {
+     "quoteOrParaphrase": "“조의 줄: XL Nickel 10-46.”"
+    },
+    {
+     "quoteOrParaphrase": "새치(Satch)는 9-42 D'Addario를 아주 좋아하고, 기타를 E♭으로 튜닝하는 Chickenfoot에서는 더 굵은 줄을 쓴다고 함."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-10",
+  "ko": {
+   "mainInstrument": "'Arm the Homeless' 커스텀 슈퍼스트랫",
+   "stringGauge": "Arm the Homeless 등 비브라토(트레몰로)가 달린 기타: Ernie Ball Hybrid Slinky .009-.046. 텔레캐스터: Arm the Homeless와 장력을 맞추려고 고른 Regular Slinky .010-.046.",
+   "tuning": "텔레캐스터가 드롭 D 전용 기타.",
+   "tremoloSetup": "Arm the Homeless에는 Ibanez Edge 락킹 트레몰로",
+   "otherNotes": "드롭 D로 곡을 쓰고 싶었는데 다른 기타들은 락킹 트레몰로/락킹 너트였기 때문에 고정 브리지 텔레캐스터를 샀음. 이 텔레는 “스티커만 빼면 완전히 순정 상태”임.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "Ernie Ball Hybrid Slinky “(.009–.046, 비브라토가 달린 모든 기타)”; 텔레캐스터는 Arm the Homeless와 장력을 비슷하게 맞추려고 Regular Slinky(.010–.046)를 씀; “드롭 D 튜닝으로 곡을 쓰고 연주하기 시작하고 싶었다.”"
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-11",
+  "ko": {
+   "stringGauge": "혼합 세트: 위쪽 세 줄은 .010 세트에서, 아래쪽 세 줄은 .048로 끝나는 세트에서 가져옴. Ernie Ball 자료에는 위쪽 세 줄은 RPS-10, 아래쪽 세 줄은 RPS-11에서 가져온다고 나옴.",
+   "otherNotes": "해밋: .011을 쓰면 투어 동안 손이 지치지만 .010은 괜찮음. 초창기에는 더 굵은 세트를 썼음.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "“위쪽 세 줄은 .010 세트에서, 아래쪽 세 줄은 .048 세트에서 가져와요”; “리드 기타리스트로서 가는 줄을 벤딩할 수 있어야 해요”; “.011을 걸면 투어를 도는 동안 손이 지치는 게 느껴져요.”"
+    },
+    {
+     "quoteOrParaphrase": "RPS-10(위쪽)과 RPS-11(아래쪽) 세트를 섞어 씀."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-12",
+  "ko": {
+   "mainInstrument": "Fender 스트라토캐스터 (시그니처 및 빈티지 스트랫)",
+   "stringGauge": "2019년 투어: 스트랫 한 대(XL115, .011-.049)를 빼고 모든 일렉 기타에 D'Addario XL110(.010-.046). 단일렉트로(Danelectro)에는 EJ21. 팬 리서치에 따르면 1980~90년대에는 9 게이지를 썼음 (투어에 따라 09-40, 09-46, 09-42).",
+   "tuning": "단일렉트로 59 DC는 슬라이드용 오픈 C. 기타 테크(담당 엔지니어) 글렌 새거스(Glenn Saggers)는 기타를 반음 내려 튜닝할 때 게이지를 한 단계(또는 세트의 절반만) 올림.",
+   "tremoloSetup": "팬 리서치(mk-guitar.com, 사진 기준): Sultans 시절 스트랫은 스프링 다섯 개를 걸고, 브리지를 띄우지 않고 바디에 평평하게 붙였음.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "“스트랫 한 대만 D'Addario XL115를 걸고, 나머지 일렉 기타는 모두 D'Addario XL110을 겁니다.” 단일렉트로는 “오픈 C로 튜닝하고 슬라이드용으로 세팅”."
+    },
+    {
+     "quoteOrParaphrase": "스프링 다섯 개, “트레몰로를 띄우지 않고 바디에 평평하게”; 1977-79년의 줄 정보는 믿을 만한 것이 없음 (“08 – 010 사이 무엇이든 가능”)."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-13",
+  "ko": {
+   "mainInstrument": "Fender 제프 벡 스트라토캐스터",
+   "fretSize": "시그니처 모델: 미디엄 점보 프렛 22개, 9.5\" 지판 반경",
+   "nutOrOther": "롤러 너트 (“위쪽 세 줄에 트윈 롤러”). 시그니처 모델에는 LSR 롤러 너트.",
+   "tremoloSetup": "일반 스프링 트레몰로로, 스프링 장력을 정확하게 맞춰 암을 당겨 올리는 방향으로도 충분히 움직이고 바닥에 닿지 않게 함. 시그니처 모델은 2점식 싱크로나이즈드 트레몰로.",
+   "otherNotes": "벡: “결국 줄 굵기가 핵심이에요. 한 줄의 굵기만 어긋나도 전체가 틀어져요.” 정확한 게이지는 확인되지 않았음: 포럼에 도는 주장(9-52 변형 세트들)은 검증되지 않음.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "“제 기타의 롤러 너트는 위쪽 세 줄에 트윈 롤러가 있어요”; “트레몰로는 일반 스프링 트레몰로예요”; “트레몰로 암의 스프링 장력이 딱 제가 원하는 만큼인지만 확인해요.”"
+    },
+    {
+     "quoteOrParaphrase": "LSR 롤러 너트, 2점식 싱크로나이즈드 트레몰로, 미디엄 점보 프렛 22개, 9.5\" 지판 반경."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-14",
+  "ko": {
+   "mainInstrument": "Fender 잉베이 맘스틴 스트라토캐스터",
+   "fretSize": "스캘럽 지판에 '슈퍼 점보' 프렛 21개 (Fender). Fender는 9.5\" 지판 반경으로 표기하지만, Guitar Center의 한 판매 목록에는 컴파운드 반경으로 나와 있음 (자료마다 다름).",
+   "nutOrOther": "황동(브라스) 너트",
+   "otherNotes": "한 판매점 목록에 따르면 공장 출고 줄은 Fender 3250L .009-.042. 잉베이 본인이 쓰는 게이지를 확인해 주는 1차 자료는 없었음.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "9.5\" 반경의 스캘럽 메이플 또는 로즈우드 지판, 슈퍼 점보 프렛 21개, 황동 너트."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-15",
+  "ko": {
+   "mainInstrument": "Fender 'Triplecaster' 텔레캐스터 (2024년 장비)",
+   "stringGauge": "Triplecaster: .010-.046. 맨시니(Mancini)가 개조한 재즈마스터: .011-.049. Triplesonic Acoustasonic: '.012–0.53s'로 표기됨 (.012-.053의 오기로 보임).",
+   "tuning": "빠른 드롭 D 전환을 위한 Hipshot Xtender. Kay 기타는 슬라이드용으로 오픈 A에 맞춰 둠 (Guitar World).",
+   "action": "투어용 텔레: “중간에서 낮은 편” (Guitar World 직접 사용 리뷰)",
+   "otherNotes": "Triplecaster에는 B-벤더, Bigsby B5, 킬 스위치가 달려 있음. 기타 테크 겸 협업자: 댄 맨시니(Dan Mancini).",
+   "sources": [
+    {
+     "quoteOrParaphrase": "“전부 .010–.046 줄을 걸어요.” 재즈마스터: “.011–.049 줄을 써요.” Hipshot Xtender 덕분에 “드롭 D 튜닝으로 바로 넘어갈” 수 있음."
+    },
+    {
+     "quoteOrParaphrase": "“화이트의 투어용 기타 줄 높이(액션)는 중간에서 낮은 편”; 소프트 V 쉐입 넥."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-16",
+  "ko": {
+   "mainInstrument": "Gibson Les Paul (빈티지 '버스트')",
+   "stringGauge": "Ernie Ball 11 게이지: 대부분의 일렉 기타에 Burly Slinky 11-52 (Premier Guitar: .011-.052); D로 튜닝한 '55 스트랫에는 .011-.056",
+   "action": "높음, “대부분의 사람보다 높다” (기타 테크(담당 엔지니어) 마이크 히키(Mike Hickey)). 카메라 앞에서 12프렛 기준으로 잰 값: 약 0.08\"와 0.09\" (MusicRadar). 히키는 0.05\"면 낮은 편으로 본다고 함.",
+   "pickupHeight": "브리지 PAF는 줄에서 약 0.110\", 베이스 쪽과 트레블 쪽이 거의 같음 (히키)",
+   "otherNotes": "보나마사: “너무 낮으면 악기가 숨이 막히는 느낌이에요.” 레스폴 테일피스에 줄을 위로 감아 넘기는 탑랩(오버랩) 방식을 써서 11 게이지가 10.5처럼 느껴지고 덜 끊어지게 함.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "줄 높이(액션)는 “대부분의 사람보다 높음”; 12프렛에서 약 0.08\"와 0.09\"; 브리지 PAF는 줄에서 약 0.110\"; Ernie Ball 11 게이지 — 대부분의 사람에게는 힘든 세팅."
+    },
+    {
+     "quoteOrParaphrase": "“이 11 게이지들은 – Ernie Ball Burly Slinky 11-52를 쓰는데 – 10.5처럼 느껴져요.” “너무 낮으면 악기가 숨이 막히는 느낌이에요.”"
+    },
+    {
+     "quoteOrParaphrase": "“Ernie Ball .011~.052 세트”; D로 튜닝한 '55 스트랫에는 .011~.056."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-17",
+  "ko": {
+   "mainInstrument": "Wylde Audio 기타 (Pantera 투어)",
+   "stringGauge": "Pantera 투어 (기타 테크 스티븐 무리요(Stephen Murillo)): Dunlop .010-.013-.017-.032-.042-.052. Dunlop은 잭 와일드 시그니처 10-60 세트도 판매함.",
+   "tuning": "Pantera 투어: C# 스탠다드 (C#-F#-B-E-G#-C#)",
+   "otherNotes": "Pantera 투어 기타에는 EMG 81/85 픽업과 Floyd Rose",
+   "sources": [
+    {
+     "quoteOrParaphrase": "“Dunlop .10 -.52 (.10, .13, .17, .32, .42, .52)”; “C#으로 튜닝 (낮은 줄부터: C#, F#, B, E, G#, C#)”."
+    },
+    {
+     "quoteOrParaphrase": "시그니처 세트는 10-60으로 판매됨 (10-46, 10-52, 10-54도 있음)."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-18",
+  "ko": {
+   "mainInstrument": "1962 Fender 재즈 베이스, 프렛리스 ('Bass of Doom')",
+   "stringGauge": "라운드와운드 Rotosound Swing Bass (RS66LD, Equipboard 기준 45-105; 2차 자료)",
+   "fretSize": "프렛리스. 프렛 홈과 깨진 부분을 Plastic Wood(목재 퍼티)로 메운 뒤, 라운드와운드 줄로부터 지판을 보호하려고 Petit's(Equipboard는 'Petite's'로 표기) Poly-Poxy 선박용 에폭시를 붓으로 여러 겹 칠했음.",
+   "otherNotes": "에폭시를 몇 겹 칠했는지(여섯 겹 vs 열 겹), 그리고 그가 직접 프렛을 뽑았는지 아니면 프렛리스로 샀는지에 대해서는 자료마다 다름. 나중에 기타 테크(담당 엔지니어) 케빈 카우프먼(Kevin Kaufman)이 벗겨지던 에폭시를 교체했음. Fender의 현행 시그니처 모델은 우레탄 코팅된 파우페로 프렛리스 지판이고, Custom Shop Tribute는 에폭시 코팅된 로즈우드 지판.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "지판을 Plastic Wood로 메우고 “이어서 Petite's Poly-Poxy를 붓으로 여러 겹 칠함”; Rotosound RS66LD Swing Bass 45-105로 알려져 있음."
+    },
+    {
+     "quoteOrParaphrase": "우레탄 코팅된 파우페로 프렛리스 지판."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-19",
+  "ko": {
+   "mainInstrument": "제이슨 스미스(Jason Smith)가 만든 Fender Custom Shop 재즈 베이스 (2017 No. 1). 이전에는 Modulus 플리 베이스.",
+   "stringGauge": "GHS Boomers 플리 시그니처, .045-.105 (2017 리그 런다운). 이전 리그 런다운에는 '.105 - .145'로 적혀 있는데 오타로 보임 (자료마다 다름).",
+   "tuning": "메인 베이스는 스탠다드. 특정 곡을 위한 예비 베이스는 드롭 D 또는 반음 내림으로 튜닝.",
+   "action": "매우 낮음: 베이스 쪽 4/64\"에서 트레블 쪽 3/64\"까지. 그래파이트 넥이라 이렇게 낮게 할 수 있음 (기타 테크 트레이시 로바(Tracy Robar), 2017)",
+   "otherNotes": "노브를 테이프로 고정해 둔 채(베이스는 거의 최대, 트레블은 줄여 둠) 라이브에서는 볼륨 노브만 사용함.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "시그니처 GHS Boomers (.045–.105). “그래파이트 넥이라 로바가 플리의 줄 높이(액션)를 아주 낮게 세팅할 수 있어요”: “베이스 쪽 4/64\"에서 트레블 쪽 3/64\"까지.”"
+    },
+    {
+     "quoteOrParaphrase": "“플리는 시그니처 GHS Boomers 세트(.105 - .145)를 써요”; 노브는 테이프로 고정 “(베이스는 거의 최대, 트레블은 줄여 둠)”; 드롭 D와 반음 내림 베이스를 번갈아 씀."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-20",
+  "ko": {
+   "mainInstrument": "Fender 재즈 베이스 (Fender 게디 리 시그니처)",
+   "stringGauge": "Rotosound Swing Bass 66 라운드와운드 — 프로 경력 내내 쓴 유일한 줄이라고 함 (Rotosound 영상, 팬 사이트 경유). 시그니처 모델은 Fender 줄 .045-.105(멕시코산) 또는 .045-.100(미국산)으로 출고됨.",
+   "fretSize": "멕시코산 시그니처 모델: 9.5\" 지판 반경, 미디엄 점보 프렛 20개, 리의 의견을 반영해 설계한 High-Mass 브리지",
+   "otherNotes": "Guitar World에 따르면 그는 1986년 Power Windows의 사운드가 아주 가는 게이지의 줄 덕분이라고 했음. 그의 베이스에 대한 줄 높이(액션) 수치는 공개된 것을 찾지 못했음.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "Rotosound 영상에서 게디는 프로 경력 내내 써 온 유일한 줄인 Swing Bass 66에 대해 이야기함."
+    },
+    {
+     "quoteOrParaphrase": "커스텀 Thick 'C' 넥, 게디 리 High Mass 브리지, Fender 7250ML .045-.100 줄."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-21",
+  "ko": {
+   "mainInstrument": "마커스 밀러 시그니처 베이스 (Sire)",
+   "stringGauge": "Dunlop 마커스 밀러 Super Bright 시그니처: 45-65-85-105 (4현), 45-125 (5현)",
+   "otherNotes": "Dunlop에 따르면 마커스는 자신의 사운드에 어울리도록 줄 개발에 참여했고 “조금 더 그르렁거리는 느낌과 긴박감”을 원했음. 그의 베이스에 대한 줄 높이(액션) 사양은 공개된 것을 찾지 못했음.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "게이지 45, 65, 85, 105; “마커스는 조금 더 그르렁거리고 긴박감 있는 쪽으로 사운드를 발전시키고 싶어 했어요.”"
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-22",
+  "ko": {
+   "mainInstrument": "Fodera Monarch / Yin Yang 시그니처",
+   "stringGauge": "DR Pure Blues (Quantum-Nickel) 라운드와운드. PBVW-40 시그니처 세트는 .040-.055-.075-.095 (엑스트라 라이트)로 표기됨.",
+   "tremoloSetup": "첫 Fodera 베이스에는 나중에 Kahler 트레몰로 브리지를 달았음.",
+   "otherNotes": "일반 Monarch 한 대에는 A-D-G-C로 줄을 걸어 테너 베이스로 씀. 줄 높이(액션) 사양은 공개된 것을 찾지 못했음.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "“QUANTUM-Nickel™ 합금을 쓴 PURE BLUES™ 베이스 줄”; “일반 Monarch인데 A-D-G-C로 줄을 걸어요”; “몇 년 뒤에 Khaler 트레몰로 브리지를 달았어요.”"
+    },
+    {
+     "quoteOrParaphrase": "엑스트라 라이트 40-95."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-23",
+  "ko": {
+   "mainInstrument": "Carl Thompson 베이스 ('Rainbow Bass' 6현 프렛리스, 4현 베이스들)",
+   "stringGauge": "넥이 얇은 CT 6현에는 가는 게이지 줄을 선호함 (Carl Thompson). 줄: DR Nickel Lo-Rider(헥스 코어) 시그니처 모델.",
+   "nutOrOther": "6현 베이스에서 표준보다 좁은 줄 간격을 써서 넥 양옆에 여유 공간을 남김. 좁은 넥에 맞춰 너트를 새로 깎았음.",
+   "otherNotes": "'Antimatter' 4현에는 Kahler 트레몰로가 달려 있음. CT는 Rainbow 베이스의 프리앰프를 바이패스함. 게이지 수치나 줄 높이(액션) 사양은 확인되지 않았음.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "“레스는 줄 간격을 더 좁게 써서 넥 양옆에 활용할 여유가 조금 있어요.” “레스는 그걸 정말 좋아했어요, 특히 가는 게이지 줄과 함께요.”"
+    },
+    {
+     "quoteOrParaphrase": "Nickel Lo-Rider: 육각형 코어에 니켈 도금 스틸을 감은 줄."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-24",
+  "ko": {
+   "mainInstrument": "Fender 프레시전 베이스 ('61 / '63, Fender Custom Shop 피노 팔라디노 P-Bass)",
+   "stringGauge": "플랫와운드: Ernie Ball 피노 팔라디노 Smoothie Flats 시그니처 (Extra Light .038-.098, Medium .043-.108). Thomastik-Infeld와 La Bella Jamerson 플랫와운드도 쓴다고 알려짐. 2016년 The Who 투어에서는 Ernie Ball Cobalt 라운드와운드.",
+   "tuning": "디안젤로(D'Angelo)의 Voodoo와 Black Messiah에서는 D-G-C-F로 내려 튜닝해 연주함 (Mixdown)",
+   "otherNotes": "팔라디노: 플랫와운드는 “줄 소음이 없고” “진짜 쿵 하는 느낌(thump)”이 있음. '63 P-Bass는 볼륨은 끝까지 올리고 톤은 끝까지 내린 상태로 씀. Mixdown에 따르면 Voodoo 시절 내려 튜닝한 베이스는 “댐퍼(뮤트)를 달고” 연주했음.",
+   "sources": [
+    {
+     "quoteOrParaphrase": "“플랫와운드는 물리적으로 특유의 느낌이 있어요... 줄 소음이 전혀 없죠. 진짜 쿵 하는 느낌(thump)이 있고 저음이 아주 풍부해요.”"
+    },
+    {
+     "quoteOrParaphrase": "Extra Light 38-98; Medium .043-.108 (판매 정보)."
+    },
+    {
+     "quoteOrParaphrase": "Thomastik-Infeld 플랫와운드를 선호; '63 P-Bass에는 La Bella Jamerson 플랫와운드; DGCF로 튜닝하고 “댐퍼(뮤트)를 달고” 연주; 볼륨은 최대, 톤은 끝까지 내림."
+    }
+   ]
+  }
+ },
+ {
+  "id": "artist-25",
+  "ko": {
+   "mainInstrument": "Music Man StingRay (팀 커머포드 시그니처)",
+   "stringGauge": "Ernie Ball Regular Slinky 베이스 줄, 50-70-85-105 (시그니처 StingRay의 공장 출고 세트, 판매 목록 기준)",
+   "tuning": "Wakrat: 모든 베이스를 C#-G#-C#-F# 또는 D#-G#-C#-F#로 튜닝 (Premier Guitar). 독일의 2차 자료에 따르면 Rage 시절에는 온음 내림 튜닝을 자주 썼고, 때로는 드롭 D를 더하기도 했다고 함 (미확인).",
+   "sources": [
+    {
+     "quoteOrParaphrase": "“Wakrat에서는 모든 베이스가 두 가지 튜닝 중 하나예요: C#–G#–C#–F# 또는 D#–G#–C#–F#”; 2번 베이스는 로즈우드 지판의 StingRay."
+    },
+    {
+     "quoteOrParaphrase": "공장 출고 줄 50-70-85-105, Regular Slinky Bass #2832."
+    }
+   ]
+  }
+ }
 ]

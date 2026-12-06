@@ -64,7 +64,6 @@ function ArtistCard({ a }: { a: ArtistSetup }) {
             <Pressable key={s.title} onPress={() => s.url && Linking.openURL(s.url)} style={{ gap: 2 }}>
               <Text style={[styles.link, { color: p.accent }]}>
                 🔗 {s.title}
-                {s.viaSearch ? ' (검색 발췌로 확인)' : ''}
               </Text>
               {s.quoteOrParaphrase ? (
                 <Text style={[styles.quote, { color: p.muted }]}>{s.quoteOrParaphrase}</Text>
@@ -96,7 +95,7 @@ export default function Artists() {
         <ArtistCard key={a.id} a={a} />
       ))}
       <Text style={[styles.foot, { color: p.muted }]}>
-        출처를 확인하지 못해 뺀 연주자: Jimmy Page, John Frusciante, Cliff Burton, Derek Trucks. 자료끼리 다른 값은 원문에 둘 다 적어 두었습니다.
+        자료마다 값이 다른 경우에는 두 값을 함께 적었어요.
       </Text>
     </ScrollView>
   );

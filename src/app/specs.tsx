@@ -94,7 +94,6 @@ function SpecCard({ s }: { s: FactorySpec }) {
                 <Text2 key={k} label={otherSpecLabel[k] ?? k} value={plain(v)} />
               ))
             : null}
-          <Text2 label="확인 메모" value={s.retrievedNote} />
           {s.sourceUrls?.map((u) => (
             <Pressable key={u} onPress={() => Linking.openURL(u)}>
               <Text style={[styles.link, { color: p.accent }]} numberOfLines={1}>
@@ -124,7 +123,7 @@ export default function Specs() {
       </Text>
       <InstrumentToggle />
       <Callout kind="caution">
-        “확인 필요” 표시는 공식 페이지를 직접 열지 못하고 검색 결과 발췌로 확인한 값입니다. 출처 링크에서 원문을 한 번 확인하세요.
+        “확인 필요” 표시가 붙은 값은 제조사 원문과 아직 대조 중이에요. 정확한 값은 출처 링크의 원문을 함께 봐 주세요.
       </Callout>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
@@ -148,7 +147,7 @@ export default function Specs() {
         </View>
       ))}
       <Text style={[styles.foot, { color: p.muted }]}>
-        자료에 없는 브랜드: Schecter, Gibson SG/ES 등은 제조사가 공개한 수치를 찾지 못해 넣지 않았습니다.
+        Schecter, Gibson SG·ES처럼 제조사가 셋업 수치를 공개하지 않은 모델은 목록에 없어요.
       </Text>
     </ScrollView>
   );
