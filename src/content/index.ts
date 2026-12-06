@@ -7,6 +7,7 @@ import { action, intonation, pickupHeight } from './guides/l2-bridge';
 import { neckRelief } from './guides/l2-neck';
 import { fretEnds, neckShim, nutCheck } from './guides/l3-nut-frets';
 import { floydRestring, tremSprings } from './guides/l3-tremolo';
+import { choosingShop, cracks, electronics, finishChip, fretWork, neckIssues, nutWork, screwHoles } from './guides/l4-shop';
 
 // 레벨 안에서는 셋업 순서대로 나열합니다.
 // 실제 셋업 순서: 점검 → 줄 교체(+청소) → 넥 휨 → 줄 높이 → 픽업 높이 → 인토네이션
@@ -25,6 +26,14 @@ export const guides: Guide[] = [
   nutCheck,
   neckShim,
   fretEnds,
+  choosingShop,
+  fretWork,
+  nutWork,
+  neckIssues,
+  cracks,
+  screwHoles,
+  electronics,
+  finishChip,
 ];
 
 export function getGuide(id: string): Guide | undefined {
@@ -35,7 +44,7 @@ export const levels: { level: Level; title: string; desc: string }[] = [
   { level: 1, title: '레벨 1 · 처음이어도 OK', desc: '공구 몇 개면 실수해도 되돌릴 수 있는 작업' },
   { level: 2, title: '레벨 2 · 조심해서', desc: '셋업의 핵심. 조금씩 돌리고 자주 확인하기' },
   { level: 3, title: '레벨 3 · 숙련 필요', desc: '되돌리기 어려운 작업이 섞여 있어요. 순서와 주의를 꼭 읽고' },
-  { level: 4, title: '레벨 4 · 알아만 두기', desc: '수리점에 맡기는 작업. 증상과 영상으로 이해하기 (준비 중)' },
+  { level: 4, title: '레벨 4 · 알아만 두기', desc: '수리점에 맡기는 작업. 증상을 확인하고, 무엇을 하는지 알고 맡기기' },
 ];
 
 export const instrumentLabel: Record<Instrument, string> = {
@@ -50,7 +59,8 @@ export function allTools() {
   for (const g of guides) {
     for (const [list, map] of [
       [g.tools.essential, essential],
-      [g.tools.upgrade ?? [], upgrade],
+      // 레벨 4의 업그레이드 목록은 수리점 공구라 공구 모음에서 뺍니다
+      [g.level === 4 ? [] : (g.tools.upgrade ?? []), upgrade],
     ] as const) {
       for (const t of list) {
         const cur = map.get(t.name) ?? { note: t.note, guides: [] };

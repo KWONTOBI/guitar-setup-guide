@@ -88,8 +88,8 @@ export const nutCheck: Guide = {
     '여러 줄이 동시에 너무 낮을 때 (너트 교체 대상)',
   ],
   videos: [
-    { youtubeId: 'IKbMbDNfr8E', title: "Dan Erlewine's quick fix for fret buzz caused by the nut", note: '베이킹소다·순간접착제로 낮은 홈 메우기' },
-    { youtubeId: 'fruFJxmWe5I', title: 'Nut slotting tips', note: '수리점에서는 너트 홈을 이렇게 팝니다 (참고용)' },
+    { youtubeId: 'IKbMbDNfr8E', title: 'How to Raise a Nut Slot with Powder', note: '베이킹소다·순간접착제로 낮은 홈 메우기' },
+    { youtubeId: 'fruFJxmWe5I', title: 'Three Tips for Filing a Guitar Nut', note: '수리점에서는 너트 홈을 이렇게 팝니다 (참고용)' },
   ],
   sources: [SRC.commonIssues, SRC.benchGuide],
 };
@@ -169,7 +169,7 @@ export const fretEnds: Guide = {
     '튀어나온 곳이 많고 깊어 거의 모든 프렛을 다듬어야 할 때',
     '바인딩이 있는 넥에서 프렛 끝과 바인딩 사이가 벌어질 때',
   ],
-  videos: [{ youtubeId: 'V3lFy_dH7EU', title: 'Mastering Smooth Fret Ends', note: '프렛 끝을 둥글게 다듬는 손동작' }],
+  videos: [{ youtubeId: 'V3lFy_dH7EU', title: 'How to Fix Sharp Fret Ends', note: '프렛 끝을 둥글게 다듬는 손동작' }],
   sources: [SRC.commonIssues, SRC.solidBodyCare],
 };
 

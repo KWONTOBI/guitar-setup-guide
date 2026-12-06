@@ -23,6 +23,7 @@ export default function GuideOverview() {
   const choices = choicesFor(guide, instrument);
   const ready = choices.every((c) => sel[c.id]);
   const level = levels.find((l) => l.level === guide.level);
+  const shop = guide.level === 4;
 
   return (
     <>
@@ -35,7 +36,7 @@ export default function GuideOverview() {
 
         {guide.when?.length ? (
           <>
-            <H2>이럴 때 하세요</H2>
+            <H2>{shop ? '이런 증상이라면' : '이럴 때 하세요'}</H2>
             <Card>
               {guide.when.map((w) => (
                 <Text key={w} style={[styles.item, { color: p.text }]}>
@@ -46,7 +47,7 @@ export default function GuideOverview() {
           </>
         ) : null}
 
-        <H2>필수 공구</H2>
+        <H2>{shop ? '직접 확인할 때 필요한 것' : '필수 공구'}</H2>
         <Card>
           {guide.tools.essential.map((t) => (
             <View key={t.name} style={styles.toolRow}>
@@ -58,7 +59,7 @@ export default function GuideOverview() {
 
         {guide.tools.upgrade?.length ? (
           <>
-            <H2>있으면 더 편하고 정확해요</H2>
+            <H2>{shop ? '수리점에서 쓰는 공구' : '있으면 더 편하고 정확해요'}</H2>
             <Card>
               {guide.tools.upgrade.map((t) => (
                 <View key={t.name} style={styles.toolRow}>
@@ -70,7 +71,7 @@ export default function GuideOverview() {
           </>
         ) : null}
 
-        <H2>시작 전에 꼭 읽기</H2>
+        <H2>{shop ? '먼저 알아 두기' : '시작 전에 꼭 읽기'}</H2>
         {guide.beforeYouStart.map((w) => (
           <Callout key={w} kind="caution">
             {w}
@@ -79,7 +80,7 @@ export default function GuideOverview() {
 
         {guide.whenToStop?.length ? (
           <>
-            <H2>이럴 땐 멈추고 수리점에 맡기세요</H2>
+            <H2>{shop ? '이럴 땐 바로 맡기세요' : '이럴 땐 멈추고 수리점에 맡기세요'}</H2>
             <Card>
               {guide.whenToStop.map((s) => (
                 <Text key={s} style={[styles.item, { color: p.text }]}>
@@ -133,7 +134,7 @@ export default function GuideOverview() {
           }
           style={[styles.start, { backgroundColor: p.accent, opacity: ready ? 1 : 0.4 }]}>
           <Text style={[styles.startText, { color: p.accentText }]}>
-            {ready ? '시작하기' : '위에서 종류를 골라 주세요'}
+            {ready ? (shop ? '단계별로 보기' : '시작하기') : '위에서 종류를 골라 주세요'}
           </Text>
         </Pressable>
 

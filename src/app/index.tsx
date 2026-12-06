@@ -51,7 +51,7 @@ export default function Home() {
                 <Text style={[styles.title, { color: p.text }]}>{g.title}</Text>
                 <Text style={[styles.summary, { color: p.muted }]}>{g.summary}</Text>
                 <Text style={[styles.meta, { color: p.muted }]}>
-                  약 {g.minutes}분 · 필수 공구 {g.tools.essential.length}개
+                  약 {g.minutes}분{g.level === 4 ? '' : ` · 필수 공구 ${g.tools.essential.length}개`}
                   {g.videos?.length ? ` · 영상 ${g.videos.length}` : ''}
                 </Text>
               </Pressable>

@@ -520,6 +520,28 @@ function FloydParts({ k }: { k: Ink }) {
   );
 }
 
+/** 프렛 로커: 프렛 3개에 걸쳐 흔들리는지 */
+function FretRocker({ k }: { k: Ink }) {
+  const xs = [60, 120, 180, 240];
+  return (
+    <G>
+      <Rect x={20} y={110} width={280} height={30} fill={k.wood} />
+      {xs.map((x, i) => (
+        <Rect key={x} x={x - 4} y={i === 2 ? 96 : 100} width={8} height={i === 2 ? 14 : 10} rx={3} fill={i === 2 ? k.bad : k.metal} />
+      ))}
+      <G transform="rotate(-4 180 90)">
+        <Rect x={110} y={86} width={140} height={8} rx={2} fill={k.line} opacity={0.85} />
+      </G>
+      <Arrow x1={118} y1={70} x2={118} y2={84} color={k.accent} />
+      <Arrow x1={244} y1={64} x2={244} y2={78} color={k.accent} />
+      <Label x={180} y={40} color={k.accent} bold>양 끝을 번갈아 눌러 “딸깍” 흔들리면</Label>
+      <Label x={180} y={56} color={k.accent} size={10}>가운데 프렛이 높은 것</Label>
+      <Label x={180} y={160} color={k.bad} size={10} bold>높은 프렛</Label>
+      <Label x={160} y={176} color={k.text} size={10}>프렛 3개씩 옮겨 가며 넥 전체를 확인</Label>
+    </G>
+  );
+}
+
 /* ---------- 레지스트리 ---------- */
 
 const registry = {
@@ -544,6 +566,7 @@ const registry = {
   'fret-end': { C: FretEnd, caption: '튀어나온 프렛 끝 다듬기' },
   'neck-shim': { C: NeckShim, caption: '볼트온 넥 심(shim)' },
   'floyd-parts': { C: FloydParts, caption: '플로이드로즈의 두 잠금 장치' },
+  'fret-rocker': { C: FretRocker, caption: '프렛 로커로 높은 프렛 찾기' },
 } satisfies Record<string, { C: (p: { k: Ink }) => ReactNode; caption: string }>;
 
 export type IllustrationKey = keyof typeof registry;
