@@ -104,60 +104,94 @@ const pots: Article = {
   id: 'potentiometers',
   icon: '🎛️',
   title: '포텐쇼미터 (볼륨·톤 노브)',
-  summary: '볼륨과 톤 노브 아래에 달린 부품이 포텐쇼미터(줄여서 포트)예요. 안에서 무슨 일이 일어나는지 알면 노브가 지직거리거나 소리가 답답할 때 원인을 짐작할 수 있어요.',
+  summary: '볼륨과 톤 노브 아래에 달린 부품이 포텐쇼미터(줄여서 포트)예요. 겉모양은 비슷해도 속 구조에 따라 하는 일이 달라요. 왜 이런 모양들이 생겼는지 알면 노브가 지직거리거나 소리가 답답할 때 원인을 짐작할 수 있어요.',
   sections: [
     {
-      heading: '구조',
+      heading: '기본 구조',
       image: 'pot-structure',
       paragraphs: [
-        '안에는 말굽 모양의 저항 트랙과 그 위를 미끄러지는 와이퍼가 있어요. 단자는 세 개인데, 양쪽 끝 단자는 트랙의 양 끝에, 가운데 단자는 와이퍼에 연결돼요.',
-        '볼륨으로 쓸 때는 보통 끝 단자 하나에 픽업 신호, 가운데 단자는 잭(출력)으로, 나머지 끝 단자는 접지에 연결해요. 노브를 돌리면 와이퍼가 움직이면서 신호 중 얼마를 접지로 흘려 보낼지가 바뀝니다.',
-        '노브를 돌릴 때 "지직" 소리가 나는 건 대부분 트랙과 와이퍼 사이의 먼지나 산화 때문이에요. 접점 부활제로 해결되는 경우가 많아요.',
+        '안에는 한 바퀴가 조금 안 되는 말굽 모양의 저항 트랙과, 그 위를 미끄러지는 와이퍼가 있어요. 단자는 세 개로, 양쪽 끝 단자는 트랙의 양 끝에, 가운데 단자는 와이퍼에 연결돼요.',
+        '볼륨으로 쓸 때는 끝 단자 하나에 픽업 신호, 가운데 단자는 잭(출력)으로, 나머지 끝 단자는 접지에 연결해요. 노브를 돌리면 와이퍼가 움직이면서 신호 중 얼마를 접지로 흘려 보낼지가 바뀝니다.',
       ],
     },
     {
-      heading: '커브 (A형과 B형)',
+      heading: '트랙 재질과 "지직" 소리',
       items: [
-        { term: '오디오(로그) 커브', desc: '귀에 자연스럽게 소리가 서서히 줄어들어요. 볼륨 노브에 주로 씁니다.' },
-        { term: '리니어 커브', desc: '저항이 일정하게 변하지만, 귀로는 처음 조금만 돌려도 소리가 확 줄고 나머지 구간은 변화가 적게 느껴져요. 스위치처럼 느껴질 수 있어요.' },
+        { term: '카본', desc: '기타용 포트 대부분이 이 재질이에요. 싸고 소리가 좋지만, 쓸수록 닳고 먼지와 산화로 잡음이 생겨요.' },
+        { term: '컨덕티브 플라스틱', desc: '돌리는 느낌이 가장 매끄럽고 수명이 길며 잡음이 적어요. 값이 비싸요.' },
+        { term: '서멧', desc: '세라믹과 금속을 섞은 재질. 안정적이라 작은 조정용 부품에 많이 써요.' },
       ],
-      caution: '포트에 찍힌 A·B 표기는 나라마다 뜻이 달라요. 미국·아시아 부품은 보통 A = 오디오, B = 리니어지만, 유럽 부품은 반대인 경우가 있어요. 살 때 "audio/log", "linear" 표기를 확인하세요.',
+      paragraphs: [
+        '노브를 돌릴 때 나는 "지직" 소리는 와이퍼와 트랙 사이의 먼지나 산화 때문이에요. 먼저 노브를 빠르게 여러 번 돌려 보고, 잡음이 줄면 케이스 구멍으로 접점 부활제를 한 번만 뿌려요. 그래도 계속 긁히거나 딸깍거리면 트랙이 닳은 것이니 교체하세요.',
+      ],
+      caution: '접점 부활제는 도장 면에 묻지 않게 주변을 천으로 가리고 뿌리세요. WD-40 같은 일반 윤활제는 끈적한 막을 남기니 쓰지 마세요.',
     },
     {
-      heading: '저항값 (250k, 500k, 1M)',
+      heading: '커브: 돌리는 양과 소리의 관계',
+      items: [
+        { term: '오디오(로그) 커브 · A', desc: '귀는 소리 크기를 비율로 느껴서, 저항이 고르게 변하면 처음에만 확 줄어드는 것처럼 들려요. 오디오 커브는 이걸 보정해 서서히 줄어들게 만든 거예요. 볼륨에 주로 씁니다.' },
+        { term: '리니어 커브 · B', desc: '돌린 만큼 저항이 고르게 변해요. 볼륨에 쓰면 스위치처럼 느껴질 수 있어 주로 톤이나 블렌드에 써요.' },
+        { term: '리버스 오디오 · C', desc: 'A 커브를 거꾸로 뒤집은 것. 밸런스 조절이나 왼손잡이 기타에 쓰기도 해요.' },
+      ],
       paragraphs: [
-        '저항값이 클수록 고음이 접지로 덜 새어 나가 소리가 밝아요. 그래서 원래 밝은 싱글코일에는 250k, 어두운 편인 험버커에는 500k를 많이 씁니다. 재즈마스터처럼 1M을 쓰는 기타도 있고, 액티브 픽업은 25k를 써요.',
-        '이 조합은 초창기 펜더(250k)와 깁슨(500k)의 관행에서 굳어진 것이에요. 섞어 써도 고장 나지 않으니 취향대로 고르면 됩니다.',
+        '오디오 커브는 "가운데에서 전체 저항의 몇 %"로 표시해요. 흔한 10% 커브는 아래쪽에서 소리가 급하게 떨어지는 느낌이 있어서, 기타에는 더 완만한 커브를 좋아하는 사람도 많아요. 값싼 오디오 포트는 진짜 로그 곡선 대신 저항이 다른 두 직선 구간을 이어 붙여 흉내 내기도 해요.',
+      ],
+      caution: '포트에 찍힌 A·B 표기는 나라마다 뜻이 달라요. 미국·아시아 부품은 보통 A = 오디오, B = 리니어지만 유럽 부품은 반대인 경우가 있어요. 살 때 "audio/log", "linear" 표기를 확인하세요.',
+    },
+    {
+      heading: '저항값 (250k, 500k, 1M, 25k)',
+      paragraphs: [
+        '포트도 픽업에 걸리는 짐(부하)이에요. 저항값이 클수록 고음이 접지로 덜 새어 나가 소리가 밝고, 픽업 특유의 고음 봉우리(공진 피크)도 더 뚜렷하게 남아요. 그래서 원래 밝은 싱글코일에는 250k, 어두운 편인 험버커에는 500k를 많이 쓰고, 재즈마스터처럼 1M을 쓰는 기타도 있어요. 액티브 픽업은 25k를 씁니다.',
+        '이 조합은 초창기 펜더(250k)와 깁슨(500k)의 관행에서 굳어진 것이라, 섞어 써도 고장 나지 않아요. 싱글코일 기타가 너무 쨍하면 250k, 험버커 기타가 답답하면 500k 이상을 시험해 보는 식으로 취향대로 고르면 돼요.',
       ],
     },
     {
       heading: '톤 노브와 콘덴서',
       paragraphs: [
-        '톤 노브는 포트에 콘덴서(캐패시터)를 함께 달아서 고음만 골라 접지로 흘려 보내는 장치예요. 콘덴서 용량이 클수록 톤을 내렸을 때 더 어둡고 먹먹해집니다.',
-        '0.022µF와 0.047µF를 가장 흔히 써요. 콘덴서의 종류(오일 페이퍼, 필름 등)보다 용량이 소리에 훨씬 큰 영향을 줍니다.',
+        '톤 노브는 포트에 콘덴서를 이어서 고음만 골라 접지로 흘려 보내는 장치예요. 콘덴서 용량이 클수록 톤을 내렸을 때 더 어둡고 먹먹해집니다. 0.022µF와 0.047µF가 가장 흔하고, 더 작은 값을 쓰면 톤을 끝까지 내려도 덜 먹먹해요.',
+        '콘덴서는 종류(오일 페이퍼, 필름 등)보다 용량이 소리를 훨씬 크게 바꿔요. 패시브 기타 회로에서는 콘덴서의 내압 표기도 상관없어요.',
       ],
     },
     {
-      heading: '알아두면 좋은 종류',
+      heading: '여러 가지 포트와 그렇게 생긴 이유',
+      image: 'pot-types',
       items: [
-        { term: '스플릿 샤프트 / 솔리드 샤프트', desc: '축에 홈이 파여 노브를 끼우기만 하는 것과, 매끈한 축에 노브 옆 나사로 고정하는 것. 소리 차이는 없고 노브와 맞는지만 보면 돼요. 축 굵기도 인치 규격과 6mm 규격이 있어요.' },
-        { term: '풀사이즈 / 미니', desc: '풀사이즈는 지름 24mm 정도. 미니는 더 작아 좁은 공간에 들어가요. 전기적으로는 같아요.' },
-        { term: '긴 축 / 짧은 축', desc: '두꺼운 탑에 박는 레스폴 계열은 긴 축, 픽가드에 다는 스트랫·텔레는 짧은 축을 써요.' },
-        { term: '푸시풀 포트', desc: '노브를 당기면 안쪽 스위치가 바뀌는 포트. 구멍을 새로 뚫지 않고 코일 스플릿 같은 기능을 추가할 때 써요.' },
-        { term: '노로드 포트', desc: '10에서 딸깍 걸리면 회로에서 완전히 빠지는 톤 포트. 10에서 조금 더 밝고 커져요.' },
-        { term: '트레블 블리드', desc: '볼륨 포트의 입력과 출력 단자 사이에 다는 작은 콘덴서(필요하면 저항도 함께). 볼륨을 줄여도 고음이 덜 죽어요.' },
+        { term: '듀얼 갱 (2단)', desc: '트랙 두 개를 한 축에 쌓아 같이 돌아가게 한 것. 노브 하나로 두 회로를 동시에 조절해야 할 때 써요. 블렌드 포트가 대표적이에요.' },
+        { term: '동심 포트 (겹노브)', desc: '안쪽 축과 바깥쪽 대롱 축이 따로 돌아가며 각자 아래층·위층 트랙을 움직여요. 노브 하나 자리에 볼륨과 톤 두 개를 넣으려고 생겼어요. 1960년 초기 재즈 베이스가 픽업마다 겹노브 하나씩(볼륨+톤)을 썼어요.' },
+        { term: '푸시풀 포트', desc: '포트 아래에 작은 스위치(DPDT)가 붙어 있어 노브를 당기면 회로가 바뀌어요. 바디에 구멍을 새로 뚫지 않고 코일 스플릿, 직렬·병렬 전환 같은 기능을 넣으려고 생겼어요.' },
+        { term: '푸시푸시 포트', desc: '노브를 눌렀다 떼면 딸깍 걸리고, 다시 누르면 풀려요. 하는 일은 푸시풀과 같지만 당기기 어려운 낮은 노브에서 편하고, 전용 노브가 필요해요.' },
+        { term: '노로드 포트', desc: '10에서 딸깍 걸리면 트랙 한쪽이 완전히 끊겨 톤 회로가 픽업에 아무 짐도 주지 않아요. 톤을 끝까지 올렸을 때 조금 더 밝고 커져요.' },
+        { term: '센터 디텐트 포트', desc: '가운데에서 딸깍 걸리는 포트. 블렌드·밸런스처럼 "가운데가 기준"인 곳에 써요.' },
+        { term: '미니 포트', desc: '지름 16~17mm 정도로 작아요. 전기적으로는 같고, 공간이 좁은 기타에 들어가요.' },
+        { term: '축 모양과 길이', desc: '홈 파인 스플릿 축은 끼우는 노브, 매끈한 솔리드 축은 나사 고정 노브. 두꺼운 탑에 박는 레스폴 계열은 긴 축, 픽가드에 다는 스트랫·텔레는 짧은 축이에요. 소리 차이는 없어요.' },
       ],
+    },
+    {
+      heading: '블렌드 포트와 밸런스 포트',
+      image: 'pot-blend',
+      paragraphs: [
+        '블렌드 포트는 픽업 두 개를 노브 하나로 섞으려고 만든 듀얼 갱 포트예요. 두 트랙이 각각 반쪽만 저항이고 나머지 반쪽은 저항이 없어서, 가운데(딸깍)에서는 두 픽업 모두 최대이고 한쪽으로 돌릴수록 반대쪽 픽업만 줄어들어요. 이런 트랙을 M·N 커브라고 불러요.',
+        '재즈 베이스 등에서 쓰는 밸런스 포트는 비슷해 보이지만 두 볼륨 트랙을 서로 반대로 움직이는 방식이라, 가운데에서 두 픽업이 최대보다 약간 작게 나오기도 해요.',
+      ],
+    },
+    {
+      heading: '트레블 블리드',
+      paragraphs: ['볼륨을 줄이면 고음이 먼저 죽어 답답해지는데, 볼륨 포트의 입력과 출력 단자 사이에 작은 콘덴서(필요하면 저항도 함께)를 달면 줄여도 고음이 남아요. 케이블이 길거나 볼륨을 자주 줄여 쓰는 사람에게 좋아요.'],
       tip: '포트를 교체할 때는 저항값, 커브, 축 종류, 축 길이 네 가지를 원래 부품과 맞추면 실패가 없어요.',
     },
   ],
   sources: [
-    W('How to Find the Right Pots for Your Guitars — Seymour Duncan', 'https://www.seymourduncan.com/blog/latest-updates/how-to-find-the-right-pots-for-your-guitars'),
-    W('250k vs 500k Pots: Going Deeper — Seymour Duncan', 'https://www.seymourduncan.com/blog/the-tone-garage/250k-pots-versus-500k-pots-going-deeper-into-the-subject'),
-    W('Should I use 250K or 500K controls? — DiMarzio', 'https://www.dimarzio.com/node/1752'),
     W('Potentiometer — Wikipedia', 'https://en.wikipedia.org/wiki/Potentiometer'),
+    W('Guitar wiring — Wikipedia', 'https://en.wikipedia.org/wiki/Guitar_wiring'),
+    W('Taper Tricks — Premier Guitar', 'https://www.premierguitar.com/taper-tricks'),
+    W('The Log and Short of Tapers — Premier Guitar', 'https://www.premierguitar.com/the-log-and-short-of-tapers'),
+    W('What Can I Do About Scratchy Pots? — Seymour Duncan', 'https://www.seymourduncan.com/blog/latest-updates/what-can-i-do-about-scratchy-pots'),
+    W('How to Find the Right Pots for Your Guitars — Seymour Duncan', 'https://www.seymourduncan.com/blog/latest-updates/how-to-find-the-right-pots-for-your-guitars'),
+    W('Should I use 250K or 500K controls? — DiMarzio', 'https://www.dimarzio.com/node/1752'),
     W('Auditioning Tone Capacitors — Premier Guitar', 'https://www.premierguitar.com/diy/mod-garage/guitar-capacitor-values'),
     W('3 Popular Treble Bleed Mods — Seymour Duncan', 'https://www.seymourduncan.com/blog/latest-updates/3-popular-treble-bleed-mods-what-you-need-to-know'),
-    W('The Fender Delta Tone System, Part 1 — Premier Guitar', 'https://www.premierguitar.com/gear/the-fender-delta-tone-system-part-1'),
+    W('PDB18 datasheet — Bourns', 'https://www.bourns.com/docs/Product-Datasheets/PDB18.pdf'),
+    W('Fender Jazz Bass — Wikipedia', 'https://en.wikipedia.org/wiki/Fender_Jazz_Bass'),
   ],
 };
 
@@ -165,44 +199,57 @@ const selectors: Article = {
   id: 'selectors',
   icon: '🔀',
   title: '픽업 셀렉터',
-  summary: '셀렉터는 어느 픽업의 신호를 잭으로 보낼지 고르는 스위치예요. 모양은 달라도 하는 일은 같습니다. 위치마다 어떤 픽업이 켜지는지 알면 원하는 소리를 빨리 찾을 수 있어요.',
+  summary: '셀렉터는 어느 픽업의 신호를 잭으로 보낼지 고르는 스위치예요. 블레이드와 토글은 생김새만큼 속 구조도 달라요. 구조를 알면 왜 어떤 조합은 되고 어떤 조합은 안 되는지 이해할 수 있어요.',
   sections: [
     {
-      heading: '3단 토글 (레스폴 타입)',
+      heading: '토글 스위치 (레스폴 타입 3단)',
+      image: 'toggle-switch',
       paragraphs: [
-        '위로 올리면 넥 픽업, 가운데면 두 픽업 함께, 아래로 내리면 브릿지 픽업이에요. 픽업이 두 개인 기타에 많이 씁니다.',
-        '스위치가 접촉 불량이면 특정 위치에서 소리가 끊기거나 지직거려요. 접점 부활제로 좋아지는 경우가 많아요.',
+        '위로 올리면 넥, 가운데면 두 픽업 함께, 아래로 내리면 브릿지예요. 속은 픽업마다 하나씩, 켜고 끄는 스위치 두 개가 나란히 붙어 있는 구조예요. 판 스프링 접점이 가운데 접점에 닿아 있다가, 레버를 한쪽으로 젖히면 반대쪽 판을 밀어 떼어내요. 가운데에서는 둘 다 닿아 있어서 두 픽업이 병렬로 함께 나와요.',
+        '접점이 드러나 있는 구조라 먼지가 끼면 특정 위치에서 소리가 끊기거나 지직거려요. 판 스프링의 탄력이 약해져도 그래요.',
       ],
     },
     {
       heading: '블레이드 스위치 (스트랫·텔레 타입)',
-      image: 'switch-5way',
+      image: 'blade-switch',
       paragraphs: [
-        '레버를 앞뒤로 움직이는 납작한 스위치예요. 텔레는 3단, 스트랫은 5단을 써요. 5단 스위치는 1977년에 표준이 되었고, 그 전에는 3단 스위치를 중간에 걸쳐 두 픽업 소리를 내곤 했어요.',
-        '스트랫 5단: 1번 브릿지, 2번 브릿지+미들, 3번 미들, 4번 미들+넥, 5번 넥. 기본 배선에서는 첫째 톤 노브가 넥, 둘째가 미들을 맡고 브릿지 픽업에는 톤이 걸리지 않아요.',
+        '레버를 앞뒤로 움직이면 안쪽의 접점 막대가 한 줄로 늘어선 접점들 위를 미끄러져요. 스트랫용 5단은 같은 구조가 두 층(A, B)으로 되어 있고, 층마다 픽업 접점 세 개와 공통 출력 하나, 모두 네 개의 단자가 있어요.',
+        '접점 막대는 이웃한 두 접점에 동시에 닿을 만큼 넓어요. 그래서 2·4번에서는 두 픽업이 함께 연결돼요. 원래 스트랫은 3단이었는데, 연주자들이 레버를 중간에 걸쳐 두 픽업 소리를 내다가 성냥개비를 끼워 고정하기까지 했어요. 펜더는 1977년에 중간 위치에도 딸깍 걸리는 5단을 표준으로 만들었어요.',
+      ],
+    },
+    {
+      heading: '블레이드와 토글, 무엇이 다를까',
+      items: [
+        { term: '움직임', desc: '블레이드는 앞뒤로 미끄러지고, 토글은 레버를 젖혀요. 블레이드는 위치를 더 많이 만들 수 있고, 토글은 연주 중 빠르게 넥↔브릿지를 오가기 좋아요.' },
+        { term: '구조', desc: '블레이드는 미끄러지는 접점 막대가 순서대로 접점을 지나가요. 그래서 "이웃한" 픽업끼리만 함께 켤 수 있어요. 토글은 픽업마다 따로 켜고 끄는 스위치라 두 픽업 기타에 딱 맞아요.' },
+        { term: '안 되는 조합', desc: '일반 5단 블레이드는 넥+브릿지, 세 픽업 모두를 만들 수 없어요. 접점이 순서대로 늘어서 있어서 떨어진 둘을 동시에 잡을 수 없기 때문이에요.' },
       ],
     },
     {
       heading: '2·4번이 조용한 이유',
+      image: 'switch-5way',
       paragraphs: [
-        '많은 스트랫은 미들 픽업만 코일을 반대로 감고 자석 방향도 뒤집어 둡니다(RWRP). 이 픽업이 다른 픽업과 함께 켜지면 줄 소리는 그대로 더해지고 잡음은 서로 지워져요.',
-        '싱글코일 하나만 켜진 1·3·5번에서는 잡음이 그대로 남아요. 형광등이나 모니터 앞에서 "지~" 소리가 커지는 건 고장이 아니라 싱글코일의 성질이에요.',
+        '요즘 스트랫은 미들 픽업만 코일을 반대로 감고 자석 방향도 뒤집어 두는 경우가 많아요. 이 픽업이 다른 픽업과 함께 켜지면 줄 소리는 더해지고 잡음은 지워져요. 2·4번의 독특한 "꽥" 하는 소리는 줄의 서로 다른 지점을 읽는 두 픽업이 섞여서 나요.',
       ],
     },
     {
-      heading: '그 밖의 스위치',
+      heading: '더 많은 조합을 원할 때',
       items: [
-        { term: '슈퍼 스위치', desc: '겉은 5단 블레이드와 같지만 위치마다 접점이 따로 있어 넥+브릿지처럼 원하는 조합을 만들 수 있어요. 보통 4극짜리를 말해요.' },
-        { term: '로터리 스위치', desc: '노브를 돌려 딸깍딸깍 위치를 고르는 방식.' },
-        { term: '미니 토글', desc: '작은 똑딱이 스위치. 픽업 선택보다는 코일 스플릿이나 위상 전환 같은 보조 기능에 주로 써요.' },
-        { term: '슬라이드 스위치', desc: '머스탱처럼 픽업마다 켜고 끄는 미끄럼 스위치.' },
+        { term: '슈퍼 스위치', desc: '겉은 5단 블레이드와 같지만 층이 4개이고, 층마다 다섯 위치 각각에 따로 접점이 있어요(4극 5단). 위치마다 원하는 대로 배선할 수 있어서, 코일 스플릿·직렬·병렬·역위상을 위치별로 정할 수 있어요. 미니 토글이나 푸시풀을 여러 개 다는 대신 스위치 하나로 해결하려고 생겼어요. 덩치가 커서 공간이 더 필요해요.' },
+        { term: '메가 스위치', desc: '독일 샬러가 1981년부터 만든 기판식 스위치. 일반 스위치로는 불가능한 코일 조합, 예를 들어 험버커-싱글-험버커 배치에서 특정 위치만 험버커를 쪼개 쓰는 배선을 위해 여러 종류가 나와 있어요.' },
+        { term: '로터리 스위치', desc: '노브를 돌려 위치를 고르는 방식. 험버커 두 개로 "넥 / 바깥 코일 병렬 / 바깥 코일 직렬 / 안쪽 코일 병렬 / 브릿지"처럼 블레이드로는 못 만드는 다섯 소리를 낼 수 있어요. 깊이가 꽤 필요해요.' },
+        { term: '7가지 소리 개조', desc: '스트랫에 푸시풀이나 작은 스위치를 하나 더 달아 넥 픽업을 따로 켤 수 있게 하면 넥+브릿지, 세 픽업 모두까지 7가지가 돼요.' },
+        { term: '미니 토글', desc: '작은 똑딱이 스위치. 코일 스플릿이나 위상 전환 같은 보조 기능에 주로 써요.' },
       ],
     },
     {
-      heading: '코일 스플릿과 코일 탭은 달라요',
+      heading: '배선에 따라 달라지는 소리',
       items: [
-        { term: '코일 스플릿', desc: '험버커의 코일 두 개 중 하나를 꺼서 싱글코일처럼 쓰는 것. 소리가 가벼워지고, 잡음을 지우는 효과도 사라져요.' },
-        { term: '코일 탭', desc: '코일 하나를 감다가 중간에서 선을 하나 더 빼 두고, 그 지점까지만 쓰는 것. 출력이 낮고 밝아져요.' },
+        { term: '직렬', desc: '두 코일을 이어 붙인 것. 두툼하고 출력이 커요. 험버커의 기본 연결이에요.' },
+        { term: '병렬', desc: '두 코일을 나란히 연결. 더 밝고 출력이 작지만 험버커라면 잡음은 여전히 지워져요.' },
+        { term: '코일 스플릿', desc: '험버커의 코일 하나만 쓰기. 밝고 가벼워지지만 잡음을 지우는 효과는 사라져요.' },
+        { term: '코일 탭', desc: '코일을 감다가 중간에서 선을 하나 더 빼 두고, 그 지점까지만 쓰기. 같은 코일에서 출력이 낮은 소리를 얻어요. 스플릿과 다른 거예요.' },
+        { term: '역위상', desc: '두 픽업 중 하나의 연결을 뒤집은 것. 얇고 콧소리 같은 독특한 소리가 나요.' },
       ],
       tip: '스위치를 바꾸기 전에 어느 위치에서 문제가 생기는지 먼저 적어 두세요. 한 위치에서만 소리가 안 나면 스위치, 모든 위치에서 안 나면 잭이나 볼륨 쪽일 가능성이 커요.',
     },
@@ -211,9 +258,15 @@ const selectors: Article = {
     W('Introduction to 3-Way Toggle Switches — Seymour Duncan', 'https://www.seymourduncan.com/blog/latest-updates/introduction-to-3-way-toggle-switches'),
     W('5 Way Strat Switch Explained, Part 1 — Seymour Duncan', 'https://www.seymourduncan.com/blog/latest-updates/5-way-strat-switch-explained-part-1'),
     W('5 Way Strat Switch Explained, Part 2 — Seymour Duncan', 'https://www.seymourduncan.com/blog/latest-updates/5-way-strat-switch-explained-part-2-standard-strat-wiring'),
+    W('The Anatomy of the Stratocaster 5-Way Switch — Premier Guitar', 'https://www.premierguitar.com/gear/the-anatomy-of-the-stratocaster-5-way-switch'),
+    W('Introducing Fender’s 5-Way Super Switch — Premier Guitar', 'https://www.premierguitar.com/gear/introducing-fenders-5-way-super-switch'),
+    W('The ABCs of Guitar Switches — Premier Guitar', 'https://www.premierguitar.com/gear/the-abcs-of-guitar-switches'),
+    W('Megaswitches — Schaller', 'https://schaller.info/en/megaswitches'),
+    W('A PRS-Style Pickup Selector — Premier Guitar', 'https://www.premierguitar.com/diy/mod-garage/mod-garage-a-prs-style-pickup-selector-for-dual-humbucker-guitars'),
+    W('Stratocaster with Individual On/Off Switches — Premier Guitar', 'https://www.premierguitar.com/gear/stratocaster-with-individual-on-off-switches'),
+    W('Fender Stratocaster — Wikipedia', 'https://en.wikipedia.org/wiki/Fender_Stratocaster'),
+    W('Guitar wiring — Wikipedia', 'https://en.wikipedia.org/wiki/Guitar_wiring'),
     W('RWRP — Premier Guitar', 'https://www.premierguitar.com/rwrp'),
-    W('Introducing the Super Switch — Seymour Duncan', 'https://www.seymourduncan.com/blog/latest-updates/guitar-wiring-explored-introducing-the-super-switch-part-1'),
-    W('What Is Coil Tapping? — Seymour Duncan', 'https://www.seymourduncan.com/blog/tips-and-tricks/what-is-coil-tapping'),
   ],
 };
 
@@ -221,31 +274,77 @@ const pickups: Article = {
   id: 'pickups',
   icon: '🧲',
   title: '픽업',
-  summary: '픽업은 자석과 코일로 줄의 떨림을 전기 신호로 바꾸는 부품이에요. 마이크와 달리 공기 소리가 아니라 쇠줄의 움직임을 읽습니다.',
+  summary: '픽업은 자석과 코일로 쇠줄의 떨림을 전기 신호로 바꾸는 부품이에요. 마이크처럼 공기 소리를 듣는 게 아니라 줄의 움직임을 읽어요. 스펙 표에 적힌 숫자들이 무엇을 뜻하고 귀에는 어떻게 들리는지까지 정리했어요.',
   sections: [
     {
-      heading: '원리와 구조',
-      image: 'pickup-structure',
+      heading: '원리',
       paragraphs: [
-        '자석 위에서 쇠줄이 떨리면 자기장이 흔들리고, 그 주변을 감은 가는 구리선(코일)에 전기가 흘러요. 코일은 보통 수천 바퀴 감겨 있어요.',
-        '많이 감을수록 출력은 커지지만 고음이 줄어 소리가 두툼해져요.',
+        '자석이 쇠줄을 자석으로 만들고, 그 줄이 떨리면 주변 자기장이 흔들려요. 자석 둘레에 감긴 가는 구리선(코일)은 이 흔들림을 전기 신호로 바꿔요. 코일은 보통 수천 바퀴 감겨 있어요.',
       ],
     },
     {
-      heading: '패시브 픽업 종류',
+      heading: '싱글코일의 생김새',
+      image: 'pickup-single-views',
+      paragraphs: [
+        '펜더 계열 싱글코일은 줄마다 하나씩 있는 알니코 자석 막대가 그대로 폴피스예요. 위·아래 판 사이에 막대를 꽂고, 그 둘레에 코일을 감아요. 폭이 좁아서 줄의 아주 짧은 구간만 읽기 때문에 밝고 또렷한 소리가 나요.',
+      ],
+    },
+    {
+      heading: '싱글코일이 "지~" 하는 이유',
+      paragraphs: [
+        '코일은 줄의 떨림뿐 아니라 주변의 모든 흔들리는 자기장을 읽어요. 전기 배선, 변압기, 형광등, 모니터에서는 가정용 전기의 주기(한국은 1초에 60번, 60Hz)대로 출렁이는 자기장이 나오는데, 코일이 이걸 안테나처럼 받아서 "지~" 하는 험이 돼요. 모니터 앞에서는 줄 소리만큼 커지기도 해요.',
+        '이 험은 자기장 때문이라 쉴딩(구리 테이프, 도전 페인트)으로는 없어지지 않아요. 쉴딩이 막는 건 배선이 안테나처럼 받는 "치직" 하는 정전기성 잡음이에요. 몸을 돌리면 험이 커졌다 작아지는 것도 코일에 방향이 있어서 그래요.',
+      ],
+    },
+    {
+      heading: '험버커는 어떻게 험을 지웠을까',
+      image: 'pickup-humbucker-views',
+      paragraphs: [
+        '1955년 깁슨의 세스 러버가 만든 험버커는 코일 두 개를 반대 방향으로 감고, 아래 막대 자석으로 두 코일의 자석 극도 반대로 만들었어요. 바깥에서 들어오는 험은 두 코일에 똑같이 들어오는데 감은 방향이 반대라 서로 지워져요. 줄 소리는 자석 극까지 반대라 방향이 한 번 더 뒤집혀서 오히려 더해져요.',
+        '특허 출원 중이던 시절 픽업 밑에 "Patent Applied For"라고 붙어 있어서 초기 험버커를 PAF라고 불러요. 코일 두 개가 줄의 넓은 구간을 읽어서 싱글코일보다 두툼하고 어두운 소리가 나요.',
+      ],
+    },
+    {
+      heading: '험이 지워지는 모습',
+      image: 'hum-cancel',
+      paragraphs: ['스트랫 2·4번이 조용한 것도, J 베이스에서 두 픽업을 모두 올리면 조용해지는 것도 같은 원리예요. 한쪽 픽업을 반대로 감아 두었기 때문이에요.'],
+    },
+    {
+      heading: '싱글코일 크기의 잡음 없는 픽업',
+      image: 'pickup-stacked-rail',
       items: [
-        { term: '싱글코일', desc: '자석 폴피스 위에 코일 하나. 밝고 또렷한 소리. 대신 전기 기기에서 나오는 "지~" 하는 잡음을 함께 잡아요.' },
-        { term: 'P-90', desc: '넓적한 코일 하나 아래에 막대 자석 두 개. 싱글코일이라 잡음은 있지만 소리는 싱글코일과 험버커 사이 정도로 굵어요.' },
-        { term: '험버커', desc: '코일 두 개를 서로 반대로 감고 자석 극도 반대로 놓아요. 줄 소리는 더해지고 잡음은 지워져서 이름도 "험(잡음)을 막는다"는 뜻이에요. 소리는 두툼하고 출력이 큰 편.' },
+        { term: '스택형', desc: '코일 두 개를 위아래로 쌓은 것. 자석은 위 코일에만 있어서 줄 소리는 싱글코일처럼 위 코일이 읽고, 아래 코일은 반대로 감겨 험만 받아 지워요. 싱글코일 자리에 그대로 들어가고 겉모습도 같아요. 다만 두 코일이 서로 영향을 주어 고음의 반짝임이 조금 줄기 쉬워서, 최신 제품은 두 코일 사이를 가리거나 아래 코일을 작게 만들어 이를 줄여요. 저항값은 높게 나오지만 출력은 높지 않은 게 보통이에요.' },
+        { term: '레일형 (싱글 사이즈 험버커)', desc: '가는 코일 두 개를 나란히 붙여 싱글코일 크기에 넣은 작은 험버커. 줄의 위쪽에 막대 모양 레일이 두 줄 보여요. 스트랫 브릿지 자리에 험버커 소리를 넣고 싶을 때 써요. 출력이 크고 두툼하지만 싱글코일의 시원하게 트인 느낌은 덜해요.' },
+        { term: '더미 코일', desc: '자석 없는 코일을 따로 달아 험만 받아서 지우는 방식. 픽업 자체는 그대로 두고 잡음만 줄여요.' },
+      ],
+    },
+    {
+      heading: '그 밖의 픽업',
+      items: [
+        { term: 'P-90', desc: '넓적한 코일 하나 아래에 막대 자석 두 개, 그 위로 높이 조절 나사 폴피스. 싱글코일이라 험은 있지만 소리는 싱글코일과 험버커 사이로 굵어요.' },
         { term: '미니 험버커', desc: '험버커를 작게 만든 것. 일반 험버커보다 밝아요.' },
+        { term: '액티브 픽업', desc: '출력이 낮은 코일에 작은 앰프를 붙이고 9V 배터리로 움직여요. 잡음이 적고 긴 케이블에서도 고음이 덜 죽어요. 배터리가 다 되면 소리가 나지 않고, 잭에 케이블이 꽂혀 있는 동안 배터리가 닳아요.' },
+        { term: '피에조', desc: '자석 대신 압전 소자가 새들의 진동을 직접 읽어요. 어쿠스틱 같은 소리를 낼 때 쓰고 보통 프리앰프가 함께 들어가요.' },
       ],
     },
     {
-      heading: '액티브 픽업과 피에조',
+      heading: '스펙 표의 숫자 읽기',
+      paragraphs: ['픽업 설명에 자주 나오는 네 가지 숫자예요. 서로 얽혀 있어서 하나만 보고 소리를 판단하면 틀리기 쉬워요.'],
       items: [
-        { term: '액티브 픽업', desc: '출력이 낮은 코일에 작은 앰프(프리앰프)를 붙이고 9V 배터리로 움직여요. 잡음이 적고 긴 케이블에서도 고음이 덜 죽어요. 배터리가 다 되면 소리가 나지 않으니 잭에 케이블을 꽂아 둔 채로 보관하지 마세요(꽂혀 있는 동안 배터리가 닳아요).' },
-        { term: '피에조', desc: '자석 대신 압전 소자가 새들의 진동을 직접 읽어요. 어쿠스틱 같은 소리를 낼 때 쓰고, 보통 프리앰프가 함께 들어가요.' },
+        { term: '직류 저항 (DCR, kΩ)', desc: '코일 구리선의 저항. 선이 길수록, 가늘수록 커져요. 같은 저항값이라도 굵은 선을 많이 감았는지, 가는 선을 적게 감았는지에 따라 소리가 전혀 달라요. 기타 신호는 교류라 이 숫자로 소리를 알 수는 없고, 코일이 끊겼는지(무한대) 확인하는 데 가장 쓸모 있어요. 대부분 5~20kΩ 사이예요.' },
+        { term: '인덕턴스 (H, 헨리)', desc: '코일이 얼마나 "전자석다운지"를 나타내요. 감은 수의 제곱에 비례해서 늘고, 코일 안에 쇠(스틸 폴피스)가 있으면 더 커져요. 클수록 저음과 중음이 두툼하고 출력이 커지며, 작을수록 고음이 시원해요. 대략 스트랫 싱글 2~2.5H, PAF 계열 3~4.5H, P-90 5~7H, 출력 큰 험버커 8H 이상이에요.' },
+        { term: '공진 피크 (kHz)', desc: '픽업은 어느 주파수에서 소리가 툭 솟았다가 그 위는 급하게 깎여요. 이 봉우리가 픽업 "음색의 얼굴"이에요. 인덕턴스가 클수록, 케이블이 길수록 봉우리가 낮은 쪽으로 내려가요. 케이블을 꽂은 상태에서 싱글코일은 보통 3~5kHz로 쨍하고 또렷하게, PAF 계열 험버커는 2~2.5kHz로 노래하듯 부드럽게 들려요. 1kHz 아래로 내려가면 답답하게 들려요.' },
+        { term: '봉우리 높이 (Q)', desc: '봉우리가 얼마나 뾰족한지. 포트 저항값이 클수록(500k, 1M) 뾰족해져 반짝이고, 작을수록(250k) 납작해져 부드러워요. 금속 커버, 특히 황동 커버는 봉우리를 눌러 조금 어둡게 만들어요. 볼륨을 줄여도 봉우리가 사라져 답답해져요.' },
+        { term: '출력 (mV)', desc: '같은 줄 움직임에서 나오는 전압. 감은 수, 자석 세기, 줄과의 거리가 정해요. 같은 코일이라도 자석만 바꿔 출력이 두 배 넘게 차이 나기도 해요. 출력이 크면 앰프를 더 세게 밀어 쉽게 찌그러지고, 작으면 깨끗하고 다이내믹해요.' },
       ],
+    },
+    {
+      heading: '그래프로 보면',
+      image: 'resonant-peak',
+      paragraphs: [
+        '봉우리 아래쪽 소리는 거의 그대로 나오고, 봉우리 근처가 강조되며, 그 위는 줄어들어요. 그래서 "코일을 많이 감은 픽업은 두툼하다", "케이블이 길면 답답하다", "500k 포트가 더 밝다"는 말이 모두 이 봉우리가 움직이는 이야기예요.',
+      ],
+      tip: '스펙 비교가 어렵다면 제조사가 밝힌 출력(mV)과 공진 피크, 인덕턴스를 함께 보세요. 저항값(kΩ)만으로 고르면 실패하기 쉬워요.',
     },
     {
       heading: '자석 종류',
@@ -254,13 +353,7 @@ const pickups: Article = {
         { term: '알니코 5', desc: '밝고 단단하며 펀치감 있는 소리. 가장 흔해요.' },
         { term: '세라믹', desc: '출력이 크고 날카로운 편. 하이게인 픽업에 많이 써요.' },
       ],
-      tip: '자석별 소리 차이는 제조사들의 설명이고, 같은 자석이라도 코일과 설계에 따라 결과가 크게 달라져요.',
-    },
-    {
-      heading: '저항값(DCR) = 출력이 아니에요',
-      paragraphs: [
-        '픽업 설명에 적힌 "kΩ" 숫자는 코일의 직류 저항이에요. 같은 바퀴 수라도 더 가는 선을 쓰면 저항만 올라가고, 자석이 세면 저항이 같아도 출력이 커져요. 출력을 비교하려면 제조사가 밝힌 출력(mV) 값이나 설명을 보는 게 더 정확해요.',
-      ],
+      caution: '자석별 소리는 제조사들의 일반적인 설명이에요. 자석은 픽업이라는 시스템의 한 부분일 뿐이라 "알니코 2 소리"가 따로 있는 건 아니라는 반론도 있어요.',
     },
     {
       heading: '험버커 교체 전에: 폴피스 간격',
@@ -280,8 +373,16 @@ const pickups: Article = {
   sources: [
     W('Pickup (music technology) — Wikipedia', 'https://en.wikipedia.org/wiki/Pickup_(music_technology)'),
     W('Humbucker — Wikipedia', 'https://en.wikipedia.org/wiki/Humbucker'),
-    W('P-90 Primer — Premier Guitar', 'https://www.premierguitar.com/gear/p-90-primer'),
+    W('Pickup Measuring Techniques — Helmuth Lemme (PDF)', 'https://www.planetz.com/wp-content/uploads/2026/01/Pickup_Measuring_Techniques.pdf'),
+    W('Pickup Inductance — Pete Biltoft', 'https://www.planetz.com/pickup-inductance/'),
+    W('Guitar Pickups — Rod Elliott (ESP)', 'https://sound-au.com/articles/pickups.htm'),
+    W('Exploring Outlaw Pickup Parameters — Premier Guitar', 'https://www.premierguitar.com/mod-garage-exploring-outlaw-pickup-parameters'),
+    W('Inductance: What It Is and Why It Matters — Seymour Duncan', 'https://www.seymourduncan.com/blog/latest-updates/inductance-what-it-is-and-why-it-matters'),
     W('Understanding DCR: Pickup Resistance vs. Output — Seymour Duncan', 'https://www.seymourduncan.com/blog/latest-updates/pickup-resistance-vs-output'),
+    W('A Guide to Strat Stack Guitar Pickups — Seymour Duncan', 'https://www.seymourduncan.com/blog/latest-updates/a-guide-to-strat-stack-guitar-pickups'),
+    W('Kinman & DiMarzio Hum Cancellers — Sound On Sound', 'https://www.soundonsound.com/reviews/kinman-dimarzio-hum-cancellers'),
+    W('How to Shield a Guitar — Seymour Duncan', 'https://www.seymourduncan.com/blog/setups/how-to-shield-a-guitar'),
+    W('P-90 Primer — Premier Guitar', 'https://www.premierguitar.com/gear/p-90-primer'),
     W('Tonal Properties of Guitar Pickup Magnets — Seymour Duncan', 'https://www.seymourduncan.com/blog/latest-updates/tonal-properties-of-guitar-pickup-magnets'),
     W('String Spacing Explained: Humbuckers vs Trembuckers — Seymour Duncan', 'https://www.seymourduncan.com/blog/tips-and-tricks/string-spacing-explained-humbuckers-vs-trembuckers'),
     W('Active vs passive pickups — Guitar World', 'https://www.guitarworld.com/features/active-vs-passive-pickups'),
@@ -292,7 +393,7 @@ const myths: Article = {
   id: 'myths',
   icon: '🧐',
   title: '널리 퍼진 속설',
-  summary: '기타 커뮤니티에서 자주 듣는 말들을 사실, 반만 사실, 아직 논쟁 중으로 나눠 봤어요. 셋업과 관련된 것부터 장비 이야기까지.',
+  summary: '기타 커뮤니티에서 자주 듣는 말들을 사실, 반만 사실, 논쟁 중, 사실이 아님으로 나눠 봤어요. 셋업과 관리, 장비, 나무와 도장 이야기까지.',
   sections: [
     {
       heading: '셋업 관련',
@@ -320,6 +421,32 @@ const myths: Article = {
       ],
     },
     {
+      heading: '연주·관리에서 자주 듣는 말',
+      items: [
+        { term: '"픽업 높이는 소리와 상관없다" → 사실이 아님', desc: '픽업을 너무 올리면 자석이 줄을 끌어당겨 서스테인이 줄고, 높은 프렛에서 음이 흔들리거나 틀어져요. 너무 내리면 작고 얇아져요. 높이만 바꿔도 소리가 꽤 달라져요.' },
+        { term: '"추운 데서 들고 온 기타는 바로 열지 마라" → 사실', desc: '갑자기 따뜻한 공기에 닿으면 도장, 특히 니트로 도장에 실금이 갈 수 있어요. 케이스를 닫은 채 몇 시간 실내 온도에 맞춰 두세요.' },
+        { term: '"새 줄은 길들여야 한다" → 반만 사실', desc: '새 줄이 처음에 늘어나며 튜닝이 내려가는 건 사실이라 살짝 당겨 늘려 주면 좋아요. 처음 몇 시간의 쨍한 소리가 부드러워진다는 건 느낌의 영역이고, 결국 줄이 죽는 건 때와 녹, 금속 피로 때문이에요.' },
+        { term: '"점보 프렛은 음이 높아진다" → 반만 사실', desc: '프렛이 높으면 세게 누를 때 줄이 더 깊이 눌려 늘어나서 음이 올라가요. 프렛 탓이라기보다 누르는 힘의 문제라 가볍게 누르는 습관이면 괜찮아요.' },
+        { term: '"너트 홈에 연필심 가루를 바르면 좋다" → 사실, 다만 한계가 있음', desc: '흑연이 마른 윤활제 역할을 해서 줄이 걸렸다 "핑" 하고 풀리는 현상을 줄여 줘요. 홈 자체가 좁거나 잘못 파였다면 해결되지 않아요.' },
+        { term: '"WD-40은 만능이다" → 기타에는 쓰지 마세요', desc: '끈적한 막이 남아 먼지를 모으고 전기 부품에 좋지 않아요. 포트·스위치에는 전용 접점 부활제, 지판에는 지판 전용 제품을 쓰세요.' },
+        { term: '"난방기 옆에 세워 두면 편하다" → 나쁨', desc: '열과 건조한 공기는 프렛 끝 튀어나옴, 지판 갈라짐, 넥 변형의 지름길이에요.' },
+        { term: '"트레몰로는 꼭 띄워야 한다" → 취향', desc: '띄우면 위로 올리는 벤딩이 되고, 바디에 붙이면 튜닝이 안정적이고, 아예 고정하는 사람도 있어요. 셋 다 올바른 셋업이에요.' },
+      ],
+    },
+    {
+      heading: '장비 고를 때 자주 듣는 말',
+      items: [
+        { term: '"굵은 줄이 소리가 좋다" → 취향 문제', desc: '굵은 줄은 질량과 장력이 커서 출력과 저음이 늘어나는 경향은 있어요. 하지만 연주감과 벤딩이 함께 바뀌니 직접 쳐 보고 고르세요.' },
+        { term: '"험버커는 헤비한 음악용이다" → 사실이 아님', desc: '험버커를 처음 단 깁슨 기타 중 하나인 ES-175는 재즈 기타의 대표 모델이에요.' },
+        { term: '"오래된 픽업이 소리가 더 좋다" → 대부분 아님', desc: '옛날 픽업은 개체마다 편차가 커서 좋은 것도 있고 아닌 것도 있어요. 오래됐다고 저절로 좋아지지는 않아요.' },
+        { term: '"헤드에 무게를 달면 서스테인이 늘어난다" → 반만 사실', desc: '헤드 무게는 넥이 울리는 성질을 바꿔 소리가 죽는 지점(데드 스팟)을 옮길 수는 있지만, 모든 기타에서 서스테인이 늘어나는 건 아니에요.' },
+        { term: '"황동 너트·블록이 서스테인을 늘린다" → 확인되지 않음', desc: '그렇게 느낀다는 사람은 많지만 제대로 비교한 실험은 찾기 어려워요.' },
+        { term: '"로즈우드와 메이플 지판은 소리가 다르다" → 논쟁 중', desc: '차이가 있다 해도 픽업, 줄, 셋업에 비하면 작다는 의견이 많아요. 손에 닿는 느낌과 관리 방법은 확실히 달라요.' },
+        { term: '"진공관 앰프는 꼭 스탠바이를 거쳐야 한다" → 논쟁 중', desc: '켤 때 잠시 예열하는 건 해롭지 않지만, 스탠바이가 진공관 수명을 늘린다는 이유로 흔히 드는 설명(음극이 벗겨진다)은 일반 진공관에는 해당하지 않는다는 반론이 있어요. 앰프 설명서를 따르세요.' },
+        { term: '"앰프를 켠 채 케이블을 뽑으면 고장 난다" → 대부분 아님', desc: '"퍽" 소리가 크게 날 뿐이니 볼륨을 줄이고 뽑으면 돼요. 정말 위험한 건 진공관 앰프를 스피커 연결 없이 켜고 소리를 내는 거예요.' },
+      ],
+    },
+    {
       heading: '나무와 도장',
       items: [
         { term: '"솔리드 일렉기타도 나무가 소리를 정한다" → 논쟁 중', desc: '픽업은 줄의 움직임을 읽기 때문에 바디 영향이 작다는 쪽과, 줄과 바디가 서로 영향을 주니 차이가 있다는 쪽이 맞서요. 단순화한 실험 기타에서 나무 종류에 따라 소리가 달라졌다는 연구도 있지만, 픽업·셋업·앰프보다 얼마나 큰지는 아직 정리되지 않았어요. 나무는 무게와 외관을 고르는 기준이기도 해요.' },
@@ -344,6 +471,12 @@ const myths: Article = {
     W('Can You Hear a Nitro Finish? — Premier Guitar', 'https://www.premierguitar.com/pro-advice/esoterica-electrica/can-you-hear-a-nitro-finish'),
     W('The Sonic Effect of Time and Vibration — Premier Guitar', 'https://www.premierguitar.com/acoustic-soundboard-the-sonic-effect-of-time-and-vibration'),
     W('Neck-through — Wikipedia', 'https://en.wikipedia.org/wiki/Neck-through'),
+    W('Adjusting Pickup Height — Seymour Duncan', 'https://www.seymourduncan.com/blog/latest-updates/adjusting-pickup-height'),
+    W('Gibson ES-175 — Wikipedia', 'https://en.wikipedia.org/wiki/Gibson_ES-175'),
+    W('Does String Gauge Affect Tone? — Premier Guitar', 'https://www.premierguitar.com/pro-advice/tone-tips/does-string-gauge-affect-tone'),
+    W('Pickup Measuring Techniques — Helmuth Lemme (PDF)', 'https://www.planetz.com/wp-content/uploads/2026/01/Pickup_Measuring_Techniques.pdf'),
+    W('The Standby Switch — Valve Wizard', 'https://valvewizard.co.uk/standby.html'),
+    W('What Can I Do About Scratchy Pots? — Seymour Duncan', 'https://www.seymourduncan.com/blog/latest-updates/what-can-i-do-about-scratchy-pots'),
   ],
 };
 
