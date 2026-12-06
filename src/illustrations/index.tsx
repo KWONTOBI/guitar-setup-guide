@@ -674,16 +674,16 @@ function SolderJoint({ k }: { k: Ink }) {
 
 /** 포텐쇼미터 안쪽 구조 (뒤 뚜껑을 연 모습) */
 function PotStructure({ k }: { k: Ink }) {
-  const cx = 100;
+  const cx = 78;
   const cy = 82;
-  const r = 48;
+  const r = 44;
   const pt = (deg: number) => [cx + r * Math.cos((deg * Math.PI) / 180), cy + r * Math.sin((deg * Math.PI) / 180)];
   const [lx, ly] = pt(120);
   const [rx, ry] = pt(60);
   const [wx, wy] = pt(320);
   return (
     <G>
-      <Circle cx={cx} cy={cy} r={62} fill={k.metal} opacity={0.25} stroke={k.line} strokeWidth={1} />
+      <Circle cx={cx} cy={cy} r={57} fill={k.metal} opacity={0.25} stroke={k.line} strokeWidth={1} />
       {/* 저항 트랙: 아래가 뚫린 말굽 모양 */}
       <Path d={`M${lx} ${ly} A${r} ${r} 0 1 1 ${rx} ${ry}`} stroke={k.wood} strokeWidth={10} fill="none" />
       {/* 단자 */}
@@ -694,15 +694,15 @@ function PotStructure({ k }: { k: Ink }) {
       <Line x1={cx} y1={cy} x2={wx} y2={wy} stroke={k.accent} strokeWidth={4} strokeLinecap="round" />
       <Circle cx={cx} cy={cy} r={9} fill={k.line} />
       <Path d={`M${cx + 30} ${cy - 66} A70 70 0 0 1 ${cx + 66} ${cy - 28}`} stroke={k.accent} strokeWidth={2} fill="none" strokeDasharray="3 3" />
-      <Label x={196} y={34} color={k.wood} anchor="start" bold>저항 트랙</Label>
-      <Label x={196} y={48} color={k.text} anchor="start" size={10}>끝에서 끝까지 저항값(예: 500k)</Label>
-      <Label x={196} y={72} color={k.accent} anchor="start" bold>와이퍼</Label>
-      <Label x={196} y={86} color={k.text} anchor="start" size={10}>노브를 돌리면 트랙 위를 미끄러짐</Label>
-      <Label x={196} y={110} color={k.text} anchor="start" bold>가운데 단자</Label>
-      <Label x={196} y={124} color={k.text} anchor="start" size={10}>와이퍼와 연결된 출력</Label>
-      <Label x={196} y={148} color={k.text} anchor="start" bold>양쪽 끝 단자</Label>
-      <Label x={196} y={162} color={k.text} anchor="start" size={10}>트랙의 양 끝 (입력·접지)</Label>
-      <Label x={100} y={176} color={k.text} size={10}>단자 쪽에서 본 모습</Label>
+      <Label x={160} y={34} color={k.wood} anchor="start" bold>저항 트랙</Label>
+      <Label x={160} y={48} color={k.text} anchor="start" size={10}>양 끝 사이 저항값 (예: 500k)</Label>
+      <Label x={160} y={72} color={k.accent} anchor="start" bold>와이퍼</Label>
+      <Label x={160} y={86} color={k.text} anchor="start" size={10}>노브를 돌리면 트랙 위를 이동</Label>
+      <Label x={160} y={110} color={k.text} anchor="start" bold>가운데 단자</Label>
+      <Label x={160} y={124} color={k.text} anchor="start" size={10}>와이퍼와 연결된 출력</Label>
+      <Label x={160} y={148} color={k.text} anchor="start" bold>양쪽 끝 단자</Label>
+      <Label x={160} y={162} color={k.text} anchor="start" size={10}>트랙의 양 끝 (입력·접지)</Label>
+      <Label x={78} y={176} color={k.text} size={10}>단자 쪽에서 본 모습</Label>
     </G>
   );
 }
