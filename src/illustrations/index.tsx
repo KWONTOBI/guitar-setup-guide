@@ -524,17 +524,21 @@ function FretEnd({ k }: { k: Ink }) {
           <Rect x={x - 2.5} y={96} width={5} height={6} fill={k.bad} />
         </G>
       ))}
-      {/* 쇠줄 */}
-      <Rect x={30} y={98} width={170} height={14} rx={3} fill={k.line} opacity={0.55} />
+      {/* 프렛 베벨링 툴: 바닥은 지판 위, 쇠줄 면이 옆면 가장자리에 걸침 */}
+      <Rect x={34} y={58} width={170} height={36} rx={5} fill={k.line} opacity={0.85} />
+      <Rect x={34} y={92} width={170} height={12} rx={2} fill={k.metal} stroke={k.line} strokeWidth={0.8} />
       {Array.from({ length: 20 }, (_, i) => (
-        <Line key={i} x1={36 + i * 8} y1={110} x2={42 + i * 8} y2={100} stroke={k.metal} strokeWidth={1} />
+        <Line key={i} x1={40 + i * 8} y1={103} x2={46 + i * 8} y2={93} stroke={k.line} strokeWidth={0.8} opacity={0.6} />
       ))}
+      <T x={119} y={80} fill="#FFFFFF" fontSize={11} fontWeight="700" textAnchor="middle">
+        프렛 베벨링 툴
+      </T>
       <Label x={306} y={118} color={k.bad} size={10} anchor="end" bold>튀어나온 프렛 끝</Label>
-      <Arrow x1={50} y1={126} x2={190} y2={126} color={k.accent} />
-      <Label x={120} y={142} color={k.accent} bold>쇠줄을 넥 옆면을 따라 한 방향으로</Label>
+      <Arrow x1={50} y1={122} x2={190} y2={122} color={k.accent} />
+      <Label x={120} y={140} color={k.accent} bold>바닥을 지판에 붙인 채 한 방향으로</Label>
       <Label x={165} y={20} color={k.text} size={10}>위에서 내려다본 지판 (아래쪽 끝이 지판 옆면)</Label>
-      <Label x={160} y={160} color={k.text} size={10}>쇠줄은 지판 쪽으로 약 35° 눕혀서 대기</Label>
-      <Label x={160} y={175} color={k.text} size={10}>지판 옆면과 바디는 마스킹 테이프로 보호</Label>
+      <Label x={160} y={158} color={k.text} size={10}>각도(약 35°)는 툴이 잡아 주니 밀기만 하면 돼요</Label>
+      <Label x={160} y={174} color={k.text} size={10}>지판 옆면과 바디는 마스킹 테이프로 보호</Label>
     </G>
   );
 }
