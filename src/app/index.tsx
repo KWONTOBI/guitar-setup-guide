@@ -1,47 +1,78 @@
-import { router } from 'expo-router';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { router, type Href } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { difficultyLabel, guides, instrumentLabel } from '@/content';
+import { guides, levels } from '@/content';
+import { useInstrument } from '@/state/instrument';
+import { InstrumentToggle } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
 
-export default function GuideList() {
+const shortcuts: { icon: string; label: string; href: Href }[] = [
+  { icon: '🧰', label: '공구 모음', href: '/tools' },
+];
+
+export default function Home() {
   const p = usePalette();
+  const { instrument } = useInstrument();
+  const visible = guides.filter((g) => g.instruments.includes(instrument));
+
   return (
-    <FlatList
-      data={guides}
-      keyExtractor={(g) => g.id}
-      contentContainerStyle={styles.list}
-      ListHeaderComponent={
-        <Text style={[styles.intro, { color: p.muted }]}>
-          내 악기를 처음 직접 셋업해 보는 분을 위한 단계별 가이드입니다. 위에서부터 순서대로 해 보세요.
-        </Text>
-      }
-      renderItem={({ item, index }) => (
-        <Pressable
-          onPress={() => router.push({ pathname: '/guide/[id]', params: { id: item.id } })}
-          style={[styles.card, { backgroundColor: p.card, borderColor: p.border }]}>
-          <Text style={[styles.order, { color: p.accent }]}>STEP {index + 1}</Text>
-          <Text style={[styles.title, { color: p.text }]}>{item.title}</Text>
-          <Text style={[styles.summary, { color: p.muted }]}>{item.summary}</Text>
-          <View style={styles.meta}>
-            <Text style={[styles.metaText, { color: p.muted }]}>
-              {difficultyLabel[item.difficulty]} · 약 {item.minutes}분 ·{' '}
-              {item.instruments.map((i) => instrumentLabel[i]).join(', ')}
-            </Text>
+    <ScrollView contentContainerStyle={styles.page}>
+      <Text style={[styles.intro, { color: p.muted }]}>
+        내 악기를 처음 직접 셋업해 보는 분을 위한 단계별 가이드. 레벨 1부터 순서대로 해 보세요.
+      </Text>
+
+      <InstrumentToggle />
+
+      <View style={styles.shortcuts}>
+        {shortcuts.map((s) => (
+          <Pressable
+            key={s.label}
+            onPress={() => router.push(s.href)}
+            style={[styles.shortcut, { backgroundColor: p.card, borderColor: p.border }]}>
+            <Text style={styles.shortcutIcon}>{s.icon}</Text>
+            <Text style={[styles.shortcutLabel, { color: p.text }]}>{s.label}</Text>
+          </Pressable>
+        ))}
+      </View>
+
+      {levels.map((lv) => {
+        const list = visible.filter((g) => g.level === lv.level);
+        return (
+          <View key={lv.level} style={styles.section}>
+            <Text style={[styles.levelTitle, { color: p.text }]}>{lv.title}</Text>
+            <Text style={[styles.levelDesc, { color: p.muted }]}>{lv.desc}</Text>
+            {list.map((g) => (
+              <Pressable
+                key={g.id}
+                onPress={() => router.push({ pathname: '/guide/[id]', params: { id: g.id } })}
+                style={[styles.card, { backgroundColor: p.card, borderColor: p.border }]}>
+                <Text style={[styles.title, { color: p.text }]}>{g.title}</Text>
+                <Text style={[styles.summary, { color: p.muted }]}>{g.summary}</Text>
+                <Text style={[styles.meta, { color: p.muted }]}>
+                  약 {g.minutes}분 · 필수 공구 {g.tools.essential.length}개
+                  {g.videos?.length ? ` · 영상 ${g.videos.length}` : ''}
+                </Text>
+              </Pressable>
+            ))}
           </View>
-        </Pressable>
-      )}
-    />
+        );
+      })}
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  list: { padding: 16, gap: 12 },
-  intro: { fontSize: 15, lineHeight: 22, marginBottom: 4 },
+  page: { padding: 16, gap: 12, paddingBottom: 48 },
+  intro: { fontSize: 15, lineHeight: 22 },
+  shortcuts: { flexDirection: 'row', gap: 10 },
+  shortcut: { flex: 1, borderWidth: 1, borderRadius: 14, paddingVertical: 14, alignItems: 'center', gap: 4 },
+  shortcutIcon: { fontSize: 22 },
+  shortcutLabel: { fontSize: 13, fontWeight: '700' },
+  section: { gap: 10, marginTop: 10 },
+  levelTitle: { fontSize: 19, fontWeight: '800' },
+  levelDesc: { fontSize: 14, marginTop: -6 },
   card: { borderWidth: 1, borderRadius: 16, padding: 16, gap: 6 },
-  order: { fontSize: 12, fontWeight: '800', letterSpacing: 1 },
-  title: { fontSize: 20, fontWeight: '700' },
+  title: { fontSize: 18, fontWeight: '700' },
   summary: { fontSize: 15, lineHeight: 21 },
-  meta: { marginTop: 4 },
-  metaText: { fontSize: 13 },
+  meta: { fontSize: 13, marginTop: 2 },
 });

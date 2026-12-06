@@ -1,44 +1,57 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getGuide } from '@/content';
+import { resolveSteps, type Selections } from '@/content/resolve';
+import { Illustration } from '@/illustrations';
+import { useInstrument } from '@/state/instrument';
 import { Callout } from '@/ui/callout';
 import { usePalette } from '@/ui/theme';
 
+function parseSel(raw: string | undefined): Selections {
+  try {
+    return raw ? (JSON.parse(raw) as Selections) : {};
+  } catch {
+    return {};
+  }
+}
+
 /** 한 화면에 한 단계씩 보여주는 작업 화면 */
 export default function StepRunner() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, sel } = useLocalSearchParams<{ id: string; sel?: string }>();
   const guide = getGuide(id);
   const p = usePalette();
   const insets = useSafeAreaInsets();
+  const { instrument } = useInstrument();
   const [index, setIndex] = useState(0);
+  const steps = useMemo(
+    () => (guide ? resolveSteps(guide, instrument, parseSel(sel)) : []),
+    [guide, instrument, sel],
+  );
 
-  if (!guide) {
+  if (!guide || steps.length === 0) {
     return <Text style={{ color: p.text, padding: 16 }}>가이드를 찾을 수 없습니다.</Text>;
   }
 
-  const step = guide.steps[index];
-  const total = guide.steps.length;
-  const isLast = index === total - 1;
+  const step = steps[Math.min(index, steps.length - 1)];
+  const total = steps.length;
+  const isLast = index >= total - 1;
 
   return (
     <>
-      <Stack.Screen options={{ title: `${index + 1} / ${total}` }} />
+      <Stack.Screen options={{ title: `${guide.title} · ${index + 1}/${total}` }} />
 
       <View style={[styles.progressTrack, { backgroundColor: p.border }]}>
-        <View
-          style={[
-            styles.progressFill,
-            { backgroundColor: p.accent, width: `${((index + 1) / total) * 100}%` },
-          ]}
-        />
+        <View style={[styles.progressFill, { backgroundColor: p.accent, width: `${((index + 1) / total) * 100}%` }]} />
       </View>
 
       <ScrollView contentContainerStyle={styles.page}>
         <Text style={[styles.stepNo, { color: p.accent }]}>{index + 1}단계</Text>
         <Text style={[styles.title, { color: p.text }]}>{step.title}</Text>
+
+        {step.image ? <Illustration name={step.image} /> : null}
 
         <View style={styles.instructions}>
           {step.instructions.map((line, i) => (
@@ -54,11 +67,7 @@ export default function StepRunner() {
         {step.checkpoint ? <Callout kind="check">{step.checkpoint}</Callout> : null}
       </ScrollView>
 
-      <View
-        style={[
-          styles.footer,
-          { borderColor: p.border, backgroundColor: p.bg, paddingBottom: insets.bottom + 12 },
-        ]}>
+      <View style={[styles.footer, { borderColor: p.border, backgroundColor: p.bg, paddingBottom: insets.bottom + 12 }]}>
         <Pressable
           disabled={index === 0}
           onPress={() => setIndex(index - 1)}
@@ -68,9 +77,7 @@ export default function StepRunner() {
         <Pressable
           onPress={() => (isLast ? router.dismissTo('/') : setIndex(index + 1))}
           style={[styles.btn, styles.primary, { backgroundColor: p.accent }]}>
-          <Text style={[styles.btnText, { color: p.accentText }]}>
-            {isLast ? '완료 🎸' : '다음'}
-          </Text>
+          <Text style={[styles.btnText, { color: p.accentText }]}>{isLast ? '완료 🎸' : '다음'}</Text>
         </Pressable>
       </View>
     </>

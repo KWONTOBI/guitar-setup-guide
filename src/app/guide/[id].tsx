@@ -1,18 +1,28 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { difficultyLabel, getGuide } from '@/content';
+import { getGuide, instrumentLabel, levels } from '@/content';
+import { choicesFor, type Selections } from '@/content/resolve';
+import { useInstrument } from '@/state/instrument';
 import { Callout } from '@/ui/callout';
+import { Card, H2, VideoCard } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
 
 export default function GuideOverview() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const guide = getGuide(id);
   const p = usePalette();
+  const { instrument } = useInstrument();
+  const [sel, setSel] = useState<Selections>({});
 
   if (!guide) {
     return <Text style={{ color: p.text, padding: 16 }}>가이드를 찾을 수 없습니다.</Text>;
   }
+
+  const choices = choicesFor(guide, instrument);
+  const ready = choices.every((c) => sel[c.id]);
+  const level = levels.find((l) => l.level === guide.level);
 
   return (
     <>
@@ -20,25 +30,47 @@ export default function GuideOverview() {
       <ScrollView contentContainerStyle={styles.page}>
         <Text style={[styles.summary, { color: p.text }]}>{guide.summary}</Text>
         <Text style={[styles.meta, { color: p.muted }]}>
-          난이도 {difficultyLabel[guide.difficulty]} · 약 {guide.minutes}분 · {guide.steps.length}단계
+          {level?.title} · 약 {guide.minutes}분 · {instrumentLabel[instrument]}
         </Text>
 
-        <Text style={[styles.h2, { color: p.text }]}>준비물</Text>
-        <View style={[styles.card, { backgroundColor: p.card, borderColor: p.border }]}>
-          {guide.tools.map((t) => (
+        {guide.when?.length ? (
+          <>
+            <H2>이럴 때 하세요</H2>
+            <Card>
+              {guide.when.map((w) => (
+                <Text key={w} style={[styles.item, { color: p.text }]}>
+                  • {w}
+                </Text>
+              ))}
+            </Card>
+          </>
+        ) : null}
+
+        <H2>필수 공구</H2>
+        <Card>
+          {guide.tools.essential.map((t) => (
             <View key={t.name} style={styles.toolRow}>
-              <Text style={[styles.toolName, { color: p.text }]}>
-                • {t.name}
-                {t.optional ? <Text style={{ color: p.muted }}> (있으면 좋음)</Text> : null}
-              </Text>
-              {t.alternative ? (
-                <Text style={[styles.toolAlt, { color: p.muted }]}>{t.alternative}</Text>
-              ) : null}
+              <Text style={[styles.toolName, { color: p.text }]}>✔︎ {t.name}</Text>
+              {t.note ? <Text style={[styles.toolNote, { color: p.muted }]}>{t.note}</Text> : null}
             </View>
           ))}
-        </View>
+        </Card>
 
-        <Text style={[styles.h2, { color: p.text }]}>시작 전에 꼭 읽기</Text>
+        {guide.tools.upgrade?.length ? (
+          <>
+            <H2>있으면 더 편하고 정확해요</H2>
+            <Card>
+              {guide.tools.upgrade.map((t) => (
+                <View key={t.name} style={styles.toolRow}>
+                  <Text style={[styles.toolName, { color: p.text }]}>＋ {t.name}</Text>
+                  {t.note ? <Text style={[styles.toolNote, { color: p.muted }]}>{t.note}</Text> : null}
+                </View>
+              ))}
+            </Card>
+          </>
+        ) : null}
+
+        <H2>시작 전에 꼭 읽기</H2>
         {guide.beforeYouStart.map((w) => (
           <Callout key={w} kind="caution">
             {w}
@@ -47,22 +79,74 @@ export default function GuideOverview() {
 
         {guide.whenToStop?.length ? (
           <>
-            <Text style={[styles.h2, { color: p.text }]}>이럴 땐 멈추고 수리점에 맡기세요</Text>
-            <View style={[styles.card, { backgroundColor: p.card, borderColor: p.border }]}>
+            <H2>이럴 땐 멈추고 수리점에 맡기세요</H2>
+            <Card>
               {guide.whenToStop.map((s) => (
-                <Text key={s} style={[styles.stopItem, { color: p.text }]}>
-                  • {s}
+                <Text key={s} style={[styles.item, { color: p.text }]}>
+                  🛑 {s}
                 </Text>
               ))}
-            </View>
+            </Card>
           </>
         ) : null}
 
+        {guide.videos?.length ? (
+          <>
+            <H2>참고 영상</H2>
+            {guide.videos.map((v) => (
+              <VideoCard key={v.youtubeId} v={v} />
+            ))}
+          </>
+        ) : null}
+
+        {choices.map((c) => (
+          <View key={c.id} style={styles.choice}>
+            <H2>{c.question}</H2>
+            {c.options.map((o) => {
+              const on = sel[c.id] === o.id;
+              return (
+                <Pressable
+                  key={o.id}
+                  onPress={() => setSel({ ...sel, [c.id]: o.id })}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: on }}
+                  style={[
+                    styles.option,
+                    { borderColor: on ? p.accent : p.border, backgroundColor: p.card },
+                    on && { borderWidth: 2 },
+                  ]}>
+                  <Text style={[styles.optionLabel, { color: p.text }]}>
+                    {on ? '◉ ' : '○ '}
+                    {o.label}
+                  </Text>
+                  {o.hint ? <Text style={[styles.toolNote, { color: p.muted }]}>{o.hint}</Text> : null}
+                </Pressable>
+              );
+            })}
+          </View>
+        ))}
+
         <Pressable
-          onPress={() => router.push({ pathname: '/step/[id]', params: { id: guide.id } })}
-          style={[styles.start, { backgroundColor: p.accent }]}>
-          <Text style={[styles.startText, { color: p.accentText }]}>시작하기</Text>
+          disabled={!ready}
+          onPress={() =>
+            router.push({ pathname: '/step/[id]', params: { id: guide.id, sel: JSON.stringify(sel) } })
+          }
+          style={[styles.start, { backgroundColor: p.accent, opacity: ready ? 1 : 0.4 }]}>
+          <Text style={[styles.startText, { color: p.accentText }]}>
+            {ready ? '시작하기' : '위에서 종류를 골라 주세요'}
+          </Text>
         </Pressable>
+
+        {guide.sources?.length ? (
+          <View style={styles.sources}>
+            <Text style={[styles.sourceHead, { color: p.muted }]}>참고 자료</Text>
+            {guide.sources.map((s) => (
+              <Text key={s.title} style={[styles.sourceItem, { color: p.muted }]}>
+                · {s.title}
+              </Text>
+            ))}
+          </View>
+        ) : null}
       </ScrollView>
     </>
   );
@@ -72,12 +156,16 @@ const styles = StyleSheet.create({
   page: { padding: 16, gap: 12, paddingBottom: 48 },
   summary: { fontSize: 17, lineHeight: 25 },
   meta: { fontSize: 14 },
-  h2: { fontSize: 18, fontWeight: '700', marginTop: 12 },
-  card: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 10 },
+  item: { fontSize: 15, lineHeight: 22 },
   toolRow: { gap: 2 },
   toolName: { fontSize: 16 },
-  toolAlt: { fontSize: 14, marginLeft: 14 },
-  stopItem: { fontSize: 15, lineHeight: 22 },
+  toolNote: { fontSize: 14, lineHeight: 20, marginLeft: 18 },
+  choice: { gap: 8 },
+  option: { borderWidth: 1, borderRadius: 12, padding: 12, gap: 2 },
+  optionLabel: { fontSize: 16, fontWeight: '600' },
   start: { marginTop: 20, borderRadius: 14, paddingVertical: 16, alignItems: 'center' },
   startText: { fontSize: 18, fontWeight: '700' },
+  sources: { marginTop: 16, gap: 2 },
+  sourceHead: { fontSize: 13, fontWeight: '700' },
+  sourceItem: { fontSize: 12, lineHeight: 18 },
 });

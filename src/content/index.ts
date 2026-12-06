@@ -1,18 +1,56 @@
-import type { Guide, Instrument } from '@/types/guide';
-import { neckRelief } from './guides/neck-relief';
-import { restring } from './guides/restring';
+import type { Guide, Instrument, Level } from '@/types/guide';
+import { clean } from './guides/l1-clean';
+import { inspect } from './guides/l1-inspect';
+import { restring } from './guides/l1-restring';
+import { noise, strapButton } from './guides/l1-small-fixes';
+import { action, intonation, pickupHeight } from './guides/l2-bridge';
+import { neckRelief } from './guides/l2-neck';
 
-// 셋업 순서대로 나열 (줄 교체 → 넥 → 줄 높이 → 인토네이션 ...)
-export const guides: Guide[] = [restring, neckRelief];
+// 레벨 안에서는 셋업 순서대로 나열합니다.
+// 실제 셋업 순서: 점검 → 줄 교체(+청소) → 넥 휨 → 줄 높이 → 픽업 높이 → 인토네이션
+export const guides: Guide[] = [
+  inspect,
+  restring,
+  clean,
+  noise,
+  strapButton,
+  neckRelief,
+  action,
+  pickupHeight,
+  intonation,
+];
 
 export function getGuide(id: string): Guide | undefined {
   return guides.find((g) => g.id === id);
 }
 
+export const levels: { level: Level; title: string; desc: string }[] = [
+  { level: 1, title: '레벨 1 · 처음이어도 OK', desc: '공구 몇 개면 실수해도 되돌릴 수 있는 작업' },
+  { level: 2, title: '레벨 2 · 조심해서', desc: '셋업의 핵심. 조금씩 돌리고 자주 확인하기' },
+  { level: 3, title: '레벨 3 · 숙련 필요', desc: '전용 공구와 경험이 필요 (준비 중)' },
+  { level: 4, title: '레벨 4 · 알아만 두기', desc: '수리점에 맡기는 작업. 증상과 영상으로 이해하기 (준비 중)' },
+];
+
 export const instrumentLabel: Record<Instrument, string> = {
   'electric-guitar': '일렉기타',
-  'acoustic-guitar': '어쿠스틱',
   bass: '베이스',
 };
 
-export const difficultyLabel = ['', '쉬움', '보통', '어려움'] as const;
+/** 모든 가이드의 공구를 모아 “필수 / 업그레이드” 로 정리 (중복 제거) */
+export function allTools() {
+  const essential = new Map<string, { note?: string; guides: string[] }>();
+  const upgrade = new Map<string, { note?: string; guides: string[] }>();
+  for (const g of guides) {
+    for (const [list, map] of [
+      [g.tools.essential, essential],
+      [g.tools.upgrade ?? [], upgrade],
+    ] as const) {
+      for (const t of list) {
+        const cur = map.get(t.name) ?? { note: t.note, guides: [] };
+        cur.guides.push(g.title);
+        map.set(t.name, cur);
+      }
+    }
+  }
+  return { essential, upgrade };
+}
