@@ -5,6 +5,8 @@ import { restring } from './guides/l1-restring';
 import { noise, strapButton } from './guides/l1-small-fixes';
 import { action, intonation, pickupHeight } from './guides/l2-bridge';
 import { neckRelief } from './guides/l2-neck';
+import { fretEnds, neckShim, nutCheck } from './guides/l3-nut-frets';
+import { floydRestring, tremSprings } from './guides/l3-tremolo';
 
 // 레벨 안에서는 셋업 순서대로 나열합니다.
 // 실제 셋업 순서: 점검 → 줄 교체(+청소) → 넥 휨 → 줄 높이 → 픽업 높이 → 인토네이션
@@ -18,6 +20,11 @@ export const guides: Guide[] = [
   action,
   pickupHeight,
   intonation,
+  floydRestring,
+  tremSprings,
+  nutCheck,
+  neckShim,
+  fretEnds,
 ];
 
 export function getGuide(id: string): Guide | undefined {
@@ -27,7 +34,7 @@ export function getGuide(id: string): Guide | undefined {
 export const levels: { level: Level; title: string; desc: string }[] = [
   { level: 1, title: '레벨 1 · 처음이어도 OK', desc: '공구 몇 개면 실수해도 되돌릴 수 있는 작업' },
   { level: 2, title: '레벨 2 · 조심해서', desc: '셋업의 핵심. 조금씩 돌리고 자주 확인하기' },
-  { level: 3, title: '레벨 3 · 숙련 필요', desc: '전용 공구와 경험이 필요 (준비 중)' },
+  { level: 3, title: '레벨 3 · 숙련 필요', desc: '되돌리기 어려운 작업이 섞여 있어요. 순서와 주의를 꼭 읽고' },
   { level: 4, title: '레벨 4 · 알아만 두기', desc: '수리점에 맡기는 작업. 증상과 영상으로 이해하기 (준비 중)' },
 ];
 

@@ -8,5 +8,6 @@ export const SRC = {
   solidBodyCare: { title: 'Solid Body Electric Guitar Maintenance and Care Guide' },
   commonIssues: { title: 'Identifying Common Guitar Issues: A Guitarist’s Guide' },
   hazeShielding: { title: 'Shielding and Static — Haze Guitars' },
+  hazeShim: { title: 'Neck Shims — Haze Guitars' },
   tubeampdoctor: { title: 'Guitar repair — what can I do myself? — Tubeampdoctor Magazin' },
 } satisfies Record<string, Source>;

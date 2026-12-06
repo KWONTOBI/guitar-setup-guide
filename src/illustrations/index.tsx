@@ -405,6 +405,121 @@ function StrapButton({ k }: { k: Ink }) {
   );
 }
 
+/* ---------- 레벨 3 ---------- */
+
+/** 트레몰로 스프링 클로 (뒷면 공간) */
+function TremClaw({ k }: { k: Ink }) {
+  return (
+    <G>
+      <Rect x={20} y={30} width={280} height={120} rx={10} fill={k.wood} />
+      <Rect x={60} y={50} width={200} height={80} rx={6} fill={k.line} opacity={0.15} />
+      {/* 트레몰로 블록 */}
+      <Rect x={210} y={62} width={30} height={56} fill={k.metal} />
+      <Label x={225} y={58} color={k.text} size={10}>블록</Label>
+      {/* 스프링 */}
+      {[74, 90, 106].map((y) => (
+        <Path key={y} d={`M210 ${y} ${Array.from({ length: 10 }, (_, i) => `L${200 - i * 9} ${y + (i % 2 ? -4 : 4)}`).join(' ')} L110 ${y}`} stroke={k.line} strokeWidth={1.6} fill="none" />
+      ))}
+      {/* 클로 */}
+      <Rect x={96} y={64} width={14} height={52} fill={k.metal} />
+      <Line x1={96} y1={68} x2={70} y2={68} stroke={k.line} strokeWidth={3} />
+      <Line x1={96} y1={112} x2={70} y2={112} stroke={k.line} strokeWidth={3} />
+      <Label x={103} y={130} color={k.text} size={10}>클로</Label>
+      <Label x={46} y={72} color={k.accent} size={10} bold>나사</Label>
+      <Label x={46} y={116} color={k.accent} size={10} bold>나사</Label>
+      <Label x={160} y={22} color={k.text} bold>기타 뒷면 커버를 연 모습</Label>
+      <Label x={160} y={166} color={k.accent} size={11} bold>조이면 브릿지 뒤쪽이 내려가고, 풀면 올라가요</Label>
+    </G>
+  );
+}
+
+/** 너트 높이 점검: 3프렛 누르고 1프렛 위 틈 */
+function NutCheck({ k }: { k: Ink }) {
+  return (
+    <G>
+      <Rect x={20} y={110} width={280} height={30} fill={k.wood} />
+      <Rect x={20} y={86} width={22} height={24} fill={k.metal} opacity={0.9} />
+      <Label x={31} y={80} color={k.text} size={10}>너트</Label>
+      {[100, 180, 260].map((x, i) => (
+        <G key={x}>
+          <Rect x={x - 3} y={102} width={6} height={8} rx={2} fill={k.metal} />
+          <Label x={x} y={156} color={k.text} size={10}>{`${i + 1}프렛`}</Label>
+        </G>
+      ))}
+      <Line x1={42} y1={88} x2={300} y2={101} stroke={k.string} strokeWidth={2.2} />
+      <Circle cx={230} cy={92} r={9} fill={k.accent} opacity={0.85} />
+      <Label x={230} y={76} color={k.text} size={10}>2·3프렛 사이를 누름</Label>
+      <Arrow x1={100} y1={92} x2={100} y2={101.5} color={k.accent} both />
+      <Label x={100} y={56} color={k.accent} bold>1프렛 위 틈</Label>
+      <Label x={100} y={70} color={k.accent} size={10}>종이 한 장 정도면 정상</Label>
+      <Label x={160} y={176} color={k.text} size={10}>틈이 없으면 너트가 낮고, 크면 너트가 높아요</Label>
+    </G>
+  );
+}
+
+/** 프렛 끝 정리: 줄 방향으로 비스듬히 */
+function FretEnd({ k }: { k: Ink }) {
+  return (
+    <G>
+      {/* 넥 단면 */}
+      <Path d="M60 120 Q160 150 260 120 L260 150 L60 150 Z" fill={k.wood} />
+      <Path d="M60 120 Q160 104 260 120" stroke={k.metal} strokeWidth={8} fill="none" />
+      <Path d="M260 120 L276 118" stroke={k.bad} strokeWidth={6} />
+      <Label x={272} y={142} color={k.bad} size={10} bold>튀어나옴</Label>
+      {/* 줄 */}
+      <G transform="rotate(-35 250 80)">
+        <Rect x={200} y={70} width={110} height={14} rx={3} fill={k.line} opacity={0.8} />
+      </G>
+      <Label x={120} y={40} color={k.accent} bold>쇠줄을 약 35° 기울여서</Label>
+      <Label x={120} y={56} color={k.accent} size={10}>넥 옆면을 따라 가볍게 한 방향으로</Label>
+      <Label x={160} y={172} color={k.text} size={10}>지판 옆면과 바디는 마스킹 테이프로 보호 (넥을 옆에서 본 단면)</Label>
+    </G>
+  );
+}
+
+/** 넥 심: 포켓 전체 길이 쐐기형 */
+function NeckShim({ k }: { k: Ink }) {
+  return (
+    <G>
+      <Rect x={20} y={110} width={280} height={40} fill={k.wood} />
+      <Label x={250} y={140} color={k.text} size={10}>바디</Label>
+      {/* 쐐기 심 */}
+      <Polygon points="40,110 200,110 200,104" fill={k.accent} />
+      <Label x={120} y={98} color={k.accent} bold>쐐기형 심 (포켓 전체 길이)</Label>
+      <Label x={206} y={106} color={k.accent} size={10} anchor="start">끝 0.5~1mm</Label>
+      <Label x={40} y={128} color={k.text} size={10} anchor="start">← 넥 쪽(얇게)</Label>
+      {/* 넥 힐 */}
+      <Polygon points="20,70 200,64 200,104 40,110 20,110" fill={k.wood} opacity={0.65} />
+      <Label x={110} y={60} color={k.text} size={10}>넥 힐</Label>
+      <Label x={160} y={172} color={k.text} size={10}>짧은 종이 조각은 빈 틈이 생겨 넥이 휠 수 있어요</Label>
+    </G>
+  );
+}
+
+/** 플로이드로즈: 새들 클램프와 락킹 너트 */
+function FloydParts({ k }: { k: Ink }) {
+  return (
+    <G>
+      {/* 새들 */}
+      <Rect x={30} y={80} width={110} height={30} rx={4} fill={k.metal} />
+      <Rect x={44} y={70} width={20} height={12} fill={k.line} opacity={0.8} />
+      <Label x={54} y={64} color={k.accent} size={10} bold>클램프 볼트</Label>
+      <Line x1={70} y1={90} x2={160} y2={90} stroke={k.string} strokeWidth={2.2} />
+      <Label x={85} y={130} color={k.text} size={10}>볼엔드를 잘라낸 줄 끝을 끼움</Label>
+      <Label x={85} y={146} color={k.text} size={10} bold>① 새들</Label>
+      {/* 너트 */}
+      <Rect x={200} y={84} width={90} height={14} fill={k.metal} />
+      <Rect x={210} y={70} width={30} height={14} rx={3} fill={k.line} opacity={0.8} />
+      <Rect x={250} y={70} width={30} height={14} rx={3} fill={k.line} opacity={0.8} />
+      <Line x1={160} y1={90} x2={300} y2={90} stroke={k.string} strokeWidth={2.2} />
+      <Label x={245} y={62} color={k.accent} size={10} bold>너트 잠금 블록</Label>
+      <Label x={245} y={130} color={k.text} size={10}>튜닝을 다 맞춘 뒤 마지막에 잠금</Label>
+      <Label x={245} y={146} color={k.text} size={10} bold>② 락킹 너트</Label>
+      <Label x={160} y={24} color={k.text} bold>플로이드로즈는 줄을 양쪽에서 “잠가” 고정해요</Label>
+    </G>
+  );
+}
+
 /* ---------- 레지스트리 ---------- */
 
 const registry = {
@@ -424,6 +539,11 @@ const registry = {
   'bridge-bass': { C: BridgeBass, caption: '베이스 브릿지' },
   'fret-guard': { C: FretGuard, caption: '프렛 광택 낼 때 지판 보호' },
   'strap-button': { C: StrapButton, caption: '헐거운 스트랩 버튼 고치기' },
+  'trem-claw': { C: TremClaw, caption: '트레몰로 스프링과 클로 나사' },
+  'nut-check': { C: NutCheck, caption: '너트 높이 점검' },
+  'fret-end': { C: FretEnd, caption: '튀어나온 프렛 끝 다듬기' },
+  'neck-shim': { C: NeckShim, caption: '볼트온 넥 심(shim)' },
+  'floyd-parts': { C: FloydParts, caption: '플로이드로즈의 두 잠금 장치' },
 } satisfies Record<string, { C: (p: { k: Ink }) => ReactNode; caption: string }>;
 
 export type IllustrationKey = keyof typeof registry;
