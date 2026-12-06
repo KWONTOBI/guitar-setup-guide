@@ -6,6 +6,7 @@ import { noise, strapButton } from './guides/l1-small-fixes';
 import { action, intonation, pickupHeight } from './guides/l2-bridge';
 import { neckRelief } from './guides/l2-neck';
 import { fretEnds, neckShim, nutCheck } from './guides/l3-nut-frets';
+import { soldering } from './guides/l3-solder';
 import { floydRestring, tremSprings } from './guides/l3-tremolo';
 import { choosingShop, cracks, electronics, finishChip, fretWork, neckIssues, nutWork, screwHoles } from './guides/l4-shop';
 
@@ -26,6 +27,7 @@ export const guides: Guide[] = [
   nutCheck,
   neckShim,
   fretEnds,
+  soldering,
   choosingShop,
   fretWork,
   nutWork,

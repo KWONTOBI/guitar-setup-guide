@@ -542,6 +542,36 @@ function FretRocker({ k }: { k: Ink }) {
   );
 }
 
+/** 좋은 납땜과 냉납 */
+function SolderJoint({ k }: { k: Ink }) {
+  const lug = (x: number) => (
+    <G>
+      <Rect x={x - 10} y={96} width={20} height={50} rx={3} fill={k.metal} />
+      <Circle cx={x} cy={108} r={4} fill={k.line} opacity={0.5} />
+    </G>
+  );
+  return (
+    <G>
+      {/* 좋은 납땜 */}
+      {lug(90)}
+      <Line x1={30} y1={70} x2={88} y2={106} stroke={k.accent} strokeWidth={3} />
+      <Path d="M72 120 Q90 86 108 120 Z" fill={k.metal} stroke={k.line} strokeWidth={1} opacity={0.95} />
+      <Path d="M82 112 Q88 100 94 108" stroke="#ffffff" strokeWidth={2} fill="none" opacity={0.9} />
+      <Label x={90} y={40} color={k.good} bold>좋은 납땜</Label>
+      <Label x={90} y={164} color={k.text} size={10}>반짝이고 매끈한 산 모양</Label>
+      {/* 냉납 */}
+      {lug(230)}
+      <Line x1={170} y1={70} x2={228} y2={106} stroke={k.accent} strokeWidth={3} />
+      <Circle cx={232} cy={104} r={14} fill={k.line} opacity={0.45} />
+      <Circle cx={226} cy={100} r={2} fill={k.line} opacity={0.4} />
+      <Circle cx={238} cy={108} r={2} fill={k.line} opacity={0.4} />
+      <Label x={230} y={40} color={k.bad} bold>냉납</Label>
+      <Label x={230} y={164} color={k.text} size={10}>회색 방울처럼 얹혀 있음</Label>
+      <Label x={160} y={178} color={k.text} size={9}>인두는 선과 단자에 함께 대고, 실납은 그 반대편에</Label>
+    </G>
+  );
+}
+
 /* ---------- 레지스트리 ---------- */
 
 const registry = {
@@ -567,6 +597,7 @@ const registry = {
   'neck-shim': { C: NeckShim, caption: '볼트온 넥 심(shim)' },
   'floyd-parts': { C: FloydParts, caption: '플로이드로즈의 두 잠금 장치' },
   'fret-rocker': { C: FretRocker, caption: '프렛 로커로 높은 프렛 찾기' },
+  'solder-joint': { C: SolderJoint, caption: '좋은 납땜과 냉납' },
 } satisfies Record<string, { C: (p: { k: Ink }) => ReactNode; caption: string }>;
 
 export type IllustrationKey = keyof typeof registry;
