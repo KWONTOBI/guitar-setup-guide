@@ -43,7 +43,7 @@ export default function EditInstrument() {
 
   return (
     <>
-      <Stack.Screen options={{ title: existing ? '악기 정보 수정' : '악기 추가' }} />
+      <Stack.Screen options={{ title: existing ? '기타 정보 수정' : '기타 추가' }} />
       <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
         <Field label="이름" value={f.name} onChange={(v) => set({ name: v })} placeholder="예: 검은 스트랫" />
 
@@ -95,10 +95,10 @@ export default function EditInstrument() {
         <Button label="저장" onPress={submit} disabled={!f.name.trim()} />
         {existing ? (
           <Button
-            label="이 악기 삭제"
+            label="이 기타 삭제"
             kind="danger"
             onPress={() =>
-              confirm('악기를 삭제할까요?', '이 악기의 측정 기록도 함께 지워져요.', () => {
+              confirm('기타를 삭제할까요?', '이 기타의 셋업 노트도 함께 지워져요.', () => {
                 removeInstrument(existing.id);
                 router.dismissTo('/my');
               })

@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
   field: { gap: 6 },
   label: { fontSize: 14, fontWeight: '700' },
   inputRow: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 12, paddingHorizontal: 12 },
-  input: { flex: 1, fontSize: 16, paddingVertical: 12 },
+  input: { flex: 1, minWidth: 0, fontSize: 16, paddingVertical: 12 },
   unit: { fontSize: 15, marginLeft: 6 },
   hint: { fontSize: 12, lineHeight: 17 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },

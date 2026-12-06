@@ -95,7 +95,7 @@ export default function Care() {
       </Card>
 
       <Callout kind="tip">
-        휴대폰에는 습도 센서가 없어서 디지털 습도계가 필요해요. 악기를 두는 방이나 케이스 안에 두고, 잰 값을 측정 기록에 남겨 주세요.
+        휴대폰에는 습도 센서가 없어서 디지털 습도계가 필요해요. 악기를 두는 방이나 케이스 안에 두고, 잰 값을 셋업 노트에 남겨 주세요.
       </Callout>
 
       <H2>내 악기 주변 습도</H2>
@@ -117,7 +117,7 @@ export default function Care() {
           );
         })
       ) : (
-        <Text style={[styles.text, { color: p.muted }]}>측정 기록에 습도를 적으면 여기에 모여요.</Text>
+        <Text style={[styles.text, { color: p.muted }]}>셋업 노트에 습도를 적으면 여기에 모여요.</Text>
       )}
       <Pressable onPress={() => router.push('/my/log')}>
         <Text style={[styles.link, { color: p.accent }]}>＋ 오늘 습도 기록하기</Text>

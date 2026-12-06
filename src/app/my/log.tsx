@@ -1,16 +1,16 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { guides } from '@/content';
 import { specById, targetsOf } from '@/content/targets';
-import { newId, today, useGarage, type Measurement } from '@/state/garage';
+import { newId, today, trussText, useGarage, type Measurement } from '@/state/garage';
 import { Button, Chips, Field, toNum } from '@/ui/form';
 import { usePalette } from '@/ui/theme';
 
 const str = (v?: number) => (v === undefined ? '' : String(v));
 
-/** 측정 기록 추가·수정 */
+/** 셋업 노트 쓰기·수정 */
 export default function LogMeasurement() {
   const p = usePalette();
   const params = useLocalSearchParams<{ instrument?: string; id?: string; work?: string }>();
@@ -32,13 +32,24 @@ export default function LogMeasurement() {
   const [humidity, setHumidity] = useState(str(existing?.humidity));
   const [work, setWork] = useState<string[]>(existing?.work ?? (params.work ? [params.work] : []));
   const [memo, setMemo] = useState(existing?.memo ?? '');
+  const [strings, setStrings] = useState(existing?.strings ?? '');
+  const [tuning, setTuning] = useState(existing?.tuning ?? '');
+  const [trussDir, setTrussDir] = useState<'tighten' | 'loosen' | 'none'>(
+    existing?.truss ? (existing.truss > 0 ? 'tighten' : 'loosen') : 'none',
+  );
+  const [trussN, setTrussN] = useState(existing?.truss ? String(Math.abs(existing.truss)) : '1');
+  const pu = existing?.pickup;
+  const [puNB, setPuNB] = useState(str(pu?.neckBass));
+  const [puNT, setPuNT] = useState(str(pu?.neckTreble));
+  const [puBB, setPuBB] = useState(str(pu?.bridgeBass));
+  const [puBT, setPuBT] = useState(str(pu?.bridgeTreble));
 
   if (!instruments.length) {
     return (
       <ScrollView contentContainerStyle={styles.page}>
-        <Stack.Screen options={{ title: '측정 기록' }} />
-        <Text style={[styles.text, { color: p.text }]}>먼저 악기를 등록해 주세요. 기록은 악기별로 저장돼요.</Text>
-        <Button label="＋ 악기 추가" onPress={() => router.replace({ pathname: '/my/edit', params: params.work ? { thenLog: '1', work: params.work } : { thenLog: '1' } })} />
+        <Stack.Screen options={{ title: '셋업 노트' }} />
+        <Text style={[styles.text, { color: p.text }]}>먼저 기타를 등록해 주세요. 노트는 기타마다 따로 저장돼요.</Text>
+        <Button label="＋ 기타 추가" onPress={() => router.replace({ pathname: '/my/edit', params: params.work ? { thenLog: '1', work: params.work } : { thenLog: '1' } })} />
       </ScrollView>
     );
   }
@@ -47,6 +58,15 @@ export default function LogMeasurement() {
     .filter((g) => g.level <= 3 && (!inst || g.instruments.includes(inst.kind)))
     .map((g) => ({ id: g.id, label: g.title }));
   const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date);
+
+  const trussVal = trussDir === 'none' ? undefined : (toNum(trussN) ?? 0) * (trussDir === 'tighten' ? 1 : -1);
+  const pickup = {
+    neckBass: toNum(puNB),
+    neckTreble: toNum(puNT),
+    bridgeBass: toNum(puBB),
+    bridgeTreble: toNum(puBT),
+  };
+  const hasPickup = Object.values(pickup).some((v) => v !== undefined);
 
   const submit = () => {
     if (!instId) return;
@@ -61,9 +81,19 @@ export default function LogMeasurement() {
       nutGap: toNum(nut),
       humidity: toNum(humidity),
       work: work.length ? work : undefined,
+      strings: strings.trim() || undefined,
+      tuning: tuning.trim() || undefined,
+      truss: trussVal || undefined,
+      pickup: hasPickup ? pickup : undefined,
       memo: memo.trim() || undefined,
     };
-    saveMeasurement(m);
+    // 가장 최근 노트라면 악기 정보의 줄·튜닝도 따라 바꿈
+    const latest = !measurements.some((x) => x.instrumentId === instId && x.id !== m.id && x.date > date);
+    const instPatch =
+      inst && latest && (m.strings || m.tuning)
+        ? { ...inst, stringGauge: m.strings ?? inst.stringGauge, tuning: m.tuning ?? inst.tuning }
+        : undefined;
+    saveMeasurement(m, instPatch);
     if (existing || params.instrument) router.back();
     else router.replace({ pathname: '/my/[id]', params: { id: instId } });
   };
@@ -73,17 +103,19 @@ export default function LogMeasurement() {
 
   return (
     <>
-      <Stack.Screen options={{ title: existing ? '기록 수정' : '측정 기록' }} />
+      <Stack.Screen options={{ title: existing ? '노트 수정' : '셋업 노트' }} />
       <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
         {instruments.length > 1 && !existing ? (
           <>
-            <Text style={[styles.label, { color: p.text }]}>악기</Text>
+            <Text style={[styles.label, { color: p.text }]}>기타</Text>
             <Chips options={instruments.map((i) => ({ id: i.id, label: i.name }))} selected={instId ? [instId] : []} onToggle={setInstId} />
           </>
         ) : null}
 
         <Field label="날짜" value={date} onChange={setDate} placeholder="YYYY-MM-DD" hint={validDate ? undefined : '2026-12-06 형식으로 적어 주세요'} />
-        <Text style={[styles.small, { color: p.muted }]}>재지 않은 칸은 비워 두세요.</Text>
+        <Text style={[styles.small, { color: p.muted }]}>모든 칸은 선택이에요. 한 것만 적고 나머지는 비워 두세요.</Text>
+
+        <Text style={[styles.section, { color: p.text }]}>잰 값</Text>
         <Field label="넥 휨" value={relief} onChange={setRelief} unit="mm" keyboardType="decimal-pad" placeholder="예: 0.25" hint={hintFor(t.relief)} />
         <Field label="줄 높이를 잰 프렛" value={fret} onChange={setFret} unit="프렛" keyboardType="number-pad" />
         <Field label="줄 높이 · 저음 쪽" value={bass} onChange={setBass} unit="mm" keyboardType="decimal-pad" placeholder="예: 1.8" hint={hintFor(t.actionBass)} />
@@ -91,10 +123,44 @@ export default function LogMeasurement() {
         <Field label="너트 틈 (3프렛 누르고 1프렛 위)" value={nut} onChange={setNut} unit="mm" keyboardType="decimal-pad" placeholder="예: 0.08" />
         <Field label="방 습도" value={humidity} onChange={setHumidity} unit="%" keyboardType="number-pad" placeholder="예: 45" />
 
+        <Text style={[styles.section, { color: p.text }]}>바꾼 것</Text>
         <Text style={[styles.label, { color: p.text }]}>이날 한 작업</Text>
         <Chips options={workOptions} selected={work} onToggle={(w) => setWork(work.includes(w) ? work.filter((x) => x !== w) : [...work, w])} />
+        <Field label="새로 건 줄" value={strings} onChange={setStrings} placeholder={inst?.kind === 'bass' ? '예: 45-105 니켈' : '예: 10-46 니켈'} hint={inst?.stringGauge ? `지금 기록된 줄: ${inst.stringGauge}` : undefined} />
+        <Field label="튜닝" value={tuning} onChange={setTuning} placeholder="예: 스탠더드, 드롭 D, 반음 내림" />
 
-        <Field label="메모" value={memo} onChange={setMemo} multiline placeholder="예: 트러스로드 1/16바퀴 조임, 10-46 새 줄" />
+        <Text style={[styles.label, { color: p.text }]}>트러스로드</Text>
+        <Chips
+          options={[
+            { id: 'none' as const, label: '안 돌림' },
+            { id: 'tighten' as const, label: '조임 (시계 방향)' },
+            { id: 'loosen' as const, label: '풀기 (반시계 방향)' },
+          ]}
+          selected={[trussDir]}
+          onToggle={setTrussDir}
+        />
+        {trussDir !== 'none' ? (
+          <Field
+            label="돌린 양"
+            value={trussN}
+            onChange={setTrussN}
+            unit="× 1/16바퀴"
+            keyboardType="number-pad"
+            hint={trussVal ? trussText(trussVal) : '1 = 1/16바퀴(22.5°), 2 = 1/8바퀴(45°), 4 = 1/4바퀴(90°)'}
+          />
+        ) : null}
+
+        <Text style={[styles.label, { color: p.text }]}>픽업 높이</Text>
+        <Text style={[styles.small, { color: p.muted }]}>맨 끝 프렛을 누른 채 줄 아랫면에서 폴피스까지 잰 값</Text>
+        <View style={styles.grid}>
+          <View style={styles.cell}><Field label="넥 · 저음" value={puNB} onChange={setPuNB} unit="mm" keyboardType="decimal-pad" /></View>
+          <View style={styles.cell}><Field label="넥 · 고음" value={puNT} onChange={setPuNT} unit="mm" keyboardType="decimal-pad" /></View>
+          <View style={styles.cell}><Field label="브릿지 · 저음" value={puBB} onChange={setPuBB} unit="mm" keyboardType="decimal-pad" /></View>
+          <View style={styles.cell}><Field label="브릿지 · 고음" value={puBT} onChange={setPuBT} unit="mm" keyboardType="decimal-pad" /></View>
+        </View>
+
+
+        <Field label="메모" value={memo} onChange={setMemo} multiline placeholder="예: 버징이 사라짐. 3번 줄 인토네이션이 조금 높음. 다음엔 브릿지 새들 살짝 뒤로." />
         <Button label="저장" onPress={submit} disabled={!instId || !validDate} />
       </ScrollView>
     </>
@@ -106,4 +172,7 @@ const styles = StyleSheet.create({
   label: { fontSize: 14, fontWeight: '700' },
   text: { fontSize: 15, lineHeight: 22 },
   small: { fontSize: 13 },
+  section: { fontSize: 17, fontWeight: '800', marginTop: 8 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  cell: { width: '48%', flexGrow: 1 },
 });

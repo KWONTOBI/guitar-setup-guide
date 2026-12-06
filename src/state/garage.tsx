@@ -35,6 +35,14 @@ export interface Measurement {
   humidity?: number; // %
   /** 이날 한 작업 (가이드 id) */
   work?: string[];
+  /** 새로 건 줄 (예: 10-46) */
+  strings?: string;
+  /** 바꾼 튜닝 */
+  tuning?: string;
+  /** 트러스로드 조정량: 1/16바퀴 단위, + 조임 / − 풀기 */
+  truss?: number;
+  /** 픽업 높이 (맨 끝 프렛을 눌렀을 때 줄 아래~폴피스, mm) */
+  pickup?: { neckBass?: number; neckTreble?: number; bridgeBass?: number; bridgeTreble?: number };
   memo?: string;
 }
 
@@ -70,7 +78,8 @@ export function today(): string {
 interface Garage extends Data {
   saveInstrument: (i: MyInstrument) => void;
   removeInstrument: (id: string) => void;
-  saveMeasurement: (m: Measurement) => void;
+  /** 기록 저장. inst를 주면 악기 정보(줄·튜닝)도 함께 갱신 */
+  saveMeasurement: (m: Measurement, inst?: MyInstrument) => void;
   removeMeasurement: (id: string) => void;
 }
 
@@ -96,7 +105,11 @@ export function GarageProvider({ children }: { children: ReactNode }) {
         instruments: data.instruments.filter((x) => x.id !== id),
         measurements: data.measurements.filter((m) => m.instrumentId !== id),
       }),
-    saveMeasurement: (m) => commit({ ...data, measurements: upsert(data.measurements, m) }),
+    saveMeasurement: (m, inst) =>
+      commit({
+        instruments: inst ? upsert(data.instruments, inst) : data.instruments,
+        measurements: upsert(data.measurements, m),
+      }),
     removeMeasurement: (id) => commit({ ...data, measurements: data.measurements.filter((m) => m.id !== id) }),
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
@@ -113,4 +126,32 @@ export function historyOf(all: Measurement[], instrumentId: string): Measurement
   return all
     .filter((m) => m.instrumentId === instrumentId)
     .sort((a, b) => (a.date === b.date ? b.id.localeCompare(a.id) : b.date.localeCompare(a.date)));
+}
+
+/** 1/16바퀴 단위를 읽기 쉬운 말로: 2 → "조임 1/8바퀴(45°)" */
+export function trussText(n: number): string {
+  const a = Math.abs(n);
+  const whole = Math.floor(a / 16);
+  let num = a % 16;
+  let den = 16;
+  while (num && num % 2 === 0) {
+    num /= 2;
+    den /= 2;
+  }
+  const amount = [whole ? `${whole}` : '', num ? `${num}/${den}` : ''].filter(Boolean).join('과 ');
+  return `${n > 0 ? '조임' : '풀기'} ${amount}바퀴(${Math.round(a * 22.5 * 10) / 10}°)`;
+}
+
+/** 마지막으로 줄을 간 기록 */
+export function lastRestring(all: Measurement[], instrumentId: string): Measurement | undefined {
+  return historyOf(all, instrumentId).find((m) => m.strings || m.work?.includes('restring'));
+}
+
+/** 오늘까지 지난 날 수 */
+export function daysSince(date: string): number {
+  const [y, mo, d] = date.split('-').map(Number);
+  const then = new Date(y, mo - 1, d).getTime();
+  const now = new Date();
+  const t = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  return Math.round((t - then) / 86400000);
 }

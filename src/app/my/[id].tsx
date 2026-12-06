@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { getGuide, instrumentLabel } from '@/content';
 import { humidityStatus } from '@/content/humidity';
 import { compare, specById, targetsOf, type Target } from '@/content/targets';
-import { historyOf, useGarage, type Measurement } from '@/state/garage';
+import { daysSince, historyOf, lastRestring, trussText, useGarage, type Measurement } from '@/state/garage';
 import { Callout } from '@/ui/callout';
 import { confirm } from '@/ui/confirm';
 import { Button } from '@/ui/form';
@@ -55,7 +55,7 @@ function Record({ m, prev }: { m: Measurement; prev?: Measurement }) {
         <Pressable onPress={() => router.push({ pathname: '/my/log', params: { instrument: m.instrumentId, id: m.id } })}>
           <Text style={{ color: p.accent, fontWeight: '700' }}>수정</Text>
         </Pressable>
-        <Pressable onPress={() => confirm('기록을 삭제할까요?', m.date, () => removeMeasurement(m.id))}>
+        <Pressable onPress={() => confirm('노트를 삭제할까요?', m.date, () => removeMeasurement(m.id))}>
           <Text style={{ color: p.cautionText, fontWeight: '700' }}>삭제</Text>
         </Pressable>
       </View>
@@ -70,6 +70,20 @@ function Record({ m, prev }: { m: Measurement; prev?: Measurement }) {
             </Text>
           );
         })}
+      {m.strings ? <Text style={{ color: p.text, fontSize: 14 }}>새 줄 {m.strings}</Text> : null}
+      {m.tuning ? <Text style={{ color: p.text, fontSize: 14 }}>튜닝 {m.tuning}</Text> : null}
+      {m.truss ? <Text style={{ color: p.text, fontSize: 14 }}>트러스로드 {trussText(m.truss)}</Text> : null}
+      {m.pickup ? (
+        <Text style={{ color: p.text, fontSize: 14 }}>
+          픽업 높이{' '}
+          {[
+            m.pickup.neckBass != null || m.pickup.neckTreble != null ? `넥 ${fmt(m.pickup.neckBass)} / ${fmt(m.pickup.neckTreble)}` : null,
+            m.pickup.bridgeBass != null || m.pickup.bridgeTreble != null ? `브릿지 ${fmt(m.pickup.bridgeBass)} / ${fmt(m.pickup.bridgeTreble)}` : null,
+          ]
+            .filter(Boolean)
+            .join(' · ')}
+        </Text>
+      ) : null}
       {m.work?.length ? (
         <Text style={{ color: p.muted, fontSize: 13 }}>
           한 작업: {m.work.map((w) => getGuide(w)?.title ?? w).join(', ')}
@@ -86,10 +100,12 @@ export default function InstrumentDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { instruments, measurements } = useGarage();
   const inst = instruments.find((i) => i.id === id);
-  if (!inst) return <Text style={{ color: p.text, padding: 16 }}>악기를 찾을 수 없어요.</Text>;
+  if (!inst) return <Text style={{ color: p.text, padding: 16 }}>기타를 찾을 수 없어요.</Text>;
 
   const hist = historyOf(measurements, inst.id);
-  const last = hist[0];
+  const last = hist.find((m) => m.relief !== undefined || m.actionBass !== undefined || m.actionTreble !== undefined) ?? hist[0];
+  const rs = lastRestring(measurements, inst.id);
+  const rsDays = rs ? daysSince(rs.date) : undefined;
   const spec = specById(inst.specId);
   const t = targetsOf(spec);
   const restring = getGuide('restring');
@@ -117,6 +133,15 @@ export default function InstrumentDetail() {
                 <Text style={{ color: p.text, flex: 1, fontSize: 14 }}>{v}</Text>
               </View>
             ))}
+          {rs ? (
+            <View style={styles.trow}>
+              <Text style={[styles.tlabel, { color: p.muted }]}>마지막 줄 교체</Text>
+              <Text style={{ color: p.text, flex: 1, fontSize: 14 }}>
+                {rs.date}
+                {rsDays !== undefined && rsDays >= 0 ? ` (${rsDays === 0 ? '오늘' : `${rsDays}일 전`})` : ''}
+              </Text>
+            </View>
+          ) : null}
           <Pressable onPress={() => router.push({ pathname: '/my/edit', params: { id: inst.id } })}>
             <Text style={{ color: p.accent, fontWeight: '700' }}>정보 수정</Text>
           </Pressable>
@@ -145,7 +170,7 @@ export default function InstrumentDetail() {
           ) : null;
         })()}
 
-        <Button label="＋ 측정 기록 추가" onPress={() => router.push({ pathname: '/my/log', params: { instrument: inst.id } })} />
+        <Button label="＋ 셋업 노트 쓰기" onPress={() => router.push({ pathname: '/my/log', params: { instrument: inst.id } })} />
         {inst.bridge && inst.tuner ? (
           <Button
             kind="secondary"
@@ -159,12 +184,12 @@ export default function InstrumentDetail() {
           />
         ) : null}
 
-        <H2>기록</H2>
+        <H2>셋업 노트</H2>
         {hist.length ? (
           hist.map((m, i) => <Record key={m.id} m={m} prev={hist[i + 1]} />)
         ) : (
           <Text style={[styles.sub, { color: p.muted }]}>
-            넥 휨·줄 높이 가이드를 따라 잰 값을 남겨 보세요. 계절이 바뀔 때마다 한 번씩 재면 넥이 움직이는 흐름이 보여요.
+            언제 무엇을 어떻게 바꿨는지 적어 두세요. 줄 교체, 트러스로드 조정, 픽업 높이, 잰 값까지 한곳에 모이면 다음 셋업 때 그대로 따라 할 수 있고, 계절마다 넥이 어떻게 움직이는지도 보여요.
           </Text>
         )}
       </ScrollView>

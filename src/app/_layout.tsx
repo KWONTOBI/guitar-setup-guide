@@ -30,10 +30,10 @@ export default function RootLayout() {
         <Stack.Screen name="care" options={{ title: '습도 관리' }} />
         <Stack.Screen name="learn/index" options={{ title: '기초 지식' }} />
         <Stack.Screen name="learn/[id]" options={{ title: '' }} />
-        <Stack.Screen name="my/index" options={{ title: '내 악기' }} />
+        <Stack.Screen name="my/index" options={{ title: '내 기타' }} />
         <Stack.Screen name="my/[id]" options={{ title: '' }} />
-        <Stack.Screen name="my/edit" options={{ title: '악기 추가' }} />
-        <Stack.Screen name="my/log" options={{ title: '측정 기록' }} />
+        <Stack.Screen name="my/edit" options={{ title: '기타 추가' }} />
+        <Stack.Screen name="my/log" options={{ title: '셋업 노트' }} />
       </Stack>
       </GarageProvider>
     </InstrumentProvider>

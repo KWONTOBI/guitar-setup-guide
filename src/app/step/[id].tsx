@@ -71,8 +71,8 @@ export default function StepRunner() {
             onPress={() => router.push({ pathname: '/my/log', params: { work: guide.id } })}
             style={[styles.log, { borderColor: p.accent }]}
             accessibilityRole="button">
-            <Text style={[styles.logText, { color: p.accent }]}>＋ 내 악기 기록에 남기기</Text>
-            <Text style={[styles.logSub, { color: p.muted }]}>잰 값과 오늘 한 작업을 날짜별로 저장해요</Text>
+            <Text style={[styles.logText, { color: p.accent }]}>＋ 셋업 노트에 남기기</Text>
+            <Text style={[styles.logSub, { color: p.muted }]}>오늘 한 작업과 잰 값을 내 기타 노트에 날짜별로 저장해요</Text>
           </Pressable>
         ) : null}
       </ScrollView>

@@ -8,7 +8,7 @@ import { InstrumentToggle } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
 
 const shortcuts: { icon: string; label: string; href: Href }[] = [
-  { icon: '🎸', label: '내 악기', href: '/my' },
+  { icon: '🎸', label: '내 기타 노트', href: '/my' },
   { icon: '🎵', label: '튜너', href: '/tuner' },
   { icon: '💧', label: '습도 관리', href: '/care' },
   { icon: '🧰', label: '공구 모음', href: '/tools' },
