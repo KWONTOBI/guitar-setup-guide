@@ -1,1 +1,1219 @@
-[]
+[
+ {
+  "id": "spec-0",
+  "ko": {
+   "models": "지판 곡률이 7.25\"인 Fender 일렉트릭 기타 (스트라토캐스터, 텔레캐스터 등)",
+   "fingerboardRadius": "7.25\"",
+   "neckRelief": {
+    "value": "0.012\"",
+    "measuredAt": "8프렛",
+    "method": "1프렛에 카포를 끼우고 6번 줄(낮은 E)을 마지막 프렛에서 누른 뒤, 필러 게이지로 줄 아랫면과 8프렛 윗면 사이 간격을 재요."
+   },
+   "actionBass": {
+    "value": "5/64\"",
+    "side": "저음 쪽 (6번 줄)"
+   },
+   "actionTreble": {
+    "value": "4/64\"",
+    "side": "고음 쪽 (1번 줄)"
+   },
+   "actionMethod": "줄 아랫면부터 17프렛 윗면까지 6\" 자로 재요. 기타는 튜닝된 상태여야 해요.",
+   "pickupHeight": {
+    "method": "모든 줄을 마지막 프렛에서 누른 상태로 1번 줄(높은 E)과 6번 줄(낮은 E)의 아랫면부터 폴피스 윗면까지 재요. 픽업 셀렉터는 가운데, 볼륨/톤은 최대로 두고 맞춥니다.",
+    "values": [
+     {
+      "pickupType": "Texas Special",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "Vintage Style (싱글코일)",
+      "bass": "6/64\"",
+      "treble": "5/64\""
+     },
+     {
+      "pickupType": "Noiseless",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "스탠다드 싱글코일",
+      "bass": "5/64\"",
+      "treble": "4/64\""
+     },
+     {
+      "pickupType": "험버커",
+      "bass": "4/64\"",
+      "treble": "4/64\""
+     },
+     {
+      "pickupType": "Lace Sensor",
+      "bass": "취향대로",
+      "treble": "취향대로"
+     }
+    ]
+   },
+   "intonationMethod": "사전 설정: 너트부터 12프렛 중앙까지 잰 값을 두 배 하면 스케일 길이예요. 1번 줄 새들을 스케일 길이에 맞추고, 2번 새들은 2번 줄 굵기(예: .011\")만큼 뒤로, 3번 새들은 2번보다 3번 줄 굵기만큼 더 뒤로, 4번은 2번과 나란히, 5번/6번은 2번/3번과 같은 방식으로 둡니다. 그다음 12프렛 하모닉과 12프렛을 누른 음을 비교해 미세 조정해요.",
+   "otherSpecs": {
+    "tremoloFloat": {
+     "value": "브리지 뒤쪽이 약 1/8\" 뜨도록 (스트랫 스타일 2점 지지/싱크로나이즈드 트레몰로)",
+     "note": "브리지를 바디에 밀착시킨 상태에서 피벗 스크루를 조절해 플레이트가 평평하게 앉도록 한 뒤, 스프링 클로 나사로 각도를 맞춰요."
+    },
+    "stringBreakAngle": "브리지 새들 위에서 최소 30도 이상 (사용자 매뉴얼)",
+    "note": "Fender: '최소 사양이며, 가이드일 뿐 절대적인 규칙으로 받아들일 필요는 없습니다'. 사양은 공장 출고 시 줄 굵기를 기준으로 해요."
+   },
+   "retrievedNote": "Fender 고객지원 'What are factory setup specs?' 표(넥 곡률 / 8프렛 넥 휨 / 17프렛 줄 높이): 7.25\": 0.012\", 저음 쪽 5/64\", 고음 쪽 4/64\". 픽업 높이 표는 Fender 사용자 매뉴얼(Fender_ElectricGuitars_Manual.pdf), 트레몰로 내용은 Fender 스트랫 셋업 고객지원 문서에서 가져왔어요. 참고: support.fender.com 페이지는 직접 접속 시 HTTP 403을 반환해 표 값은 공식 페이지의 검색 결과 발췌로 확인했고, 사용자 매뉴얼 PDF는 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-1",
+  "ko": {
+   "models": "지판 곡률이 9.5\" - 12\"인 Fender 일렉트릭 기타 (스트라토캐스터, 텔레캐스터 등)",
+   "fingerboardRadius": "9.5\" - 12\"",
+   "neckRelief": {
+    "value": "0.010\"",
+    "measuredAt": "8프렛",
+    "method": "1프렛에 카포를 끼우고 6번 줄(낮은 E)을 마지막 프렛에서 누른 뒤, 필러 게이지로 줄 아랫면과 8프렛 윗면 사이 간격을 재요."
+   },
+   "actionBass": {
+    "value": "4/64\"",
+    "side": "저음 쪽 (6번 줄)"
+   },
+   "actionTreble": {
+    "value": "4/64\"",
+    "side": "고음 쪽 (1번 줄)"
+   },
+   "actionMethod": "줄 아랫면부터 17프렛 윗면까지 6\" 자로 재요. 기타는 튜닝된 상태여야 해요.",
+   "pickupHeight": {
+    "method": "모든 줄을 마지막 프렛에서 누른 상태로 1번 줄(높은 E)과 6번 줄(낮은 E)의 아랫면부터 폴피스 윗면까지 재요. 픽업 셀렉터는 가운데, 볼륨/톤은 최대로 두고 맞춥니다.",
+    "values": [
+     {
+      "pickupType": "Texas Special",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "Vintage Style (싱글코일)",
+      "bass": "6/64\"",
+      "treble": "5/64\""
+     },
+     {
+      "pickupType": "Noiseless",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "스탠다드 싱글코일",
+      "bass": "5/64\"",
+      "treble": "4/64\""
+     },
+     {
+      "pickupType": "험버커",
+      "bass": "4/64\"",
+      "treble": "4/64\""
+     },
+     {
+      "pickupType": "Lace Sensor",
+      "bass": "취향대로",
+      "treble": "취향대로"
+     }
+    ]
+   },
+   "intonationMethod": "사전 설정: 너트부터 12프렛 중앙까지 잰 값을 두 배 하면 스케일 길이예요. 1번 줄 새들을 스케일 길이에 맞추고, 2번 새들은 2번 줄 굵기(예: .011\")만큼 뒤로, 3번 새들은 2번보다 3번 줄 굵기만큼 더 뒤로, 4번은 2번과 나란히, 5번/6번은 2번/3번과 같은 방식으로 둡니다. 그다음 12프렛 하모닉과 12프렛을 누른 음을 비교해 미세 조정해요.",
+   "otherSpecs": {
+    "tremoloFloat": {
+     "value": "브리지 뒤쪽이 약 1/8\" 뜨도록 (스트랫 스타일 2점 지지/싱크로나이즈드 트레몰로)",
+     "note": "브리지를 바디에 밀착시킨 상태에서 피벗 스크루를 조절해 플레이트가 평평하게 앉도록 한 뒤, 스프링 클로 나사로 각도를 맞춰요."
+    },
+    "stringBreakAngle": "브리지 새들 위에서 최소 30도 이상 (사용자 매뉴얼)",
+    "note": "Fender: '최소 사양이며, 가이드일 뿐 절대적인 규칙으로 받아들일 필요는 없습니다'. 사양은 공장 출고 시 줄 굵기를 기준으로 해요."
+   },
+   "retrievedNote": "Fender 고객지원 'What are factory setup specs?' 표(넥 곡률 / 8프렛 넥 휨 / 17프렛 줄 높이): 9.5\" - 12\": 0.010\", 저음 쪽 4/64\", 고음 쪽 4/64\". 픽업 높이 표는 Fender 사용자 매뉴얼(Fender_ElectricGuitars_Manual.pdf), 트레몰로 내용은 Fender 스트랫 셋업 고객지원 문서에서 가져왔어요. 참고: support.fender.com 페이지는 직접 접속 시 HTTP 403을 반환해 표 값은 공식 페이지의 검색 결과 발췌로 확인했고, 사용자 매뉴얼 PDF는 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-2",
+  "ko": {
+   "models": "지판 곡률이 15\" - 17\"인 Fender 일렉트릭 기타 (스트라토캐스터, 텔레캐스터 등)",
+   "fingerboardRadius": "15\" - 17\"",
+   "neckRelief": {
+    "value": "0.008\"",
+    "measuredAt": "8프렛",
+    "method": "1프렛에 카포를 끼우고 6번 줄(낮은 E)을 마지막 프렛에서 누른 뒤, 필러 게이지로 줄 아랫면과 8프렛 윗면 사이 간격을 재요."
+   },
+   "actionBass": {
+    "value": "4/64\"",
+    "side": "저음 쪽 (6번 줄)"
+   },
+   "actionTreble": {
+    "value": "3/64\"",
+    "side": "고음 쪽 (1번 줄)"
+   },
+   "actionMethod": "줄 아랫면부터 17프렛 윗면까지 6\" 자로 재요. 기타는 튜닝된 상태여야 해요.",
+   "pickupHeight": {
+    "method": "모든 줄을 마지막 프렛에서 누른 상태로 1번 줄(높은 E)과 6번 줄(낮은 E)의 아랫면부터 폴피스 윗면까지 재요. 픽업 셀렉터는 가운데, 볼륨/톤은 최대로 두고 맞춥니다.",
+    "values": [
+     {
+      "pickupType": "Texas Special",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "Vintage Style (싱글코일)",
+      "bass": "6/64\"",
+      "treble": "5/64\""
+     },
+     {
+      "pickupType": "Noiseless",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "스탠다드 싱글코일",
+      "bass": "5/64\"",
+      "treble": "4/64\""
+     },
+     {
+      "pickupType": "험버커",
+      "bass": "4/64\"",
+      "treble": "4/64\""
+     },
+     {
+      "pickupType": "Lace Sensor",
+      "bass": "취향대로",
+      "treble": "취향대로"
+     }
+    ]
+   },
+   "intonationMethod": "사전 설정: 너트부터 12프렛 중앙까지 잰 값을 두 배 하면 스케일 길이예요. 1번 줄 새들을 스케일 길이에 맞추고, 2번 새들은 2번 줄 굵기(예: .011\")만큼 뒤로, 3번 새들은 2번보다 3번 줄 굵기만큼 더 뒤로, 4번은 2번과 나란히, 5번/6번은 2번/3번과 같은 방식으로 둡니다. 그다음 12프렛 하모닉과 12프렛을 누른 음을 비교해 미세 조정해요.",
+   "otherSpecs": {
+    "tremoloFloat": {
+     "value": "브리지 뒤쪽이 약 1/8\" 뜨도록 (스트랫 스타일 2점 지지/싱크로나이즈드 트레몰로)",
+     "note": "브리지를 바디에 밀착시킨 상태에서 피벗 스크루를 조절해 플레이트가 평평하게 앉도록 한 뒤, 스프링 클로 나사로 각도를 맞춰요."
+    },
+    "stringBreakAngle": "브리지 새들 위에서 최소 30도 이상 (사용자 매뉴얼)",
+    "note": "Fender: '최소 사양이며, 가이드일 뿐 절대적인 규칙으로 받아들일 필요는 없습니다'. 사양은 공장 출고 시 줄 굵기를 기준으로 해요."
+   },
+   "retrievedNote": "Fender 고객지원 'What are factory setup specs?' 표(넥 곡률 / 8프렛 넥 휨 / 17프렛 줄 높이): 15\" - 17\": 0.008\", 저음 쪽 4/64\", 고음 쪽 3/64\". 픽업 높이 표는 Fender 사용자 매뉴얼(Fender_ElectricGuitars_Manual.pdf), 트레몰로 내용은 Fender 스트랫 셋업 고객지원 문서에서 가져왔어요. 참고: support.fender.com 페이지는 직접 접속 시 HTTP 403을 반환해 표 값은 공식 페이지의 검색 결과 발췌로 확인했고, 사용자 매뉴얼 PDF는 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-3",
+  "ko": {
+   "models": "지판 곡률이 7.25\"인 Fender 베이스 기타 (프레시전 베이스, 재즈 베이스 등)",
+   "fingerboardRadius": "7.25\"",
+   "neckRelief": {
+    "value": "0.014\"",
+    "measuredAt": "8프렛",
+    "method": "1프렛에 카포를 끼우고 가장 낮은 줄(E, 5/6현은 B)을 마지막 프렛에서 누른 뒤, 8프렛에서 필러 게이지로 재요."
+   },
+   "actionBass": {
+    "value": "7/64\"",
+    "side": "저음 쪽"
+   },
+   "actionTreble": {
+    "value": "6/64\"",
+    "side": "고음 쪽"
+   },
+   "pickupHeight": {
+    "method": "마지막 프렛을 누른 상태에서 폴피스부터 줄 아랫면까지, 저음 쪽과 고음 쪽을 각각 재요 (Fender 고객지원). 수치는 2013년 Fender 베이스 사용자 매뉴얼 표 기준이에요.",
+    "values": [
+     {
+      "pickupType": "Vintage Style Precision Bass",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "Vintage Style Jazz Bass",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "Standard Jazz Bass",
+      "bass": "7/64\"",
+      "treble": "5/64\""
+     },
+     {
+      "pickupType": "Standard Precision Bass",
+      "bass": "7/64\"",
+      "treble": "5/64\""
+     },
+     {
+      "pickupType": "American Standard Jazz Bass",
+      "bass": "7/64\"",
+      "treble": "5/64\""
+     },
+     {
+      "pickupType": "American Standard Precision Bass",
+      "bass": "7/64\"",
+      "treble": "5/64\""
+     },
+     {
+      "pickupType": "Vintage Noiseless Jazz Bass",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "N3 Noiseless Jazz Bass",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "Special Design Humbucking",
+      "bass": "7/64\"",
+      "treble": "5/64\""
+     }
+    ]
+   },
+   "intonationMethod": "12프렛 하모닉으로 튜닝한 뒤 12프렛을 누른 음과 비교해요. 누른 음이 낮으면(플랫) → 새들 나사를 반시계 방향으로 돌려요(새들을 앞으로, 줄 길이 짧게). 누른 음이 높으면(샤프) → 시계 방향으로 돌려요(새들을 뒤로, 줄 길이 길게). 줄을 늘려 안정시킨 뒤 다시 튜닝하세요.",
+   "tuning": "4현: E A D G; 5현: B E A D G",
+   "otherSpecs": {
+    "olderOwnerManualValues": "2013년 Fender 베이스 사용자 매뉴얼에는 일반 사양이 나와 있어요: 넥 휨(릴리프) .012\" - .014\" (0.30-0.36 mm, 7프렛에서 측정), 줄 높이는 17프렛에서 양쪽 모두 약 6/64\" (2.38 mm). 지판 곡률별 고객지원 표가 이 값을 대체합니다.",
+    "note": "최소 사양이며, 공장 출고 시 줄 굵기 기준이에요."
+   },
+   "retrievedNote": "Fender 고객지원 베이스 표(넥 곡률 / 8프렛 넥 휨 / 17프렛 줄 높이): 7.25\": 0.014\", 저음 쪽 7/64\", 고음 쪽 6/64\". 픽업 높이 표는 2013년 사용자 매뉴얼 PDF에서 직접 인용했어요. support.fender.com은 직접 접속 시 HTTP 403을 반환해 표는 검색 결과 발췌로 확인했어요."
+  }
+ },
+ {
+  "id": "spec-4",
+  "ko": {
+   "models": "지판 곡률이 9.5\" - 12\"인 Fender 베이스 기타 (프레시전 베이스, 재즈 베이스 등)",
+   "fingerboardRadius": "9.5\" - 12\"",
+   "neckRelief": {
+    "value": "0.012\"",
+    "measuredAt": "8프렛",
+    "method": "1프렛에 카포를 끼우고 가장 낮은 줄(E, 5/6현은 B)을 마지막 프렛에서 누른 뒤, 8프렛에서 필러 게이지로 재요."
+   },
+   "actionBass": {
+    "value": "6/64\"",
+    "side": "저음 쪽"
+   },
+   "actionTreble": {
+    "value": "5/64\"",
+    "side": "고음 쪽"
+   },
+   "pickupHeight": {
+    "method": "마지막 프렛을 누른 상태에서 폴피스부터 줄 아랫면까지, 저음 쪽과 고음 쪽을 각각 재요 (Fender 고객지원). 수치는 2013년 Fender 베이스 사용자 매뉴얼 표 기준이에요.",
+    "values": [
+     {
+      "pickupType": "Vintage Style Precision Bass",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "Vintage Style Jazz Bass",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "Standard Jazz Bass",
+      "bass": "7/64\"",
+      "treble": "5/64\""
+     },
+     {
+      "pickupType": "Standard Precision Bass",
+      "bass": "7/64\"",
+      "treble": "5/64\""
+     },
+     {
+      "pickupType": "American Standard Jazz Bass",
+      "bass": "7/64\"",
+      "treble": "5/64\""
+     },
+     {
+      "pickupType": "American Standard Precision Bass",
+      "bass": "7/64\"",
+      "treble": "5/64\""
+     },
+     {
+      "pickupType": "Vintage Noiseless Jazz Bass",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "N3 Noiseless Jazz Bass",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "Special Design Humbucking",
+      "bass": "7/64\"",
+      "treble": "5/64\""
+     }
+    ]
+   },
+   "intonationMethod": "12프렛 하모닉으로 튜닝한 뒤 12프렛을 누른 음과 비교해요. 누른 음이 낮으면(플랫) → 새들 나사를 반시계 방향으로 돌려요(새들을 앞으로, 줄 길이 짧게). 누른 음이 높으면(샤프) → 시계 방향으로 돌려요(새들을 뒤로, 줄 길이 길게). 줄을 늘려 안정시킨 뒤 다시 튜닝하세요.",
+   "tuning": "4현: E A D G; 5현: B E A D G",
+   "otherSpecs": {
+    "olderOwnerManualValues": "2013년 Fender 베이스 사용자 매뉴얼에는 일반 사양이 나와 있어요: 넥 휨(릴리프) .012\" - .014\" (0.30-0.36 mm, 7프렛에서 측정), 줄 높이는 17프렛에서 양쪽 모두 약 6/64\" (2.38 mm). 지판 곡률별 고객지원 표가 이 값을 대체합니다.",
+    "note": "최소 사양이며, 공장 출고 시 줄 굵기 기준이에요."
+   },
+   "retrievedNote": "Fender 고객지원 베이스 표(넥 곡률 / 8프렛 넥 휨 / 17프렛 줄 높이): 9.5\" - 12\": 0.012\", 저음 쪽 6/64\", 고음 쪽 5/64\". 픽업 높이 표는 2013년 사용자 매뉴얼 PDF에서 직접 인용했어요. support.fender.com은 직접 접속 시 HTTP 403을 반환해 표는 검색 결과 발췌로 확인했어요."
+  }
+ },
+ {
+  "id": "spec-5",
+  "ko": {
+   "models": "지판 곡률이 15\" - 17\"인 Fender 베이스 기타 (프레시전 베이스, 재즈 베이스 등)",
+   "fingerboardRadius": "15\" - 17\"",
+   "neckRelief": {
+    "value": "0.010\"",
+    "measuredAt": "8프렛",
+    "method": "1프렛에 카포를 끼우고 가장 낮은 줄(E, 5/6현은 B)을 마지막 프렛에서 누른 뒤, 8프렛에서 필러 게이지로 재요."
+   },
+   "actionBass": {
+    "value": "6/64\"",
+    "side": "저음 쪽"
+   },
+   "actionTreble": {
+    "value": "5/64\"",
+    "side": "고음 쪽"
+   },
+   "pickupHeight": {
+    "method": "마지막 프렛을 누른 상태에서 폴피스부터 줄 아랫면까지, 저음 쪽과 고음 쪽을 각각 재요 (Fender 고객지원). 수치는 2013년 Fender 베이스 사용자 매뉴얼 표 기준이에요.",
+    "values": [
+     {
+      "pickupType": "Vintage Style Precision Bass",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "Vintage Style Jazz Bass",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "Standard Jazz Bass",
+      "bass": "7/64\"",
+      "treble": "5/64\""
+     },
+     {
+      "pickupType": "Standard Precision Bass",
+      "bass": "7/64\"",
+      "treble": "5/64\""
+     },
+     {
+      "pickupType": "American Standard Jazz Bass",
+      "bass": "7/64\"",
+      "treble": "5/64\""
+     },
+     {
+      "pickupType": "American Standard Precision Bass",
+      "bass": "7/64\"",
+      "treble": "5/64\""
+     },
+     {
+      "pickupType": "Vintage Noiseless Jazz Bass",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "N3 Noiseless Jazz Bass",
+      "bass": "8/64\"",
+      "treble": "6/64\""
+     },
+     {
+      "pickupType": "Special Design Humbucking",
+      "bass": "7/64\"",
+      "treble": "5/64\""
+     }
+    ]
+   },
+   "intonationMethod": "12프렛 하모닉으로 튜닝한 뒤 12프렛을 누른 음과 비교해요. 누른 음이 낮으면(플랫) → 새들 나사를 반시계 방향으로 돌려요(새들을 앞으로, 줄 길이 짧게). 누른 음이 높으면(샤프) → 시계 방향으로 돌려요(새들을 뒤로, 줄 길이 길게). 줄을 늘려 안정시킨 뒤 다시 튜닝하세요.",
+   "tuning": "4현: E A D G; 5현: B E A D G",
+   "otherSpecs": {
+    "olderOwnerManualValues": "2013년 Fender 베이스 사용자 매뉴얼에는 일반 사양이 나와 있어요: 넥 휨(릴리프) .012\" - .014\" (0.30-0.36 mm, 7프렛에서 측정), 줄 높이는 17프렛에서 양쪽 모두 약 6/64\" (2.38 mm). 지판 곡률별 고객지원 표가 이 값을 대체합니다.",
+    "note": "최소 사양이며, 공장 출고 시 줄 굵기 기준이에요."
+   },
+   "retrievedNote": "Fender 고객지원 베이스 표(넥 곡률 / 8프렛 넥 휨 / 17프렛 줄 높이): 15\" - 17\": 0.010\", 저음 쪽 6/64\", 고음 쪽 5/64\". 픽업 높이 표는 2013년 사용자 매뉴얼 PDF에서 직접 인용했어요. support.fender.com은 직접 접속 시 HTTP 403을 반환해 표는 검색 결과 발췌로 확인했어요."
+  }
+ },
+ {
+  "id": "spec-6",
+  "ko": {
+   "models": "Squier 일렉트릭 기타 (Fender Squier Troubleshooting Manual, (c) 2002 FMIC, P/N 991-6027-108). 현행 Squier 모델은 Fender 사용자 매뉴얼 / Fender 고객지원 사양을 따릅니다 (Fender 항목 참고).",
+   "neckRelief": {
+    "value": "0.01\" - 0.012\"",
+    "measuredAt": "8프렛",
+    "method": "E 줄을 마지막 프렛(과 1프렛)에서 누르고, 줄 아랫면과 8프렛 윗면 사이를 필러 게이지로 재요."
+   },
+   "actionBass": {
+    "value": "4/64\""
+   },
+   "actionTreble": {
+    "value": "4/64\""
+   },
+   "retrievedNote": "'줄 높이는 저음 쪽과 고음 쪽 모두 4/64\"여야 한다' (17프렛); '8프렛의 넥 휨은 0.010\"에서 0.012\" 사이여야 한다'. FMIC 공식 문서를 제3자 미러(ManualsLib)를 통해 확인했어요. Squier Bullet 매뉴얼 = 'Owner's Manual For Fender Guitars' (Fender와 동일)."
+  }
+ },
+ {
+  "id": "spec-7",
+  "ko": {
+   "models": "Squier 베이스 기타 (Fender Squier Troubleshooting Manual, (c) 2002 FMIC)",
+   "actionBass": {
+    "value": "6/64\""
+   },
+   "actionTreble": {
+    "value": "5/64\""
+   },
+   "retrievedNote": "17프렛 베이스 줄 높이: '저음 쪽 6/64\", 고음 쪽 5/64\".' 이 문서에서는 베이스 넥 휨 값을 찾지 못했어요. ManualsLib 미러를 통해 확인했어요."
+  }
+ },
+ {
+  "id": "spec-8",
+  "ko": {
+   "models": "Gibson 레스폴 (USA)",
+   "actionBass": {
+    "value": "5/64\"",
+    "side": "6번 줄(낮은 E)"
+   },
+   "actionTreble": {
+    "value": "3/64\"",
+    "side": "1번 줄(높은 E)"
+   },
+   "actionMethod": "12프렛 윗면부터 줄 아랫면까지",
+   "retrievedNote": "Sweetwater InSync 'LP Factory Specs': 'Gibson은 레스폴의 줄 높이(액션)를 12프렛 기준 6번 줄(낮은 E) 5/64\"... 1번 줄(높은 E) 3/64\"로 지정한다.' Gibson이 공식 공개한 셋업 사양 페이지/매뉴얼은 찾지 못했어요. 온라인에 돌아다니는 넥 휨·픽업 높이 수치는 포럼 출처뿐이라 포함하지 않았습니다. 페이지를 직접 가져올 수 없어(403) 검색 결과 발췌로 확인했어요."
+  }
+ },
+ {
+  "id": "spec-9",
+  "ko": {
+   "models": "Epiphone 일렉트릭 기타 (레스폴, SG, ES 등; Epiphone 공통 사용자 매뉴얼)",
+   "actionBass": {
+    "value": "6/64\""
+   },
+   "actionTreble": {
+    "value": "4/64\""
+   },
+   "actionMethod": "12프렛 윗면부터 줄 아랫면까지를 64분의 1인치 단위로 재요. 줄 높이(액션)를 맞추기 전에 트러스로드가 제대로 조절되어 있는지 꼭 확인하세요.",
+   "intonationMethod": "튜너로 12프렛 하모닉과 12프렛을 누른 음을 비교하고, 둘이 같아질 때까지 새들 나사를 조절해요 (하모닉이 누른 음보다 낮으면 → 새들을 뒤로).",
+   "nutNotes": "매뉴얼 원문: '1프렛 줄 높이(액션)는 모든 악기가 같은 높이로 설정된다. 고음 줄은 5/64\"로 설정되고, 저음 줄로 갈수록 7/64\"까지 높아진다.' (5/64\" = 1.98 mm, 7/64\" = 2.78 mm). 1프렛 값치고는 유난히 높아 보이지만 인쇄된 그대로 옮겼으니 주의해서 참고하세요.",
+   "retrievedNote": "Epiphone 사용자 매뉴얼 표 '12프렛 줄 높이(액션) — 고음 쪽 / 저음 쪽: 일렉트릭 기타 4/64 6/64; 어쿠스틱 기타 5/64 7/64; 베이스 기타 5/64 7/64'. 제3자 판매점이 호스팅한 Epiphone/Gibson PDF를 직접 읽었어요. 2002년과 2015년 매뉴얼에도 같은 표가 실려 있어요."
+  }
+ },
+ {
+  "id": "spec-10",
+  "ko": {
+   "models": "Epiphone 베이스 기타 (Epiphone 공통 사용자 매뉴얼 / Toby 베이스 팩)",
+   "actionBass": {
+    "value": "7/64\""
+   },
+   "actionTreble": {
+    "value": "5/64\""
+   },
+   "actionMethod": "12프렛 윗면부터 줄 아랫면까지를 64분의 1인치 단위로 재요. 줄 높이(액션)를 맞추기 전에 트러스로드가 제대로 조절되어 있는지 꼭 확인하세요.",
+   "intonationMethod": "튜너로 12프렛 하모닉과 12프렛을 누른 음을 비교하고, 둘이 같아질 때까지 새들 나사를 조절해요 (하모닉이 누른 음보다 낮으면 → 새들을 뒤로).",
+   "tuning": "A-440 표준 피치 (Toby 베이스)",
+   "nutNotes": "매뉴얼 원문: '1프렛 줄 높이(액션)는 모든 악기가 같은 높이로 설정된다. 고음 줄은 5/64\"로 설정되고, 저음 줄로 갈수록 7/64\"까지 높아진다.' (5/64\" = 1.98 mm, 7/64\" = 2.78 mm). 1프렛 값치고는 유난히 높아 보이지만 인쇄된 그대로 옮겼으니 주의해서 참고하세요.",
+   "retrievedNote": "Epiphone 사용자 매뉴얼 표 '12프렛 줄 높이(액션) — 고음 쪽 / 저음 쪽: 일렉트릭 기타 4/64 6/64; 어쿠스틱 기타 5/64 7/64; 베이스 기타 5/64 7/64'. 제3자 판매점이 호스팅한 Epiphone/Gibson PDF를 직접 읽었어요. 2002년과 2015년 매뉴얼에도 같은 표가 실려 있어요."
+  }
+ },
+ {
+  "id": "spec-11",
+  "ko": {
+   "models": "PRS 미국 / 메릴랜드 생산 일렉트릭 기타 (트레몰로, 스톱테일, 하드테일; Floyd Rose 제외)",
+   "neckRelief": {
+    "value": ".3/64\" - .6/64\" (= .005\" - .010\")",
+    "measuredAt": "8프렛",
+    "method": "1프렛에 카포를 끼우고 마지막 프렛에서 줄을 누른 뒤 8프렛에서 재요."
+   },
+   "actionBass": {
+    "value": "1.9/32\" - 2.4/32\""
+   },
+   "actionTreble": {
+    "value": "1.8/32\" - 2.2/32\""
+   },
+   "actionMethod": "프렛 윗면 중앙부터 줄 아랫면까지 재요. 줄 높이는 1번 줄(높은 E)에서 6번 줄(낮은 E)로 갈수록 점점 높아져야 해요. 줄 높이(액션)는 넥 휨(릴리프)을 맞춘 뒤, 인토네이션 전에 맞추세요.",
+   "pickupHeight": {
+    "method": "넥 휨, 줄 높이, 인토네이션을 먼저 맞추고 튜닝해요. 1번 줄(높은 E)을 마지막 프렛에서 누르고, 픽업 중앙에서 줄 아랫면부터 픽업 커버(또는 보빈) 윗면까지 재요. 6번 줄(낮은 E)도 똑같이 반복합니다. 메릴랜드 생산 모델과 SE 모두 해당돼요. 구체적인 수치는 확인되지 않아(공식 페이지 접근 차단, 포럼 인용만 확인됨) 생략했어요."
+   },
+   "stringGauge": "공장에서 지정한 줄 굵기를 유지하세요. 셋업 사양과 너트 홈은 지정된 굵기에 맞춰져 있어요.",
+   "otherSpecs": {
+    "note": "PRS: 공장 사양은 기본값일 뿐이며 '취향에 맞게 조절해도 됩니다.' Silver Sky 트레몰로는 다른 PRS 트레몰로와 셋업 방식이 달라요 (PRS 'Silver Sky Tremolo: From Flush to Floating' 참고)."
+   },
+   "retrievedNote": "'PRS 기타의 넥 휨(릴리프)은 8프렛에서 .3/64\" - .6/64\" (.1mm - .3mm)여야 한다'; '12프렛 고음 쪽 줄 높이: 1.8/32\" - 2.2/32\" (1.4mm -1.8mm)'; '12프렛 저음 쪽 줄 높이: 1.9/32\" - 2.4/32\" (1.5mm -1.9mm)'. PRS 고객지원 페이지는 직접 접속 시 403을 반환해 값은 공식 페이지의 검색 결과 발췌로 확인했어요."
+  }
+ },
+ {
+  "id": "spec-12",
+  "ko": {
+   "models": "Floyd Rose 트레몰로가 장착된 PRS 미국 / 메릴랜드 생산 일렉트릭 기타",
+   "neckRelief": {
+    "value": ".3/64\" - .6/64\" (= .005\" - .010\")",
+    "measuredAt": "8프렛",
+    "method": "1프렛에 카포를 끼우고 마지막 프렛에서 줄을 누른 뒤 8프렛에서 재요."
+   },
+   "actionBass": {
+    "value": "2/32\" - 2.5/32\""
+   },
+   "actionTreble": {
+    "value": "1.7/32\" - 2.3/32\""
+   },
+   "retrievedNote": "'Floyd Rose 고음 쪽 12프렛 높이 1.7/32\" - 2.3/32\" (1.4mm - 1.9mm)'; 저음 쪽 2/32\" - 2.5/32\" (1.6-2.0 mm). 검색 결과 발췌로 확인 (페이지 403)."
+  }
+ },
+ {
+  "id": "spec-13",
+  "ko": {
+   "models": "PRS SE 일렉트릭 기타 (6현, Silver Sky 제외)",
+   "neckRelief": {
+    "value": ".3/64\" - .6/64\" (= .005\" - .010\")",
+    "measuredAt": "8프렛",
+    "method": "1프렛에 카포를 끼우고 마지막 프렛에서 줄을 누른 상태로 8프렛에서 재요."
+   },
+   "actionBass": {
+    "value": "2/32\" - 2.5/32\""
+   },
+   "actionTreble": {
+    "value": "약 1.8/32\" - 2.3/32\" (인치 수치는 PRS 페이지마다 다름)"
+   },
+   "nutNotes": "SE 표에는 1프렛 높이도 나와 있어요: 고음 쪽 약 .6/64\" - 1.5/64\" (0.2-0.6 mm), 저음 쪽 1/64\" - 2/64\" (0.4-0.8 mm) (발췌된 표에서 열 구분을 추정한 것이므로 확인 필요).",
+   "retrievedNote": "'PRS SE 기타의 넥 휨(릴리프)은 8프렛에서 .3/64\" - .6/64\" (.1mm - .3mm)여야 한다.' 발췌된 SE 표 행: '.6/64\" - 1.5/64\" (.2mm - .6mm) | 2.1/32\" - 2.2/32\" (1.4mm - 1.8mm) | 1/64\" - 2/64\" (.4mm - .8mm) | 2/32\" - 2.5/32\" (1.6mm - 2mm)'. 불확실: 페이지 직접 접속이 차단되어, 열 제목이 빠진 검색 결과 발췌로만 값을 확인했어요."
+  }
+ },
+ {
+  "id": "spec-14",
+  "ko": {
+   "models": "PRS SE Silver Sky",
+   "actionBass": {
+    "value": "2.3/32\" - 2.7/32\""
+   },
+   "actionTreble": {
+    "value": "2/32\" - 2.5/32\""
+   },
+   "retrievedNote": "'12프렛 고음 쪽 줄 높이: 2/32\" - 2.5/32\" (1.7mm - 2 mm)'; '12프렛 저음 쪽 줄 높이: 2.3/32\" - 2.7/32\" (1.8mm - 2 mm)'. 검색 결과 발췌로 확인 (페이지 403). 참고로 PRS가 표기한 mm 수치는 반올림된 값이에요 (2.7/32\" = 2.14 mm)."
+  }
+ },
+ {
+  "id": "spec-15",
+  "ko": {
+   "models": "PRS 미국 / 메릴랜드 생산 베이스, 4현",
+   "actionBass": {
+    "value": "2.6/32\" - 3/32\""
+   },
+   "actionTreble": {
+    "value": "2.2/32\" - 2.6/32\""
+   },
+   "actionMethod": "프렛 윗면부터 줄 아랫면까지 재요. 높은 줄에서 낮은 줄로 갈수록 점점 높게 맞춰요.",
+   "retrievedNote": "미국 생산 베이스 표: 4현 고음 쪽 2.2/32\"-2.6/32\" (1.7-2.1mm), 저음 쪽 2.6/32\"-3/32\" (2.1-2.4mm); 5현 저음 쪽 2.7/32\"-3.2/32\" (2.2-2.5mm). 관련 PRS 베이스 브리지 문서에는 고음 쪽 2.2/32\" (1.8mm)부터 저음 쪽 2.6/32\" (2.0mm)까지, 낮은 B 줄은 2.7/32\" (2.2mm)로 나와 있어요. 검색 결과 발췌로 확인 (페이지 403)."
+  }
+ },
+ {
+  "id": "spec-16",
+  "ko": {
+   "models": "PRS 미국 / 메릴랜드 생산 베이스, 5현",
+   "actionBass": {
+    "value": "2.7/32\" - 3.2/32\""
+   },
+   "actionTreble": {
+    "value": "2.2/32\" - 2.6/32\""
+   },
+   "retrievedNote": "4현 항목 참고. 5현 저음 쪽 2.7/32\" - 3.2/32\" (2.2-2.5 mm). 검색 결과 발췌로 확인."
+  }
+ },
+ {
+  "id": "spec-17",
+  "ko": {
+   "models": "PRS SE 베이스",
+   "actionBass": {
+    "value": "2/32\" - 2.5/32\""
+   },
+   "retrievedNote": "SE 베이스: '12프렛 저음 쪽은 2/32\" - 2.5/32\" (1.5mm - 2mm)'. 고음 쪽 값은 확인하지 못했어요. 불확실: 검색 결과 발췌로만 확인 (페이지 403); 한 발췌에서는 2.5/32\"-3/32\"로 나왔어요."
+  }
+ },
+ {
+  "id": "spec-18",
+  "ko": {
+   "models": "Ibanez 일렉트릭 기타, 6현 (현행 Ibanez Maintenance Manual)",
+   "neckRelief": {
+    "value": "0.3 - 0.5 mm",
+    "measuredAt": "8프렛",
+    "method": "1번 줄을 1프렛과 넥/바디 접합부에 가장 가까운 프렛에서 누르고 8프렛의 간격을 재요. 가장 낮은 줄도 똑같이 반복하세요."
+   },
+   "actionBass": {
+    "value": "2.0 - 2.2 mm",
+    "side": "6번 줄"
+   },
+   "actionTreble": {
+    "value": "1.5 - 1.7 mm",
+    "side": "1번 줄"
+   },
+   "actionMethod": "14프렛(12프렛이 아님)에 자를 대고 프렛 윗면부터 줄 아랫면까지 재요. 나머지 줄은 1번 줄과 가장 낮은 줄 사이에서 단계적으로 맞춥니다. 스터드 잠금 장치가 있다면 조절 전에 풀어 주세요.",
+   "intonationMethod": "튜너로 12프렛을 누른 음과 12프렛 하모닉을 비교해요. 누른 음이 하모닉보다 낮으면 → 새들을 앞으로(줄 길이 짧게), 높으면 → 새들을 뒤로 옮겨요.",
+   "tuning": "6현: E B G D A E (1번→6번 줄); 7현은 낮은 B 추가; 8현: D# A# F# C# G# D# A# F; 9현: E B G D A E B F# C#",
+   "otherSpecs": {
+    "extendedRange": "7현: 7번 줄 2.2 - 2.4 mm; 8현·9현: 8번 줄 2.4 - 2.6 mm (14프렛 기준)",
+    "trussRod": "1/4바퀴씩 조절해요"
+   },
+   "retrievedNote": "'14프렛에 자를 대고... 이 거리는 1번 줄 1.5--1.7 mm, 6번 줄 2.0 mm--2.2 mm여야 한다'; '간격이 0.3 mm--0.5 mm 범위가 되도록 조절한다' (8프렛). '공장 출고 시 Ibanez 기타는 다음 튜닝으로 셋업된다.' 공식 PDF를 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-19",
+  "ko": {
+   "models": "Ibanez 일렉트릭 베이스 (현행 Ibanez Maintenance Manual)",
+   "neckRelief": {
+    "value": "0.3 - 0.5 mm",
+    "measuredAt": "8프렛",
+    "method": "1번 줄을 1프렛과 넥/바디 접합부에 가장 가까운 프렛에서 누르고 8프렛의 간격을 재요. 가장 낮은 줄도 똑같이 반복하세요."
+   },
+   "actionBass": {
+    "value": "약 2.5 mm",
+    "side": "저음 줄"
+   },
+   "actionTreble": {
+    "value": "약 2.0 mm",
+    "side": "고음 줄"
+   },
+   "intonationMethod": "튜너로 12프렛을 누른 음과 12프렛 하모닉을 비교해요. 누른 음이 하모닉보다 낮으면 → 새들을 앞으로(줄 길이 짧게), 높으면 → 새들을 뒤로 옮겨요.",
+   "tuning": "4현: G D A E (1번→4번 줄); 5현: G D A E B; 6현: C G D A E B; 7현: F C G D A E B",
+   "retrievedNote": "'베이스는 12프렛에서 고음 줄은 약 2.0 mm, 저음 줄은 약 2.5 mm여야 한다'. 넥 휨(릴리프)은 8프렛에서 0.3-0.5 mm (넥 관련 내용은 기타/베이스 공통 문구). 공식 PDF를 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-20",
+  "ko": {
+   "models": "Music Man 기타 (스탠다드 튜닝; 논로킹)",
+   "neckRelief": {
+    "value": "두꺼운 명함 한 장 두께 이하",
+    "measuredAt": "7프렛",
+    "method": "가장 낮은 줄을 1프렛과 마지막 프렛에서 누르고 7프렛의 간격을 확인해요."
+   },
+   "actionBass": {
+    "value": "2/32\" - 5/64\""
+   },
+   "actionTreble": {
+    "value": "3/64\" - 2/32\""
+   },
+   "otherSpecs": {
+    "lockingTremoloAxis": {
+     "action": "12프렛에서 모든 줄(개방현) 4/64\" (1.6 mm)",
+     "note": "브리지 높이는 피벗 스크루로 조절해요. 바디/픽가드 대비 브리지 높이에 대한 정확한 사양은 없어요."
+    },
+    "tremoloFloat": "표준 플로팅 높이는 G 줄 기준 1 1/2음(한 음 반)으로 잡아요 (즉, 트레몰로를 당겨 올리면 G 줄 음이 1.5스텝 올라가는 높이)"
+   },
+   "retrievedNote": "Music Man FAQ: 스탠다드 튜닝 기준 12프렛 기타 줄 높이: 저음 쪽 2/32\" (1.59mm) - 5/64\" (1.98mm), 고음 쪽 3/64\" (1.19mm) - 2/32\" (1.59mm); 넥 휨(릴리프)은 '두꺼운 명함 한 장 두께 이하'. FAQ 페이지는 직접 접속 시 403을 반환해 검색 결과 발췌로 확인했어요."
+  }
+ },
+ {
+  "id": "spec-21",
+  "ko": {
+   "models": "Music Man 베이스, 4현 (StingRay, Sterling, Bongo 등)",
+   "neckRelief": {
+    "value": "명함 한 장 두께 정도 이하",
+    "method": "가장 낮은 줄을 두 프렛에서 누르고 가운데를 톡톡 두드려 확인해요 (FAQ 기준). 정확한 프렛 위치는 FAQ 설명을 따르세요."
+   },
+   "actionBass": {
+    "value": "3/32\" - 7/64\""
+   },
+   "actionTreble": {
+    "value": "5/64\" - 7/64\""
+   },
+   "pickupHeight": {
+    "method": "플라스틱 픽업 커버부터 G 줄 아랫면까지 재요. 저음 쪽은 픽가드와 평행하게 맞춰요.",
+    "values": [
+     {
+      "pickupType": "싱글 픽업 / 브리지 픽업 (듀얼 및 트리플)",
+      "treble": "6/32\" (G 줄)"
+     },
+     {
+      "pickupType": "넥 픽업 (듀얼/트리플)",
+      "treble": "8/32\""
+     },
+     {
+      "pickupType": "미들 픽업 (트리플)",
+      "treble": "7/32\""
+     }
+    ]
+   },
+   "retrievedNote": "'픽업이 하나인 베이스라면 플라스틱 픽업 커버부터 G 줄 아랫면까지 픽업 높이를 6/32\"로 맞춘다'; 넥 픽업 8/32\"; 미들 7/32\". 4현 줄 높이(액션)는 12프렛에서 저음 쪽 3/32\"-7/64\", 고음 쪽 5/64\"-7/64\". 검색 결과 발췌로 확인 (403). 발췌문에서는 넥 휨 측정 프렛 위치가 불분명했어요."
+  }
+ },
+ {
+  "id": "spec-22",
+  "ko": {
+   "models": "Yamaha 일렉트릭 기타 (Pacifica, Revstar 등; Yamaha 일렉트릭 기타 공통 사용자 매뉴얼)",
+   "neckRelief": {
+    "value": "약간 오목하게 (공개된 수치 없음)",
+    "method": "트러스로드 너트를 1/2바퀴 돌릴 때마다 확인하고, 넥이 자리 잡도록 5-10분 기다려요."
+   },
+   "actionBass": {
+    "value": "2.4 mm (6번 줄)",
+    "tolerance": "±0.2 mm (구형 매뉴얼)"
+   },
+   "actionTreble": {
+    "value": "1.9 mm (1번 줄)",
+    "tolerance": "±0.2 mm (구형 매뉴얼)"
+   },
+   "actionMethod": "마지막 프렛 윗면과 줄 아랫면 사이 간격이에요. 줄별: 1번 1.9, 2번 2.0, 3번 2.1, 4번 2.2, 5번 2.3, 6번 2.4 mm. 트러스로드를 먼저 조절하세요.",
+   "pickupHeight": {
+    "method": "폴피스와 줄 사이는 보통 약 2-3 mm예요 (기타 매뉴얼에는 줄을 누르는 위치가 명시되지 않음)",
+    "values": [
+     {
+      "pickupType": "전체",
+      "bass": "2-3 mm",
+      "treble": "2-3 mm"
+     }
+    ]
+   },
+   "intonationMethod": "12프렛 하모닉과 12프렛을 누른 음을 비교해요. 누른 음이 높으면 → 새들을 뒤로, 낮으면 → 앞으로 옮겨요.",
+   "otherSpecs": {
+    "tremolo": "공장 출고 시 스프링 3개가 장착돼 있어요. 튜닝된 상태에서 비브라토(트레몰로) 브리지 플레이트가 기타 상판과 평행하도록 스프링 장력을 조절하세요 (줄 굵기를 바꾸면 다시 조절)."
+   },
+   "retrievedNote": "'줄과 마지막 프렛 사이 간격이 다음과 같도록 조절한다: 1번 E 1.9 mm ... 6번 E 2.4 mm'. 구형 매뉴얼: '1번 줄: 1.9 ± 0.2 mm; 6번 줄: 2.4 ± 0.2 mm'. '넥의 휨은 약간 오목해야 한다.' Yamaha PDF를 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-23",
+  "ko": {
+   "models": "Yamaha 일렉트릭 베이스 (TRBX, BB 등; Yamaha 일렉트릭 베이스 공통 사용자 매뉴얼)",
+   "neckRelief": {
+    "value": "약간 오목하게 (공개된 수치 없음)"
+   },
+   "actionBass": {
+    "value": "3.0 mm (E 줄); 3.1 mm (낮은 B)"
+   },
+   "actionTreble": {
+    "value": "2.7 mm (G 줄); 2.6 mm (높은 C)"
+   },
+   "actionMethod": "줄과 마지막 프렛 사이 간격: 높은 C 2.6, G 2.7, D 2.8, A 2.9, E 3.0, 낮은 B 3.1 mm. 트러스로드를 먼저 조절하세요.",
+   "pickupHeight": {
+    "method": "가장 높은 프렛을 누른 상태에서 줄 아랫면부터 조절식 폴피스 윗면까지",
+    "values": [
+     {
+      "pickupType": "전체",
+      "bass": "2-3 mm",
+      "treble": "2-3 mm"
+     }
+    ]
+   },
+   "intonationMethod": "12프렛 하모닉과 12프렛을 누른 음을 비교해 새들을 조절해요.",
+   "retrievedNote": "표 'TUNING / HEIGHT': 높은 C 2.6 mm, G 2.7, D 2.8, A 2.9, E 3.0, 낮은 B 3.1 (마지막 프렛). '가장 높은 프렛을 누른 상태에서 줄 아랫면과 조절식 폴피스 윗면 사이 거리를 2-3 밀리미터로 맞추길 권장한다.' 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-24",
+  "ko": {
+   "models": "ESP / LTD 6현 기타",
+   "neckRelief": {
+    "value": ".3 mm - .5 mm (.010\" - .020\") \"보통 이 정도 휨이면 충분하다\"",
+    "measuredAt": "7-9프렛",
+    "method": "줄을 1프렛과 넥/바디 접합부(~16프렛)에서 누르고 가운데(7-9프렛)를 톡톡 두드려 확인해요. 필러 게이지는 선택 사항이에요."
+   },
+   "actionBass": {
+    "value": "최소 2.0 mm (5/64\")"
+   },
+   "actionTreble": {
+    "value": "최소 1.5 mm (1/16\")"
+   },
+   "actionMethod": "12프렛에서 프렛 윗면부터 줄 아랫면까지, 가장 바깥쪽의 높은 줄과 낮은 줄에서 재요. 먼저 튜닝하고 트러스로드를 조절하세요.",
+   "pickupHeight": {
+    "method": "ESP 공장에서 설정한 브리지 픽업 최대 높이예요. 줄을 마지막 프렛에서 누른 상태로 픽업 윗면부터 줄 아랫면까지 잽니다. 공장에서 픽업들의 볼륨이 같도록 균형을 맞춰 출고해요.",
+    "values": [
+     {
+      "pickupType": "브리지 픽업 (최대)",
+      "bass": "2.5 mm (3/32\")",
+      "treble": "1.5 mm (1/16\")"
+     }
+    ]
+   },
+   "intonationMethod": "12프렛 하모닉과 12프렛을 누른 음을 비교해요. 음이 높으면(샤프) → 새들을 뒤로, 낮으면(플랫) → 새들을 앞으로. 줄을 누르는 힘은 일정하게 유지하세요.",
+   "stringGauge": "트레몰로 장착: 9-11-16-24-32-42; 트레몰로 없음: 10-13-17-26-36-46",
+   "tuning": "E A D G B E",
+   "otherSpecs": {
+    "note": "ESP는 이 값을 줄 높이(액션)의 최소값으로 제시해요. '줄 높이를 공장 설정보다 낮추면 버징이나 떨리는 잡음이 생길 수 있으므로 권장하지 않습니다.' 매뉴얼 파일 메타데이터 날짜는 2005년이에요."
+   },
+   "retrievedNote": "ESP 사용자 매뉴얼 및 보증서: '최소 줄 높이(Minimum String Action Heights)' 표와 '브리지 픽업 최대 높이(Maximum Bridge Pickup Heights)' 표; '약 .3 mm - .5 mm (.010\" - .020\")면 보통 휨은 충분하다'. ESP가 호스팅한 PDF를 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-25",
+  "ko": {
+   "models": "ESP / LTD 7현 기타 및 바리톤",
+   "neckRelief": {
+    "value": ".3 mm - .5 mm (.010\" - .020\") \"보통 이 정도 휨이면 충분하다\"",
+    "measuredAt": "7-9프렛",
+    "method": "줄을 1프렛과 넥/바디 접합부(~16프렛)에서 누르고 가운데(7-9프렛)를 톡톡 두드려 확인해요. 필러 게이지는 선택 사항이에요."
+   },
+   "actionBass": {
+    "value": "최소 2.5 mm (3/32\")"
+   },
+   "actionTreble": {
+    "value": "최소 1.5 mm (1/16\")"
+   },
+   "actionMethod": "12프렛에서 프렛 윗면부터 줄 아랫면까지, 가장 바깥쪽의 높은 줄과 낮은 줄에서 재요. 먼저 튜닝하고 트러스로드를 조절하세요.",
+   "pickupHeight": {
+    "method": "ESP 공장에서 설정한 브리지 픽업 최대 높이예요. 줄을 마지막 프렛에서 누른 상태로 픽업 윗면부터 줄 아랫면까지 잽니다. 공장에서 픽업들의 볼륨이 같도록 균형을 맞춰 출고해요.",
+    "values": [
+     {
+      "pickupType": "브리지 픽업 (최대)",
+      "bass": "2.5 mm (3/32\")",
+      "treble": "1.5 mm (1/16\")"
+     }
+    ]
+   },
+   "intonationMethod": "12프렛 하모닉과 12프렛을 누른 음을 비교해요. 음이 높으면(샤프) → 새들을 뒤로, 낮으면(플랫) → 새들을 앞으로. 줄을 누르는 힘은 일정하게 유지하세요.",
+   "stringGauge": "7현: 10-13-17-26-36-46-56; 6현 바리톤: 13-17-26W-36-46-56",
+   "tuning": "7현: B E A D G B E; 6현 바리톤: B E A D F# B",
+   "otherSpecs": {
+    "note": "ESP는 이 값을 줄 높이(액션)의 최소값으로 제시해요. '줄 높이를 공장 설정보다 낮추면 버징이나 떨리는 잡음이 생길 수 있으므로 권장하지 않습니다.' 매뉴얼 파일 메타데이터 날짜는 2005년이에요."
+   },
+   "retrievedNote": "ESP 사용자 매뉴얼 및 보증서: '최소 줄 높이(Minimum String Action Heights)' 표와 '브리지 픽업 최대 높이(Maximum Bridge Pickup Heights)' 표; '약 .3 mm - .5 mm (.010\" - .020\")면 보통 휨은 충분하다'. ESP가 호스팅한 PDF를 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-26",
+  "ko": {
+   "models": "ESP / LTD 8현 기타 / 바리톤",
+   "neckRelief": {
+    "value": ".3 mm - .5 mm (.010\" - .020\") \"보통 이 정도 휨이면 충분하다\"",
+    "measuredAt": "7-9프렛",
+    "method": "줄을 1프렛과 넥/바디 접합부(~16프렛)에서 누르고 가운데(7-9프렛)를 톡톡 두드려 확인해요. 필러 게이지는 선택 사항이에요."
+   },
+   "actionBass": {
+    "value": "최소 2.8 mm (7/64\")"
+   },
+   "actionTreble": {
+    "value": "최소 1.5 mm (1/16\")"
+   },
+   "actionMethod": "12프렛에서 프렛 윗면부터 줄 아랫면까지, 가장 바깥쪽의 높은 줄과 낮은 줄에서 재요. 먼저 튜닝하고 트러스로드를 조절하세요.",
+   "pickupHeight": {
+    "method": "ESP 공장에서 설정한 브리지 픽업 최대 높이예요. 줄을 마지막 프렛에서 누른 상태로 픽업 윗면부터 줄 아랫면까지 잽니다. 공장에서 픽업들의 볼륨이 같도록 균형을 맞춰 출고해요.",
+    "values": [
+     {
+      "pickupType": "브리지 픽업 (최대)",
+      "bass": "2.5 mm (3/32\")",
+      "treble": "1.5 mm (1/16\")"
+     }
+    ]
+   },
+   "intonationMethod": "12프렛 하모닉과 12프렛을 누른 음을 비교해요. 음이 높으면(샤프) → 새들을 뒤로, 낮으면(플랫) → 새들을 앞으로. 줄을 누르는 힘은 일정하게 유지하세요.",
+   "stringGauge": "10-13-17-26-36-46-56-68",
+   "tuning": "F# B E A D G B E",
+   "otherSpecs": {
+    "note": "ESP는 이 값을 줄 높이(액션)의 최소값으로 제시해요. '줄 높이를 공장 설정보다 낮추면 버징이나 떨리는 잡음이 생길 수 있으므로 권장하지 않습니다.' 매뉴얼 파일 메타데이터 날짜는 2005년이에요."
+   },
+   "retrievedNote": "ESP 사용자 매뉴얼 및 보증서: '최소 줄 높이(Minimum String Action Heights)' 표와 '브리지 픽업 최대 높이(Maximum Bridge Pickup Heights)' 표; '약 .3 mm - .5 mm (.010\" - .020\")면 보통 휨은 충분하다'. ESP가 호스팅한 PDF를 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-27",
+  "ko": {
+   "models": "ESP / LTD 4현 베이스",
+   "neckRelief": {
+    "value": ".3 mm - .5 mm (.010\" - .020\") \"보통 이 정도 휨이면 충분하다\"",
+    "measuredAt": "7-9프렛",
+    "method": "줄을 1프렛과 넥/바디 접합부(~16프렛)에서 누르고 가운데(7-9프렛)를 톡톡 두드려 확인해요. 필러 게이지는 선택 사항이에요."
+   },
+   "actionBass": {
+    "value": "최소 2.8 mm (7/64\")"
+   },
+   "actionTreble": {
+    "value": "최소 2.0 mm (5/64\")"
+   },
+   "actionMethod": "12프렛에서 프렛 윗면부터 줄 아랫면까지, 가장 바깥쪽의 높은 줄과 낮은 줄에서 재요. 먼저 튜닝하고 트러스로드를 조절하세요.",
+   "pickupHeight": {
+    "method": "ESP 공장에서 설정한 브리지 픽업 최대 높이예요. 줄을 마지막 프렛에서 누른 상태로 픽업 윗면부터 줄 아랫면까지 잽니다. 공장에서 픽업들의 볼륨이 같도록 균형을 맞춰 출고해요.",
+    "values": [
+     {
+      "pickupType": "브리지 픽업 (최대)",
+      "bass": "3.5 mm (9/64\")",
+      "treble": "2.5 mm (3/32\")"
+     }
+    ]
+   },
+   "intonationMethod": "12프렛 하모닉과 12프렛을 누른 음을 비교해요. 음이 높으면(샤프) → 새들을 뒤로, 낮으면(플랫) → 새들을 앞으로. 줄을 누르는 힘은 일정하게 유지하세요.",
+   "stringGauge": "45-65-85-105 (다운 튜닝: 70-90-110-130)",
+   "tuning": "E A D G (다운 튜닝: B E A D)",
+   "otherSpecs": {
+    "note": "ESP는 이 값을 줄 높이(액션)의 최소값으로 제시해요. '줄 높이를 공장 설정보다 낮추면 버징이나 떨리는 잡음이 생길 수 있으므로 권장하지 않습니다.' 매뉴얼 파일 메타데이터 날짜는 2005년이에요."
+   },
+   "retrievedNote": "ESP 사용자 매뉴얼 및 보증서: '최소 줄 높이(Minimum String Action Heights)' 표와 '브리지 픽업 최대 높이(Maximum Bridge Pickup Heights)' 표; '약 .3 mm - .5 mm (.010\" - .020\")면 보통 휨은 충분하다'. ESP가 호스팅한 PDF를 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-28",
+  "ko": {
+   "models": "ESP / LTD 5현·6현·8현 베이스",
+   "neckRelief": {
+    "value": ".3 mm - .5 mm (.010\" - .020\") \"보통 이 정도 휨이면 충분하다\"",
+    "measuredAt": "7-9프렛",
+    "method": "줄을 1프렛과 넥/바디 접합부(~16프렛)에서 누르고 가운데(7-9프렛)를 톡톡 두드려 확인해요. 필러 게이지는 선택 사항이에요."
+   },
+   "actionBass": {
+    "value": "최소 3.2 mm (1/8\")"
+   },
+   "actionTreble": {
+    "value": "최소 2.0 mm (5/64\")"
+   },
+   "actionMethod": "12프렛에서 프렛 윗면부터 줄 아랫면까지, 가장 바깥쪽의 높은 줄과 낮은 줄에서 재요. 먼저 튜닝하고 트러스로드를 조절하세요.",
+   "pickupHeight": {
+    "method": "ESP 공장에서 설정한 브리지 픽업 최대 높이예요. 줄을 마지막 프렛에서 누른 상태로 픽업 윗면부터 줄 아랫면까지 잽니다. 공장에서 픽업들의 볼륨이 같도록 균형을 맞춰 출고해요.",
+    "values": [
+     {
+      "pickupType": "브리지 픽업 (최대)",
+      "bass": "3.5 mm (9/64\")",
+      "treble": "2.5 mm (3/32\")"
+     }
+    ]
+   },
+   "intonationMethod": "12프렛 하모닉과 12프렛을 누른 음을 비교해요. 음이 높으면(샤프) → 새들을 뒤로, 낮으면(플랫) → 새들을 앞으로. 줄을 누르는 힘은 일정하게 유지하세요.",
+   "stringGauge": "5현: 45-65-85-105-125; 6현: 30-45-65-85-105-125",
+   "tuning": "5현: B E A D G; 6현: B E A D G C",
+   "otherSpecs": {
+    "note": "ESP는 이 값을 줄 높이(액션)의 최소값으로 제시해요. '줄 높이를 공장 설정보다 낮추면 버징이나 떨리는 잡음이 생길 수 있으므로 권장하지 않습니다.' 매뉴얼 파일 메타데이터 날짜는 2005년이에요."
+   },
+   "retrievedNote": "ESP 사용자 매뉴얼 및 보증서: '최소 줄 높이(Minimum String Action Heights)' 표와 '브리지 픽업 최대 높이(Maximum Bridge Pickup Heights)' 표; '약 .3 mm - .5 mm (.010\" - .020\")면 보통 휨은 충분하다'. ESP가 호스팅한 PDF를 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-29",
+  "ko": {
+   "models": "Jackson 일렉트릭 기타 (6현 및 7현)",
+   "neckRelief": {
+    "value": "0.007\" - 0.008\"",
+    "measuredAt": "7프렛",
+    "method": "튜닝된 상태에서 1프렛에 카포를 끼우고 6번 줄(낮은 E)을 마지막 프렛에서 누른 뒤 7프렛에서 재요 (매뉴얼 본문의 절차 설명에는 '약 .010\"', 공장 사양 표에는 .007-.008\"로 나와 있어요)"
+   },
+   "actionBass": {
+    "value": "4/64\""
+   },
+   "actionTreble": {
+    "value": "3/64\""
+   },
+   "actionMethod": "튜닝된 상태에서 카포 없이 줄 아랫면부터 17프렛 윗면까지 재요.",
+   "pickupHeight": {
+    "method": "모든 줄을 마지막 프렛에서 누르고, 6\" 자로 줄 아랫면부터 폴피스 윗면까지 재요.",
+    "values": [
+     {
+      "pickupType": "험버커",
+      "bass": "4/64\"",
+      "treble": "4/64\""
+     },
+     {
+      "pickupType": "스탠다드 싱글코일",
+      "bass": "5/64\"",
+      "treble": "4/64\""
+     },
+     {
+      "pickupType": "Noiseless 싱글코일",
+      "bass": "8/64\"",
+      "treble": "6/64\"",
+      "note": "매뉴얼에는 3.6 mm / 2.4 mm로 인쇄되어 있지만, 8/64\"는 실제로 3.18 mm예요"
+     }
+    ]
+   },
+   "intonationMethod": "12프렛 하모닉과 누른 음을 비교해요. 음이 높으면(샤프) → 새들을 뒤로, 낮으면(플랫) → 앞으로. 더블 로킹 트레몰로 기타는 다시 튜닝하기 전에 너트 잠금을 풀어 주세요.",
+   "stringGauge": "6현: .009 .011 .016 .024 .032 .042; 트레몰로가 있는 7현은 .052 추가; 트레몰로가 없는 7현은 .054 추가",
+   "otherSpecs": {
+    "tremoloSpringTension": "브리지 플레이트가 바디와 평행하도록 스프링 장력과 줄 장력의 균형을 맞춰요.",
+    "warranty": "줄 높이를 공장 사양보다 낮춰서 생긴 문제는 보증 대상이 아니에요."
+   },
+   "retrievedNote": "Jackson 사용자 매뉴얼 FACTORY SPECS: 기타 넥 휨(릴리프) .007\" - .008\" (.18mm - .20mm); 기타 줄 높이 저음 쪽 4/64\" (1.6mm), 고음 쪽 3/64\" (1.2mm); 픽업 높이 표. Fender/Jackson이 호스팅한 PDF를 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-30",
+  "ko": {
+   "models": "Jackson 베이스 기타 (4현 및 5현)",
+   "neckRelief": {
+    "value": "0.012\" - 0.014\""
+   },
+   "actionBass": {
+    "value": "6/64\""
+   },
+   "actionTreble": {
+    "value": "5/64\""
+   },
+   "pickupHeight": {
+    "method": "모든 줄을 마지막 프렛에서 누르고, 6\" 자로 줄 아랫면부터 폴피스 윗면까지 재요.",
+    "values": [
+     {
+      "pickupType": "험버커",
+      "bass": "4/64\"",
+      "treble": "4/64\""
+     },
+     {
+      "pickupType": "스탠다드 싱글코일",
+      "bass": "5/64\"",
+      "treble": "4/64\""
+     },
+     {
+      "pickupType": "Noiseless 싱글코일",
+      "bass": "8/64\"",
+      "treble": "6/64\"",
+      "note": "매뉴얼에는 3.6 mm / 2.4 mm로 인쇄되어 있지만, 8/64\"는 실제로 3.18 mm예요"
+     }
+    ]
+   },
+   "intonationMethod": "12프렛 하모닉과 누른 음을 비교해요. 음이 높으면(샤프) → 새들을 뒤로, 낮으면(플랫) → 앞으로. 더블 로킹 트레몰로 기타는 다시 튜닝하기 전에 너트 잠금을 풀어 주세요.",
+   "stringGauge": "4현: .045 .065 .085 .100; 5현은 .125 추가",
+   "retrievedNote": "Jackson 사용자 매뉴얼: 베이스 넥 휨(릴리프) .012\" - .014\" (.30mm - .36mm); 베이스 줄 높이 저음 쪽 6/64\" (2.4mm), 고음 쪽 5/64\" (2.0mm) (매뉴얼의 줄 높이 항목에 따라 17프렛 기준). 픽업 높이 표는 기타/베이스 구분이 없어요. 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-31",
+  "ko": {
+   "models": "Charvel 일렉트릭 기타",
+   "neckRelief": {
+    "value": ".020\" \"또는 본인이 편한 정도\"",
+    "measuredAt": "8프렛",
+    "method": "튜닝된 상태에서 1프렛과 바디/넥 접합부에서 줄을 누르고 8프렛에서 재요. 1/4바퀴씩 조절하세요."
+   },
+   "actionBass": {
+    "value": "1.5 mm"
+   },
+   "actionTreble": {
+    "value": "1.5 mm"
+   },
+   "actionMethod": "줄 아랫면부터 12프렛 윗면까지.",
+   "intonationMethod": "12프렛 하모닉을 울리고, 전자 튜너로 12프렛을 누른 음과 일치시켜요.",
+   "stringGauge": ".009 .011 .016 .024 .032 .042",
+   "otherSpecs": {
+    "tremoloSpringTension": "인토네이션을 위해서는 바디와 정확히 평행하게 맞추는 것이 가장 좋아요.",
+    "pickupNotes": "험버커는 수평으로 맞춰야 해요 (구체적인 높이 수치는 없음)."
+   },
+   "retrievedNote": "Charvel 사용자 매뉴얼: '다음은 Charvel의 공장 줄 높이 설정값이다... 줄 아랫면과 12프렛 윗면 사이' — 일렉트릭 기타 고음 쪽 1.5mm / 저음 쪽 1.5mm. '8프렛 윗면과 줄 아랫면 사이 간격은 .020 또는 본인이 편한 정도여야 한다.' .020\" 넥 휨은 유난히 큰 값이지만 인쇄된 그대로 옮겼어요. 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-32",
+  "ko": {
+   "models": "Gretsch 일렉트릭 기타",
+   "neckRelief": {
+    "value": ".008\"",
+    "measuredAt": "8프렛"
+   },
+   "actionBass": {
+    "value": "4/64\""
+   },
+   "actionTreble": {
+    "value": "4/64\""
+   },
+   "actionMethod": "12프렛 윗면부터 줄 아랫면까지",
+   "pickupHeight": {
+    "method": "높이 조절이 가능한 험버커 및 싱글코일 픽업에 해당해요 (측정 지점은 명시되지 않음). Filtertron과 Dynasonic 픽업은 상판에 직접 고정되어 있어 조절할 수 없어요.",
+    "values": [
+     {
+      "pickupType": "험버커 / 싱글코일 (조절식)",
+      "bass": "3/32\"",
+      "treble": "2/32\""
+     }
+    ]
+   },
+   "stringGauge": "사양은 공장에서 장착한 Gretsch 표준 굵기 줄 기준이에요",
+   "nutNotes": "너트 높이 (\"제로\" 프렛이 없는 경우): 저음 쪽 .020\" (0.51 mm), 고음 쪽 .018\" (0.46 mm)",
+   "otherSpecs": {
+    "note": "'최소 사양이며, 가이드일 뿐 절대적인 규칙으로 받아들일 필요는 없습니다.'"
+   },
+   "retrievedNote": "Gretsch 'Acoustic and Electric Guitar and Bass Guitar Set-up Specifications': 일렉트릭 기타 — 너트 .020\"/.018\", 넥 휨(8프렛) .008\", 12프렛 줄 높이 4/64\" / 4/64\"; 픽업 높이 저음 쪽 3/32, 고음 쪽 2/32. 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-33",
+  "ko": {
+   "models": "Gretsch 베이스 기타",
+   "neckRelief": {
+    "value": ".008\"",
+    "measuredAt": "8프렛"
+   },
+   "actionBass": {
+    "value": "4/64\""
+   },
+   "actionTreble": {
+    "value": "4/64\""
+   },
+   "pickupHeight": {
+    "method": "조절식 험버커/싱글코일 픽업만 해당; Filtertron/Dynasonic은 조절 불가",
+    "values": [
+     {
+      "pickupType": "험버커 / 싱글코일 (조절식)",
+      "bass": "4/32\"",
+      "treble": "3/32\""
+     }
+    ]
+   },
+   "nutNotes": "너트 높이 (\"제로\" 프렛이 없는 경우): 저음 쪽과 고음 쪽 모두 .022\" (0.56 mm)",
+   "retrievedNote": "Gretsch 셋업 사양표, 베이스 기타: 너트 .022\"/.022\", 넥 휨 8프렛 .008\", 12프렛 줄 높이 4/64\"/4/64\"; 픽업 높이 저음 쪽 4/32, 고음 쪽 3/32. 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-34",
+  "ko": {
+   "models": "Rickenbacker 기타 (6현 및 12현, 풀 스케일 및 숏 스케일)",
+   "neckRelief": {
+    "value": "거의 완전히 곧게 (취향에 따라); 공개된 수치 없음",
+    "method": "바디를 평평한 테이블에 두고 위쪽 혼을 잡은 채 약 45도 각도에서 넥을 눈으로 살펴봐요. 트러스로드 너트는 한 번에 1/4바퀴씩 돌리세요."
+   },
+   "intonationMethod": "인토네이션 전에 넥이 완전히 곧아야 해요. 12프렛을 누른 음과 12프렛 하모닉(개방현)을 비교하세요.",
+   "stringGauge": "풀 스케일 6현: 10-13-17-26-36-46 (Round Wound NikL); 12현: 10-13-20-26-36-46, 하모니(복현) 10-13-10-13-20-26; 숏 스케일: 12-16-20W-32-42-54",
+   "retrievedNote": "Rickenbacker 매뉴얼: '약간의 휨(릴리프)은 Rickenbacker가 아닌 악기에서 흔하다... 선호하는 줄 높이(액션)에 따라 RIC 넥은 거의 완전히 곧게 조절하는 편이 나을 수도 있다.' 줄 높이나 픽업 높이에 대한 수치 사양은 공개되지 않았어요. 직접 읽었어요."
+  }
+ },
+ {
+  "id": "spec-35",
+  "ko": {
+   "models": "Rickenbacker 4현 베이스 (4003 등)",
+   "neckRelief": {
+    "value": "거의 완전히 곧게 (취향에 따라); 공개된 수치 없음"
+   },
+   "stringGauge": "45-55-75-105 라운드 와운드",
+   "retrievedNote": "같은 매뉴얼; '모든 4현 베이스 기타 — 라운드 와운드 45-55-75-105'. 줄 높이 수치 사양은 없어요."
+  }
+ },
+ {
+  "id": "spec-36",
+  "ko": {
+   "models": "Sire Marcus Miller 베이스",
+   "neckRelief": {
+    "value": "0.3 - 0.5 mm",
+    "measuredAt": "8프렛",
+    "method": "가장 굵은 줄을 1프렛과 17프렛에서 눌러요."
+   },
+   "pickupHeight": {
+    "method": "일반적인 설정값이니 취향에 맞게 조절하세요 (줄을 누르는 위치는 명시되지 않음).",
+    "values": [
+     {
+      "pickupType": "전체 (4현)",
+      "bass": "3 mm (4번 줄)",
+      "treble": "2.5 mm (1번 줄)"
+     }
+    ]
+   },
+   "stringGauge": ".045 - .100 (5현 낮은 B .130)",
+   "retrievedNote": "Sire 베이스 사용자 매뉴얼: '1프렛과 17프렛을 눌렀을 때 8프렛에서의 간격은 약 0.3mm~0.5mm'; 픽업 높이 '1번 줄: 2.5mm / 4번 줄: 3mm'. 공식 매뉴얼을 ManualsLib 미러를 통해 확인했어요. 줄 높이(액션) 값은 공개되지 않았어요."
+  }
+ },
+ {
+  "id": "spec-37",
+  "ko": {
+   "models": "Warwick 베이스 (German Pro Series, Custom Shop, RockBass)",
+   "neckRelief": {
+    "value": "0.6 - 1 mm (0.02\" - 0.04\")",
+    "measuredAt": "7프렛",
+    "method": "가장 낮은 줄을 1프렛과 마지막 프렛에서 누르고 7프렛에서 재요. 트러스로드는 조금씩(1/4 - 1/2바퀴) 돌리고, ~1시간 뒤와 다음 날 다시 확인하세요."
+   },
+   "actionBass": {
+    "value": "약 2.5 mm (B 또는 E 줄)"
+   },
+   "actionTreble": {
+    "value": "약 2 mm (G 줄)"
+   },
+   "actionMethod": "줄 아랫면부터 24프렛 윗면까지 (구형 'Official Owner's Manual For All Warwick Basses' 기준).",
+   "pickupHeight": {
+    "method": "가장 낮은 줄과 가장 높은 줄을 가장 높은(마지막) 프렛에서 눌러요.",
+    "values": [
+     {
+      "pickupType": "MEC 픽업 (공장 출고)",
+      "bass": "2 mm",
+      "treble": "2 mm"
+     }
+    ]
+   },
+   "intonationMethod": "3-D 브리지: 인토네이션 나사를 시계 방향으로 돌리면 줄 길이가 길어지고, 반시계 방향으로 돌리면 짧아져요.",
+   "stringGauge": "RockBass 4현: .045 .065 .085 .105 (Warwick Red Label); 5현은 .135 테이퍼드 코어 추가",
+   "nutNotes": "Just A Nut III: 3프렛에서 줄을 눌렀을 때 1프렛과 줄 사이 간격이 0.3 mm / 0.01\"('명함 한 장 두께')를 넘지 않아야 해요.",
+   "retrievedNote": "'0.6에서 1 mm (0.02\"에서 0.04\") 사이여야 한다' (7프렛); '가장 낮은 줄과 가장 높은 줄을 가장 높은 프렛에서 누르면 줄과 픽업 사이 거리가 2 mm가 된다'. 줄 높이(액션) 'G 줄 아랫면과 24프렛 윗면 사이 약 2 mm'와 B/E 쪽 약 2.5 mm는 구형 매뉴얼 기준이에요 (검색 결과 발췌로 확인했으며, 해당 PDF는 직접 가져오지 않았어요). 나머지는 직접 읽었어요."
+  }
+ }
+]
