@@ -44,7 +44,7 @@
           "enableBackgroundRecording": false
         }
       ],
-      "expo-notifications",
+      ["expo-notifications", { "enableRemoteNotifications": false }],
       "expo-asset",
       "expo-sharing",
       [
