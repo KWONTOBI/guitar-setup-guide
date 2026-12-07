@@ -442,19 +442,51 @@ function FretGuard({ k }: { k: Ink }) {
   );
 }
 
-/** 헐거운 스트랩 버튼 */
+/** 헐거운 스트랩 버튼: 옆에서 자른 모습 */
 function StrapButton({ k }: { k: Ink }) {
+  // 버섯 모양 버튼: 둥근 머리, 가는 목(스트랩이 걸리는 곳), 넓은 받침
+  const button = (x: number) => (
+    <G>
+      <Path d={`M${x - 16} 40 Q${x} 20 ${x + 16} 40 Z`} fill={k.metal} stroke={k.line} strokeWidth={1.2} />
+      <Rect x={x - 6} y={40} width={12} height={10} fill={k.metal} stroke={k.line} strokeWidth={1.2} />
+      <Rect x={x - 13} y={50} width={26} height={7} rx={2} fill={k.metal} stroke={k.line} strokeWidth={1.2} />
+      {/* 펠트 와셔: 버튼과 바디 사이 */}
+      <Rect x={x - 12} y={57} width={24} height={7} fill="#8A837A" stroke={k.line} strokeWidth={0.8} />
+    </G>
+  );
+  const screw = (x: number, y: number, len: number) => (
+    <G>
+      <Rect x={x - 2.5} y={y} width={5} height={len} fill={k.metal} stroke={k.line} strokeWidth={1} />
+      {Array.from({ length: Math.floor(len / 6) }, (_, i) => (
+        <Line key={i} x1={x - 4} y1={y + 4 + i * 6} x2={x + 4} y2={y + 7 + i * 6} stroke={k.line} strokeWidth={1} />
+      ))}
+    </G>
+  );
   return (
     <G>
-      <Rect x={20} y={40} width={140} height={110} fill={k.wood} />
-      <Rect x={60} y={86} width={100} height={12} fill="#0000" stroke={k.line} strokeDasharray="3 3" />
-      <Label x={90} y={130} color={k.text}>헐거워진 나사 구멍</Label>
-      <Rect x={70} y={89} width={80} height={6} fill={k.accent} opacity={0.8} />
-      <Label x={110} y={80} color={k.accent} bold>이쑤시개 + 목공 풀</Label>
-      <Rect x={190} y={80} width={20} height={24} rx={8} fill={k.metal} />
-      <Path d="M210 92 L260 92" stroke={k.line} strokeWidth={4} />
-      <Label x={240} y={128} color={k.text}>마른 뒤 잘라내고</Label>
-      <Label x={240} y={144} color={k.text}>나사 다시 박기</Label>
+      {/* 왼쪽: 구멍 채우기 */}
+      <Label x={80} y={18} color={k.text} bold>1. 헐거운 구멍 채우기</Label>
+      <Rect x={20} y={64} width={120} height={80} fill={k.wood} />
+      <Rect x={73} y={64} width={14} height={56} fill="#0000" stroke={k.line} strokeDasharray="3 3" />
+      <Rect x={76} y={68} width={3} height={50} fill={k.accent} />
+      <Rect x={81} y={68} width={3} height={50} fill={k.accent} />
+      <Arrow x1={110} y1={100} x2={90} y2={100} color={k.accent} />
+      <Label x={116} y={92} color={k.accent} anchor="start" size={10} bold>이쑤시개</Label>
+      <Label x={116} y={105} color={k.accent} anchor="start" size={10} bold>+ 목공 풀</Label>
+      <Label x={80} y={160} color={k.text} size={10}>마른 뒤 바디 면에 맞춰 잘라요</Label>
+
+      {/* 오른쪽: 버튼 다시 달기 */}
+      <Label x={240} y={18} color={k.text} bold>2. 버튼 다시 달기</Label>
+      <Rect x={180} y={64} width={120} height={80} fill={k.wood} />
+      {screw(240, 46, 64)}
+      {button(240)}
+      <Label x={274} y={34} color={k.text} anchor="start" size={10}>스트랩 버튼</Label>
+      <Line x1={254} y1={36} x2={272} y2={31} stroke={k.line} strokeWidth={0.8} />
+      <Label x={274} y={62} color={k.text} anchor="start" size={10}>펠트 와셔</Label>
+      <Line x1={252} y1={60} x2={272} y2={59} stroke={k.line} strokeWidth={0.8} />
+      <Label x={196} y={100} color={k.text} anchor="end" size={10}>나사</Label>
+      <Line x1={198} y1={97} x2={236} y2={92} stroke={k.line} strokeWidth={0.8} />
+      <Label x={240} y={160} color={k.text} size={10}>나사를 다시 박아 단단히</Label>
     </G>
   );
 }
@@ -570,7 +602,7 @@ function NeckShim({ k }: { k: Ink }) {
   );
 }
 
-/** 플로이드로즈: 새들 클램프와 락킹 너트 */
+/** 더블락킹 트레몰로: 새들 클램프와 락킹 너트 */
 function FloydParts({ k }: { k: Ink }) {
   return (
     <G>
@@ -599,7 +631,7 @@ function FloydParts({ k }: { k: Ink }) {
       <Label x={246} y={48} color={k.accent} size={10} bold>위에서 볼트로 눌러 잠금</Label>
       <Label x={246} y={144} color={k.text} size={10}>튜닝을 다 맞춘 뒤 잠금</Label>
       <Label x={246} y={162} color={k.text} size={10} bold>② 락킹 너트</Label>
-      <Label x={160} y={24} color={k.text} bold>플로이드로즈는 줄을 양쪽에서 “잠가” 고정해요</Label>
+      <Label x={160} y={24} color={k.text} bold>더블락킹 트레몰로는 줄을 양쪽에서 “잠가” 고정해요</Label>
     </G>
   );
 }
@@ -1153,6 +1185,36 @@ function PotBlend({ k }: { k: Ink }) {
   );
 }
 
+/** 지판 곡률: 끝에서 본 지판과 새들 */
+function Radius({ k }: { k: Ink }) {
+  const arc = (cx: number, r: number, half: number, y: number) => {
+    const sag = r - Math.sqrt(r * r - half * half);
+    return `M${cx - half} ${y + sag} A${r} ${r} 0 0 1 ${cx + half} ${y + sag}`;
+  };
+  return (
+    <G>
+      <Label x={80} y={18} color={k.text} bold>둥근 지판 (184mm)</Label>
+      <Path d={`${arc(80, 92, 56, 70)} L136 104 L24 104 Z`} fill={k.wood} stroke={k.line} />
+      <Label x={240} y={18} color={k.text} bold>평평한 지판 (305mm)</Label>
+      <Path d={`${arc(240, 152, 56, 70)} L296 104 L184 104 Z`} fill={k.wood} stroke={k.line} />
+      {[0, 1, 2, 3, 4, 5].map((i) => {
+        const x = -45 + i * 18;
+        const y1 = 70 + (92 - Math.sqrt(92 * 92 - x * x)) - 14;
+        const y2 = 70 + (152 - Math.sqrt(152 * 152 - x * x)) - 14;
+        return (
+          <G key={i}>
+            <Circle cx={80 + x} cy={y1} r={2.4} fill={k.string} />
+            <Circle cx={240 + x} cy={y2} r={2.4} fill={k.string} />
+          </G>
+        );
+      })}
+      <Label x={160} y={128} color={k.accent} bold>줄(●)도 지판 곡선을 따라 놓여야</Label>
+      <Label x={160} y={146} color={k.accent} bold>모든 줄 높이가 고르게 돼요</Label>
+      <Label x={160} y={168} color={k.text} size={10}>숫자가 작을수록 더 둥글어요 (끝에서 본 모습)</Label>
+    </G>
+  );
+}
+
 /* ---------- 레지스트리 ---------- */
 
 const registry = {
@@ -1176,7 +1238,7 @@ const registry = {
   'nut-check': { C: NutCheck, caption: '너트 높이 점검' },
   'fret-end': { C: FretEnd, caption: '튀어나온 프렛 끝 다듬기' },
   'neck-shim': { C: NeckShim, caption: '볼트온 넥 심(shim)' },
-  'floyd-parts': { C: FloydParts, caption: '플로이드로즈의 두 잠금 장치' },
+  'floyd-parts': { C: FloydParts, caption: '더블락킹 트레몰로(플로이드 로즈 등)의 두 잠금 장치' },
   'fret-rocker': { C: FretRocker, caption: '프렛 로커로 높은 프렛 찾기' },
   'solder-joint': { C: SolderJoint, caption: '좋은 납땜과 냉납' },
   'pot-structure': { C: PotStructure, caption: '포텐쇼미터 안쪽 구조' },
@@ -1192,6 +1254,7 @@ const registry = {
   'pot-blend': { C: PotBlend, caption: '블렌드 포트의 두 트랙' },
   'blade-switch': { C: BladeSwitch, caption: '블레이드 스위치 안쪽' },
   'toggle-switch': { C: ToggleSwitch, caption: '토글 스위치 안쪽' },
+  radius: { C: Radius, caption: '지판 곡률과 줄의 곡선' },
 } satisfies Record<string, { C: (p: { k: Ink }) => ReactNode; caption: string }>;
 
 export type IllustrationKey = keyof typeof registry;

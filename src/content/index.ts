@@ -50,7 +50,7 @@ export const levels: { level: Level; title: string; desc: string }[] = [
 ];
 
 export const instrumentLabel: Record<Instrument, string> = {
-  'electric-guitar': '일렉기타',
+  'electric-guitar': '기타',
   bass: '베이스',
 };
 
@@ -72,30 +72,4 @@ export function allTools() {
     }
   }
   return { essential, upgrade };
-}
-
-/**
- * 무엇부터 사면 좋을까: 낮은 레벨부터, 같은 레벨에서는 공구가 적게 더 필요한 가이드부터 하나씩 열어 갑니다
- * (수리점 단계 가이드는 빼고)
- */
-export function buyOrder(owned: string[]) {
-  const have = new Set(owned);
-  const list = guides
-    .filter((g) => g.level < 4)
-    .map((g) => ({ title: g.title, level: g.level, tools: g.tools.essential.map((t) => t.name) }));
-  const missing = (g: (typeof list)[number]) => [...new Set(g.tools.filter((n) => !have.has(n)))];
-  const order: { tools: string[]; unlocks: string[] }[] = [];
-  for (;;) {
-    const locked = list.filter((g) => missing(g).length > 0);
-    if (!locked.length) break;
-    const pick = locked.reduce((a, b) => {
-      if (b.level !== a.level) return b.level < a.level ? b : a;
-      return missing(b).length < missing(a).length ? b : a;
-    });
-    const tools = missing(pick);
-    tools.forEach((t) => have.add(t));
-    const unlocks = locked.filter((g) => missing(g).length === 0).map((g) => g.title);
-    order.push({ tools, unlocks });
-  }
-  return order;
 }

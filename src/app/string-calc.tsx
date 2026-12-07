@@ -10,15 +10,15 @@ import { usePalette } from '@/ui/theme';
 
 const scales = {
   guitar: [
-    { id: '647.7', label: '647.7mm (펜더 계열)' },
-    { id: '628.7', label: '628.7mm (깁슨 계열)' },
-    { id: '635', label: '635mm (PRS 등)' },
-    { id: '609.6', label: '609.6mm (숏 스케일)' },
+    { id: '647.7', label: '647.7mm (25.5인치) · 펜더 계열' },
+    { id: '628.7', label: '628.7mm (24.75인치) · 깁슨 계열' },
+    { id: '635', label: '635mm (25인치) · PRS 등' },
+    { id: '609.6', label: '609.6mm (24인치) · 숏 스케일' },
   ],
   bass: [
-    { id: '863.6', label: '863.6mm (롱)' },
-    { id: '812.8', label: '812.8mm (미디엄)' },
-    { id: '762', label: '762mm (숏)' },
+    { id: '863.6', label: '863.6mm (34인치) · 롱' },
+    { id: '812.8', label: '812.8mm (32인치) · 미디엄' },
+    { id: '762', label: '762mm (30인치) · 숏' },
   ],
 };
 

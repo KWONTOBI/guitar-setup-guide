@@ -37,7 +37,7 @@ export function VideoCard({ v }: { v: Video }) {
   );
 }
 
-/** 일렉기타 / 베이스 전환 */
+/** 기타 / 베이스 전환 */
 export function InstrumentToggle() {
   const p = usePalette();
   const { instrument, setInstrument } = useInstrument();

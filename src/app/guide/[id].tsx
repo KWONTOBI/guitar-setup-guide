@@ -1,14 +1,17 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { getGuide, instrumentLabel, levels } from '@/content';
+import { pickupMethod, pickupSpecs } from '@/content/pickupSpecs';
 import { choicesFor, type Selections } from '@/content/resolve';
+import { toolInfo } from '@/content/toolCatalog';
 import { useInstrument } from '@/state/instrument';
 import { useOwned } from '@/state/owned';
 import { Callout } from '@/ui/callout';
 import { Card, H2, VideoCard } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
+import { ToolIcon } from '@/ui/toolIcon';
 
 export default function GuideOverview() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -58,6 +61,41 @@ export default function GuideOverview() {
           </Pressable>
         ) : null}
 
+        {guide.id === 'pickup-height' ? (
+          <>
+            <H2>브랜드별 출고 픽업 높이</H2>
+            <Text style={{ color: p.muted, fontSize: 14, lineHeight: 20 }}>{pickupMethod}</Text>
+            {pickupSpecs
+              .filter((b) => b.instrument === instrument)
+              .map((b) => (
+                <Card key={b.brand}>
+                  <Text style={{ color: p.text, fontWeight: '800', fontSize: 16 }}>{b.brand}</Text>
+                  <View style={styles.specHead}>
+                    <Text style={[styles.specLabel, { color: p.muted }]}> </Text>
+                    <Text style={[styles.specVal, { color: p.muted }]}>굵은 줄 쪽</Text>
+                    <Text style={[styles.specVal, { color: p.muted }]}>얇은 줄 쪽</Text>
+                  </View>
+                  {b.rows.map((r) => (
+                    <View key={r.label} style={styles.specHead}>
+                      <Text style={[styles.specLabel, { color: p.text }]}>{r.label}</Text>
+                      <Text style={[styles.specVal, { color: p.text, fontWeight: '700' }]}>{r.low}</Text>
+                      <Text style={[styles.specVal, { color: p.text, fontWeight: '700' }]}>{r.high}</Text>
+                    </View>
+                  ))}
+                  {b.note ? <Text style={{ color: p.muted, fontSize: 13, lineHeight: 19 }}>{b.note}</Text> : null}
+                  {b.sources.map((src) => (
+                    <Pressable key={src.url} onPress={() => Linking.openURL(src.url)}>
+                      <Text style={{ color: p.accent, fontSize: 12 }}>{src.title}</Text>
+                    </Pressable>
+                  ))}
+                </Card>
+              ))}
+            <Text style={{ color: p.muted, fontSize: 13, lineHeight: 19 }}>
+              어느 브랜드든 이 숫자는 시작점이에요. 맞춘 뒤에는 픽업끼리 음량이 비슷해지도록 귀로 다듬어요.
+            </Text>
+          </>
+        ) : null}
+
         <H2>{shop ? '직접 확인할 때 필요한 것' : '필수 공구'}</H2>
         {!shop ? (
           <Pressable onPress={() => router.push('/tools')}>
@@ -72,12 +110,16 @@ export default function GuideOverview() {
         ) : null}
         <Card>
           {guide.tools.essential.map((t) => (
-            <View key={t.name} style={styles.toolRow}>
-              <Text style={[styles.toolName, { color: lacks(t.name) ? p.cautionText : p.text }]}>
-                {lacks(t.name) ? '✗' : '✔︎'} {t.name}
-                {lacks(t.name) ? <Text style={{ fontSize: 13 }}>  (없음)</Text> : null}
-              </Text>
-              {t.note ? <Text style={[styles.toolNote, { color: p.muted }]}>{t.note}</Text> : null}
+            <View key={t.name} style={styles.toolItem}>
+              <ToolIcon kind={toolInfo(t.name).icon} size={32} />
+              <View style={styles.toolRow}>
+                <Text style={[styles.toolName, { color: lacks(t.name) ? p.cautionText : p.text }]}>
+                  {lacks(t.name) ? '✗' : '✔︎'} {t.name}
+                  {lacks(t.name) ? <Text style={{ fontSize: 13 }}>  (없음)</Text> : null}
+                </Text>
+                {t.note ? <Text style={[styles.toolNote, { color: p.muted }]}>{t.note}</Text> : null}
+                {!shop && toolInfo(t.name).caution ? <Text style={[styles.toolNote, { color: p.cautionText }]}>{`⚠️ ${toolInfo(t.name).caution}`}</Text> : null}
+              </View>
             </View>
           ))}
         </Card>
@@ -87,9 +129,13 @@ export default function GuideOverview() {
             <H2>{shop ? '수리점에서 쓰는 공구' : '있으면 더 편하고 정확해요'}</H2>
             <Card>
               {guide.tools.upgrade.map((t) => (
-                <View key={t.name} style={styles.toolRow}>
-                  <Text style={[styles.toolName, { color: p.text }]}>＋ {t.name}</Text>
-                  {t.note ? <Text style={[styles.toolNote, { color: p.muted }]}>{t.note}</Text> : null}
+                <View key={t.name} style={styles.toolItem}>
+                  <ToolIcon kind={toolInfo(t.name).icon} size={32} />
+                  <View style={styles.toolRow}>
+                    <Text style={[styles.toolName, { color: p.text }]}>＋ {t.name}</Text>
+                    {t.note ? <Text style={[styles.toolNote, { color: p.muted }]}>{t.note}</Text> : null}
+                    {!shop && toolInfo(t.name).caution ? <Text style={[styles.toolNote, { color: p.cautionText }]}>{`⚠️ ${toolInfo(t.name).caution}`}</Text> : null}
+                  </View>
                 </View>
               ))}
             </Card>
@@ -180,11 +226,15 @@ export default function GuideOverview() {
 }
 
 const styles = StyleSheet.create({
+  specHead: { flexDirection: 'row', gap: 6, alignItems: 'flex-start' },
+  specLabel: { flex: 1.3, fontSize: 13, lineHeight: 18 },
+  specVal: { flex: 1, fontSize: 13, lineHeight: 18 },
   page: { padding: 16, gap: 12, paddingBottom: 48 },
   summary: { fontSize: 17, lineHeight: 25 },
   meta: { fontSize: 14 },
   item: { fontSize: 15, lineHeight: 22 },
-  toolRow: { gap: 2 },
+  toolItem: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
+  toolRow: { gap: 2, flex: 1 },
   helper: { borderWidth: 1.5, borderRadius: 14, padding: 14, gap: 4 },
   toolName: { fontSize: 16 },
   toolNote: { fontSize: 14, lineHeight: 20, marginLeft: 18 },
