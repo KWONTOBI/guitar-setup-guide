@@ -249,15 +249,15 @@ const radius: Article = {
   id: 'radius',
   icon: '🌈',
   title: '지판 곡률과 브릿지 곡률',
-  summary: '기타 지판은 평평하지 않고 옆으로 살짝 둥글어요. 이 둥근 정도를 곡률(레이디어스)이라고 하고, 브릿지의 새들도 같은 곡선을 따라가야 모든 줄 높이가 고르게 돼요.',
+  summary: '기타 지판은 평평하지 않고 옆으로 살짝 둥글어요. 이 둥근 정도를 곡률(레디어스)이라고 하고, 브릿지의 새들도 같은 곡선을 따라가야 모든 줄 높이가 고르게 돼요.',
   sections: [
     {
       heading: '지판이 둥근 이유',
       image: 'radius',
       paragraphs: [
-        '지판을 넥 끝에서 보면 가운데가 살짝 솟은 둥근 모양이에요. 이 곡선을 큰 원의 일부로 보고, 그 원의 반지름을 곡률(레이디어스)이라고 불러요. 숫자가 작을수록 더 둥글고, 클수록 평평해요.',
+        '지판을 넥 끝에서 보면 가운데가 살짝 솟은 둥근 모양이에요. 이 곡선을 큰 원의 일부로 보고, 그 원의 반지름을 곡률(레디어스)이라고 불러요. 숫자가 작을수록 더 둥글고, 클수록 평평해요.',
         '둥근 지판은 코드를 잡을 때 손이 편하다고 하고, 평평한 지판은 솔로와 벤딩에 유리하다고 해요. 아주 둥근 184mm (7.25인치) 지판에서는 높은 프렛에서 크게 벤딩하면 음이 끊기기(초크) 쉬워요.',
-        '컴파운드 레이디어스는 너트 쪽은 둥글고 바디 쪽으로 갈수록 평평해지는 지판이에요.',
+        '컴파운드 레디어스는 너트 쪽은 둥글고 바디 쪽으로 갈수록 평평해지는 지판이에요.',
       ],
     },
     {
@@ -268,7 +268,7 @@ const radius: Article = {
         { term: '305mm (12인치)', desc: '깁슨 대부분. 지금 레스폴 스탠더드도 305mm (12인치)예요.' },
         { term: '279mm (11인치)', desc: '뮤직맨 스팅레이 베이스. 클래식 모델은 190.5mm (7.5인치)예요.' },
         { term: '430mm (약 16.9인치)', desc: '아이바니즈 RG550. 아주 평평한 편이에요.' },
-        { term: '305~406mm (12~16인치)', desc: '잭슨 솔로이스트. 컴파운드 레이디어스예요.' },
+        { term: '305~406mm (12~16인치)', desc: '잭슨 솔로이스트. 컴파운드 레디어스예요.' },
       ],
     },
     {
@@ -307,9 +307,9 @@ const radius: Article = {
     {
       heading: '새들 곡률 맞추는 법',
       bullets: [
-        '줄을 풀고 레이디어스 게이지를 지판에 대 보면서 꼭 맞는 곡률을 찾아요.',
+        '줄을 풀고 레디어스 게이지를 지판에 대 보면서 꼭 맞는 곡률을 찾아요.',
         '튜닝하고, 1번 줄과 6번 줄 새들부터 원하는 줄 높이로 맞춰요.',
-        '홈이 없는 레이디어스 게이지를 새들 바로 앞, 줄 아래에 넣어요.',
+        '홈이 없는 레디어스 게이지를 새들 바로 앞, 줄 아래에 넣어요.',
         '가운데 줄 새들을 올리거나 내려서 각 줄이 게이지에 살짝 닿게 해요.',
         '다시 튜닝하고 줄 높이를 확인한 뒤, 인토네이션을 마지막에 맞춰요.',
       ],
@@ -327,6 +327,73 @@ const radius: Article = {
     W('What are factory setup specs — Fender', 'https://support.fender.com/hc/en-us/articles/42507226762651-What-are-factory-setup-specs'),
     W('ESP owner’s manual', 'https://dk1xgl0d43mu1.cloudfront.net/user_files/esp/site_assets/000/000/436/original.pdf'),
     W('RG550 — Ibanez', 'https://www.ibanez.com/usa/products/detail/rg550_00_04.html'),
+  ],
+};
+
+const multimeter: Article = {
+  id: 'multimeter',
+  icon: '🔌',
+  title: '멀티미터 기호 읽는 법',
+  summary: '멀티미터는 다이얼을 돌려 무엇을 잴지 고르는 도구예요. 다이얼과 화면의 기호만 알면, 기타에서는 저항(Ω)과 통하는지(삐 소리) 두 가지면 충분해요.',
+  sections: [
+    {
+      heading: '다이얼 기호',
+      image: 'multimeter',
+      items: [
+        { term: 'V~ (물결)', desc: '교류 전압. 콘센트 같은 전기예요. 기타 작업에서는 쓸 일이 없어요.' },
+        { term: 'V와 실선·점선', desc: '직류 전압. 액티브 픽업의 9V 배터리가 얼마나 남았는지 잴 때 써요.' },
+        { term: 'mV', desc: '아주 작은 전압(1/1000V). 기타 작업에서는 거의 안 써요.' },
+        { term: 'Ω (옴)', desc: '저항. 픽업 코일과 포트를 잴 때 써요. k는 1,000, M은 1,000,000이라서 6.2kΩ은 6,200Ω이에요.' },
+        { term: '))) 또는 스피커 모양', desc: '통하는지 검사(도통). 두 지점이 이어져 있으면 “삐” 소리가 나요. 끊긴 선이나 납땜을 찾을 때 써요.' },
+        { term: '→| (화살표와 막대)', desc: '다이오드 검사. 기타에는 거의 쓰지 않아요.' },
+        { term: 'A, mA, μA', desc: '전류. 기타 작업에서는 쓰지 않아요. 이 자리에 두고 다른 것을 재면 멀티미터나 기타가 상할 수 있어요.' },
+        { term: 'F, Hz', desc: '콘덴서 용량과 주파수. 있는 제품도 있고 없는 제품도 있어요.' },
+      ],
+    },
+    {
+      heading: '리드선 꽂는 곳',
+      items: [
+        { term: 'COM', desc: '검은 리드선. 무엇을 재든 여기에 꽂아요.' },
+        { term: 'VΩ', desc: '빨간 리드선. 전압, 저항, 통하는지 검사는 여기에 꽂아요.' },
+        { term: '10A, mA', desc: '전류를 잴 때만 쓰는 구멍이에요. 기타 작업에서는 빨간 리드선을 여기에 꽂지 마세요.' },
+      ],
+      caution: '빨간 리드선은 다이얼에서 고른 것에 맞는 구멍에 꽂아야 해요. 잘못 꽂으면 멀티미터와 기타, 사람 모두 위험할 수 있어요.',
+    },
+    {
+      heading: '화면 표시와 버튼',
+      items: [
+        { term: 'OL', desc: '리드선을 아무 데도 대지 않았거나, 선이 끊겼거나, 재려는 값이 너무 커서 읽을 수 없을 때 나와요. 저항을 잴 때 OL이면 그 사이가 끊긴 거예요.' },
+        { term: 'AUTO', desc: '자동으로 알맞은 범위를 골라 줘요. 처음에는 이 상태로 쓰면 편해요.' },
+        { term: 'RANGE', desc: '범위를 직접 고르는 버튼이에요. 2초쯤 누르면 다시 AUTO로 돌아가는 제품이 많아요.' },
+        { term: 'HOLD', desc: '지금 값을 화면에 붙잡아 둬요. 손이 모자랄 때 편해요.' },
+        { term: '배터리 모양', desc: '멀티미터 배터리가 약해요. 값이 틀리게 나올 수 있으니 바꿔요.' },
+        { term: '−', desc: '리드선을 반대로 댔다는 뜻이에요. 배터리 전압을 잴 때 숫자 앞에 나오면 빨강·검정을 바꿔 대면 돼요.' },
+        { term: '200, 2k, 20k, 2M', desc: '다이얼에 숫자가 적힌 수동 멀티미터예요. 그 숫자까지 잴 수 있다는 뜻이라, 재려는 값보다 조금 큰 칸에 맞춰요.' },
+        { term: 'CAT II, CAT III', desc: '어떤 곳의 전기까지 안전하게 잴 수 있는지 나타내는 등급이에요. 기타만 잰다면 크게 신경 쓰지 않아도 돼요.' },
+      ],
+    },
+    {
+      heading: '기타에서 쓰는 법',
+      bullets: [
+        '저항과 통하는지 검사는 꼭 전기가 흐르지 않을 때 해요. 액티브 기타는 배터리를 빼고, 케이블도 뽑아요.',
+        '픽업 저항: 다이얼을 Ω에 두고, 픽업의 두 선(보통 검정·흰색)에 리드선을 대요. 접지선은 빼고 재요. 디마지오는 1~20kΩ 사이가 나와야 정상이라고 해요.',
+        '저항을 잴 때 손가락으로 리드선 끝을 잡지 마세요. 몸의 저항이 섞여요.',
+        '픽업 저항은 온도에 따라 조금 달라져요. 따뜻하면 조금 높게 나와요.',
+        '저항값은 픽업이 제대로 감겼는지 확인하는 숫자예요. 소리나 출력을 그대로 말해 주지는 않아요.',
+        '액티브 픽업은 회로가 들어 있어서 저항이 제대로 나오지 않아요. 배터리 전압을 재는 쪽이 쓸모 있어요.',
+        '포트: 양쪽 끝 단자 사이를 재면 포트 전체 값(예: 250k, 500k)이 나와요. 회로에 붙은 채로 재면 다른 부품 때문에 값이 다르게 나올 수 있어요.',
+        '끊긴 선 찾기: 통하는지 검사에 두고 선의 양 끝에 대요. 삐 소리가 안 나면 그 사이가 끊긴 거예요.',
+      ],
+    },
+  ],
+  sources: [
+    W('Multimeter symbols, buttons, dials and display — Fluke', 'https://www.fluke.com/en-us/learn/blog/digital-multimeters/multimeter-dial-button-jacks-display'),
+    W('How to measure resistance — Fluke', 'https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-measure-resistance'),
+    W('How to test for continuity — Fluke', 'https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-test-for-continuity'),
+    W('Multimeter safety guide — Fluke', 'https://www.fluke.com/en-us/learn/blog/safety/multimeter-guide'),
+    W('How can I measure the DC resistance of a pickup — Seymour Duncan', 'https://seymourduncan.zendesk.com/hc/en-us/articles/360036534074-How-Can-I-Measure-the-DC-Resistance-of-a-Pickup'),
+    W('What setting do you use to check a pickup — Seymour Duncan', 'https://seymourduncan.zendesk.com/hc/en-us/articles/360036127753-What-Setting-Do-You-Use-to-Check-a-Pickup-with-a-Volt-Ohm-Meter'),
+    W('FAQ — DiMarzio', 'https://www.dimarzio.com/faq'),
   ],
 };
 
@@ -712,7 +779,7 @@ const myths: Article = {
   ],
 };
 
-export const articles: Article[] = [shapes, models, scale, radius, strings, pots, selectors, pickups, mistakes, used, travel, myths];
+export const articles: Article[] = [shapes, models, scale, radius, strings, pots, multimeter, selectors, pickups, mistakes, used, travel, myths];
 
 export function getArticle(id: string): Article | undefined {
   return articles.find((a) => a.id === id);

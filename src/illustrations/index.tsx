@@ -1215,6 +1215,76 @@ function Radius({ k }: { k: Ink }) {
   );
 }
 
+/** 멀티미터 다이얼과 기호 */
+function Multimeter({ k }: { k: Ink }) {
+  const cx = 72;
+  const cy = 86;
+  // DC 기호: 실선 위, 점선 아래
+  const dc = (x: number, y: number, w = 10) => (
+    <G>
+      <Line x1={x} y1={y} x2={x + w} y2={y} stroke={k.text} strokeWidth={1.2} />
+      <Line x1={x} y1={y + 3} x2={x + w} y2={y + 3} stroke={k.text} strokeWidth={1.2} strokeDasharray="2 1.5" />
+    </G>
+  );
+  const dial: { a: number; t: string; dc?: boolean }[] = [
+    { a: -90, t: 'OFF' },
+    { a: -50, t: 'V~' },
+    { a: -10, t: 'V', dc: true },
+    { a: 30, t: 'mV' },
+    { a: 70, t: 'Ω' },
+    { a: 110, t: ')))' },
+    { a: 150, t: 'A' },
+    { a: 190, t: 'mA' },
+  ];
+  const legend: { sym: string; dc?: boolean; desc: string }[] = [
+    { sym: 'V~', desc: '교류 전압 (콘센트)' },
+    { sym: 'V', dc: true, desc: '직류 전압 (9V 배터리)' },
+    { sym: 'Ω', desc: '저항 (픽업, 포트)' },
+    { sym: ')))', desc: '통하는지 (삐 소리)' },
+    { sym: '→|', desc: '다이오드 검사' },
+    { sym: 'A·mA', desc: '전류 (기타엔 안 써요)' },
+    { sym: 'OL', desc: '끊김, 재는 범위 넘음' },
+    { sym: 'COM', desc: '검은 리드선 꽂는 곳' },
+  ];
+  return (
+    <G>
+      <Rect x={14} y={8} width={116} height={166} rx={12} fill={k.metal} stroke={k.line} strokeWidth={1.2} />
+      <Rect x={28} y={16} width={88} height={28} rx={4} fill="#C9D3C0" stroke={k.line} />
+      <T x={92} y={38} fontSize={20} fontWeight="700" fill="#1F1F1F" textAnchor="end">OL</T>
+      <T x={98} y={38} fontSize={13} fill="#1F1F1F">Ω</T>
+      <Circle cx={cx} cy={cy} r={14} fill={k.line} />
+      <Line x1={cx} y1={cy} x2={cx + 10 * Math.cos((70 * Math.PI) / 180)} y2={cy + 10 * Math.sin((70 * Math.PI) / 180)} stroke="#FFFFFF" strokeWidth={3} strokeLinecap="round" />
+      {dial.map((d) => {
+        const r = (d.a * Math.PI) / 180;
+        const x = cx + 30 * Math.cos(r);
+        const y = cy + 26 * Math.sin(r) + 4;
+        return (
+          <G key={d.t}>
+            <T x={x} y={y} fontSize={10} fontWeight="700" fill={d.t === 'Ω' ? k.accent : k.text} textAnchor="middle">{d.t}</T>
+            {d.dc ? dc(x + 5, y - 7, 8) : null}
+          </G>
+        );
+      })}
+      {[['10A', 36], ['COM', 72], ['VΩ', 108]].map(([t, x]) => (
+        <G key={t as string}>
+          <Circle cx={x as number} cy={160} r={6} fill={t === 'COM' ? '#222' : '#C0392B'} stroke={k.line} />
+          <T x={x as number} y={150} fontSize={9} fill={k.text} textAnchor="middle">{t as string}</T>
+        </G>
+      ))}
+      {legend.map((l, i) => {
+        const y = 22 + i * 20;
+        return (
+          <G key={l.sym}>
+            <T x={146} y={y} fontSize={11} fontWeight="700" fill={k.accent}>{l.sym}</T>
+            {l.dc ? dc(156, y - 8) : null}
+            <T x={186} y={y} fontSize={10.5} fill={k.text}>{l.desc}</T>
+          </G>
+        );
+      })}
+    </G>
+  );
+}
+
 /* ---------- 레지스트리 ---------- */
 
 const registry = {
@@ -1255,6 +1325,7 @@ const registry = {
   'blade-switch': { C: BladeSwitch, caption: '블레이드 스위치 안쪽' },
   'toggle-switch': { C: ToggleSwitch, caption: '토글 스위치 안쪽' },
   radius: { C: Radius, caption: '지판 곡률과 줄의 곡선' },
+  multimeter: { C: Multimeter, caption: '멀티미터 다이얼과 화면 기호' },
 } satisfies Record<string, { C: (p: { k: Ink }) => ReactNode; caption: string }>;
 
 export type IllustrationKey = keyof typeof registry;

@@ -18,6 +18,7 @@ export const noise: Guide = {
     upgrade: [
       { name: '잭 렌치 (잭 전용 공구)', note: '잭 안쪽을 잡아 주어 너트를 조일 때 안쪽 배선이 꼬이지 않아요' },
       { name: '케이블 테스터', note: '문제가 기타인지 케이블인지 바로 구분' },
+      { name: '멀티미터', note: '잭과 선이 제대로 이어졌는지 삐 소리로 확인' },
     ],
   },
   beforeYouStart: [

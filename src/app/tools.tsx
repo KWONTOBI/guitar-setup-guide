@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { allTools } from '@/content';
@@ -35,6 +36,11 @@ function ToolList({ m }: { m: ToolMap }) {
             {info.note ? <Text style={[styles.note, { color: p.muted }]}>{info.note}</Text> : null}
             {caution ? <Text style={[styles.note, { color: p.cautionText }]}>{`⚠️ ${caution}`}</Text> : null}
             <Text style={[styles.used, { color: p.accent }]}>쓰는 곳: {info.guides.join(', ')}</Text>
+            {name.includes('멀티미터') ? (
+              <Pressable onPress={() => router.push({ pathname: '/learn/[id]', params: { id: 'multimeter' } })}>
+                <Text style={[styles.used, { color: p.accent, fontWeight: '800', fontSize: 14 }]}>📖 멀티미터 기호 읽는 법 →</Text>
+              </Pressable>
+            ) : null}
           </Pressable>
         );
       })}
