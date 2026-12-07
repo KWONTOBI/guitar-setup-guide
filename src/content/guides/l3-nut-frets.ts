@@ -89,7 +89,7 @@ export const nutCheck: Guide = {
   ],
   videos: [
     { youtubeId: 'IKbMbDNfr8E', title: 'How to Raise a Nut Slot with Powder', note: '베이킹소다·순간접착제로 낮은 홈 메우기' },
-    { youtubeId: 'fruFJxmWe5I', title: 'Three Tips for Filing a Guitar Nut', note: '수리점에서는 너트 홈을 이렇게 팝니다 (참고용)' },
+    { youtubeId: 'fruFJxmWe5I', title: 'Three Tips for Filing a Guitar Nut', note: '리페어맨이 너트 홈을 파는 방법 (참고용)' },
   ],
   sources: [SRC.commonIssues, SRC.benchGuide],
 };

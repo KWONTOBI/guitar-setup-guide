@@ -105,7 +105,7 @@ export const strapButton: Guide = {
         '튀어나온 부분은 커터 칼로 바디 표면에 맞춰 잘라 냅니다.',
       ],
       image: 'strap-button',
-      caution: '칼날이 도장면을 긁지 않게, 칼을 바디와 평행하게 눕혀 자르세요.',
+      caution: '도장면에 흠이 생기지 않게, 칼을 바디와 평행하게 눕혀 자르세요.',
     },
     {
       title: '말리고 다시 박기',

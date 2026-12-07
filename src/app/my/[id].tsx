@@ -241,7 +241,7 @@ export default function InstrumentDetail() {
 
         <H2>다음에 할 일</H2>
         <Todos inst={inst} />
-        <Button kind="secondary" label="🧾 수리점에 보여 줄 메모 만들기" onPress={() => router.push({ pathname: '/my/shop', params: { id: inst.id } })} />
+        <Button kind="secondary" label="🧾 리페어맨에게 보여 줄 메모 만들기" onPress={() => router.push({ pathname: '/my/shop', params: { id: inst.id } })} />
 
         <H2>지금 상태</H2>
         <Card>

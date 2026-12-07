@@ -91,7 +91,7 @@ export const pickupSpecs: PickupBrand[] = [
     rows: [{ label: '사용 설명서', low: '약 2~3mm', high: '약 2~3mm' }, { label: '홈페이지 안내', low: '2~2.5mm', high: '약 1.5mm' }],
     note: '설명서와 홈페이지 값이 조금 달라요.',
     sources: [
-      { title: 'Yamaha 일렉기타 사용 설명서', url: 'https://data.yamaha.com/files/download/other_assets/2/335682/EG_QC67530_body_en_web.pdf' },
+      { title: 'Yamaha 기타 사용 설명서', url: 'https://data.yamaha.com/files/download/other_assets/2/335682/EG_QC67530_body_en_web.pdf' },
       { title: 'Maintenance — Yamaha', url: 'https://www.yamaha.com/en/musical_instrument_guide/electric_guitar/maintenance/maintenance002.html' },
     ],
   },

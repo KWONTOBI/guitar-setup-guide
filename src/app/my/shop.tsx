@@ -68,7 +68,7 @@ export default function ShopMemo() {
       <Stack.Screen options={{ title: '수리점 방문 메모' }} />
       <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
         <Text style={[styles.intro, { color: p.muted }]}>
-          증상을 고르고 요청 사항을 적으면, 셋업 노트에서 필요한 내용만 뽑아 메모를 만들어 드려요. 수리점에서 화면을 보여 주거나 메시지로 보내세요.
+          증상을 고르고 요청 사항을 적으면, 셋업 노트에서 필요한 내용만 뽑아 메모를 만들어 드려요. 리페어맨에게 화면을 보여 주거나 메시지로 보내세요.
         </Text>
         <Text style={[styles.label, { color: p.text }]}>어떤 증상인가요?</Text>
         <Chips
