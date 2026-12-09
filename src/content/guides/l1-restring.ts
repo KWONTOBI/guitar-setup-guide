@@ -12,8 +12,8 @@ export const restring: Guide = {
   tools: {
     essential: [
       { name: '새 줄 세트', note: '처음에는 지금과 같은 굵기(게이지)로' },
-      { name: '니퍼 (줄 커터)' },
-      { name: '튜너', note: '스마트폰 튜너 앱도 OK' },
+      { name: '니퍼(줄 커터)' },
+      { name: '튜너', note: '이 앱의 튜너로도 돼요' },
     ],
     upgrade: [
       { name: '스트링 와인더', note: '감는 시간이 1/5로. 커터가 달린 3-in-1 제품이 편해요' },
