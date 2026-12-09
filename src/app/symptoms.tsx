@@ -87,7 +87,7 @@ export default function Symptoms() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 12, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   search: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16 },
   group: { fontSize: 18, fontWeight: '800', marginTop: 8 },
   card: { borderWidth: 1, borderRadius: 16, padding: 14, gap: 8 },

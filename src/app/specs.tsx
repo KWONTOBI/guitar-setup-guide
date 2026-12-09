@@ -154,7 +154,7 @@ export default function Specs() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 12, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
   chips: { gap: 8, paddingVertical: 4 },
   chip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },

@@ -147,7 +147,7 @@ export default function EditInstrument() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 14, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 14, paddingBottom: 48 },
   label: { fontSize: 14, fontWeight: '700' },
   section: { fontSize: 17, fontWeight: '800', marginTop: 8 },
   hint: { fontSize: 12, lineHeight: 17 },

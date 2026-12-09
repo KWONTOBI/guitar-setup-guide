@@ -81,7 +81,7 @@ export const fretWork: Guide = {
       title: '수리점에서 하는 일',
       instructions: [
         '레벨링: 트러스로드로 넥을 곧게 맞춘 뒤, 긴 평면 공구(레벨링 빔)로 모든 프렛 윗면을 같은 높이로 깎아요.',
-        '크라운: 깎여 평평해진 윗면을 다시 둥글게 다듬어요.',
+        '크라우닝: 깎여 평평해진 윗면을 다시 둥글게 다듬어요.',
         '폴리싱: 사포 자국을 없애고 광을 내요. 벤딩할 때 줄이 매끄럽게 미끄러져요.',
         '리프렛: 프렛이 너무 낮으면 모두 뽑고 새 프렛을 박아요. 이때 프렛 크기와 재질을 고를 수 있고, 잘 닳지 않는 스테인리스 프렛을 고를 수도 있어요.',
         '프렛 높이가 바뀌면 넥 휨·줄 높이·인토네이션(높은 프렛에서도 음이 맞는 정도)을 다시 맞추는 셋업이 함께 필요해요.',
@@ -108,7 +108,7 @@ export const fretWork: Guide = {
     '레벨링을 이미 여러 번 해서 프렛이 많이 낮아졌을 때 (리프렛을 상담하세요)',
   ],
   videos: [
-    { youtubeId: 'pN8leRZgnxM', title: 'Fretwork 101 | tools & techniques', note: '레벨링·크라운·폴리싱 전체 과정' },
+    { youtubeId: 'pN8leRZgnxM', title: 'Fretwork 101 | tools & techniques', note: '레벨링·크라우닝·폴리싱 전체 과정' },
     { youtubeId: 'ETobAGGHmoE', title: 'Why You Should Level Frets Under String Tension', note: '줄을 건 상태와 같은 힘이 걸린 채로 프렛 높이를 맞춰야 하는 이유' },
     { youtubeId: 'BYTVAYgN1RE', title: 'How to Install Frets on a Bound Fingerboard', note: '리프렛이 어떻게 진행되는지 볼 수 있어요 (바인딩이 있는 지판 예시)' },
   ],

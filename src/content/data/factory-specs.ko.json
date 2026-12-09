@@ -512,7 +512,7 @@
  {
   "id": "spec-11",
   "ko": {
-   "models": "PRS 미국(메릴랜드) 생산 일렉트릭 기타 (트레몰로·스톱테일·하드테일 브릿지, Floyd Rose 제외)",
+   "models": "PRS 미국(메릴랜드) 생산 일렉트릭 기타 (트레몰로·스톱바·하드테일 브릿지, Floyd Rose 제외)",
    "neckRelief": {
     "value": "인치 표기 기준 약 0.12~0.25mm",
     "measuredAt": "8프렛",
@@ -609,7 +609,7 @@
     "mm": "1.7~2.1mm"
    },
    "actionMethod": "12프렛 윗면부터 줄 아랫면까지 재요. 가장 가는 줄에서 가장 굵은 줄로 갈수록 조금씩 높게 맞춰요.",
-   "retrievedNote": "미국 생산 베이스 표: 4현 고음 쪽 2.2/32\"-2.6/32\" (1.7-2.1mm), 저음 쪽 2.6/32\"-3/32\" (2.1-2.4mm); 5현 저음 쪽 2.7/32\"-3.2/32\" (2.2-2.5mm). 관련 PRS 베이스 브리지 문서에는 고음 쪽 2.2/32\" (1.8mm)부터 저음 쪽 2.6/32\" (2.0mm)까지, 낮은 B 줄은 2.7/32\" (2.2mm)로 나와 있어요. 검색 결과 발췌로 확인."
+   "retrievedNote": "미국 생산 베이스 표: 4현 고음 쪽 2.2/32\"-2.6/32\" (1.7-2.1mm), 저음 쪽 2.6/32\"-3/32\" (2.1-2.4mm); 5현 저음 쪽 2.7/32\"-3.2/32\" (2.2-2.5mm). 관련 PRS 베이스 브릿지 문서에는 고음 쪽 2.2/32\" (1.8mm)부터 저음 쪽 2.6/32\" (2.0mm)까지, 낮은 B 줄은 2.7/32\" (2.2mm)로 나와 있어요. 검색 결과 발췌로 확인."
   }
  },
  {
@@ -856,7 +856,7 @@
    "otherSpecs": {
     "note": "ESP는 이 값을 줄 높이(액션)의 최소값으로 제시해요. 공장 설정보다 더 낮추면 버징(줄이 프렛에 닿아 지글거리는 소리)이나 떨리는 잡음이 생길 수 있어 권장하지 않는다고 해요. 2005년 무렵의 ESP 사용자 매뉴얼 기준이에요."
    },
-   "retrievedNote": "ESP 사용자 매뉴얼 및 보증서: '최소 줄 높이(Minimum String Action Heights)' 표와 '브리지 픽업 최대 높이(Maximum Bridge Pickup Heights)' 표; '약 .3 mm - .5 mm (.010\" - .020\")면 보통 휨은 충분하다'. ESP가 호스팅한 PDF를 직접 읽었어요."
+   "retrievedNote": "ESP 사용자 매뉴얼 및 보증서: '최소 줄 높이(Minimum String Action Heights)' 표와 '브릿지 픽업 최대 높이(Maximum Bridge Pickup Heights)' 표; '약 .3 mm - .5 mm (.010\" - .020\")면 보통 휨은 충분하다'. ESP가 호스팅한 PDF를 직접 읽었어요."
   }
  },
  {
@@ -892,7 +892,7 @@
    "otherSpecs": {
     "note": "ESP는 이 값을 줄 높이(액션)의 최소값으로 제시해요. 공장 설정보다 더 낮추면 버징(줄이 프렛에 닿아 지글거리는 소리)이나 떨리는 잡음이 생길 수 있어 권장하지 않는다고 해요. 2005년 무렵의 ESP 사용자 매뉴얼 기준이에요."
    },
-   "retrievedNote": "ESP 사용자 매뉴얼 및 보증서: '최소 줄 높이(Minimum String Action Heights)' 표와 '브리지 픽업 최대 높이(Maximum Bridge Pickup Heights)' 표; '약 .3 mm - .5 mm (.010\" - .020\")면 보통 휨은 충분하다'. ESP가 호스팅한 PDF를 직접 읽었어요."
+   "retrievedNote": "ESP 사용자 매뉴얼 및 보증서: '최소 줄 높이(Minimum String Action Heights)' 표와 '브릿지 픽업 최대 높이(Maximum Bridge Pickup Heights)' 표; '약 .3 mm - .5 mm (.010\" - .020\")면 보통 휨은 충분하다'. ESP가 호스팅한 PDF를 직접 읽었어요."
   }
  },
  {
@@ -928,7 +928,7 @@
    "otherSpecs": {
     "note": "ESP는 이 값을 줄 높이(액션)의 최소값으로 제시해요. 공장 설정보다 더 낮추면 버징(줄이 프렛에 닿아 지글거리는 소리)이나 떨리는 잡음이 생길 수 있어 권장하지 않는다고 해요. 2005년 무렵의 ESP 사용자 매뉴얼 기준이에요."
    },
-   "retrievedNote": "ESP 사용자 매뉴얼 및 보증서: '최소 줄 높이(Minimum String Action Heights)' 표와 '브리지 픽업 최대 높이(Maximum Bridge Pickup Heights)' 표; '약 .3 mm - .5 mm (.010\" - .020\")면 보통 휨은 충분하다'. ESP가 호스팅한 PDF를 직접 읽었어요."
+   "retrievedNote": "ESP 사용자 매뉴얼 및 보증서: '최소 줄 높이(Minimum String Action Heights)' 표와 '브릿지 픽업 최대 높이(Maximum Bridge Pickup Heights)' 표; '약 .3 mm - .5 mm (.010\" - .020\")면 보통 휨은 충분하다'. ESP가 호스팅한 PDF를 직접 읽었어요."
   }
  },
  {
@@ -964,7 +964,7 @@
    "otherSpecs": {
     "note": "ESP는 이 값을 줄 높이(액션)의 최소값으로 제시해요. 공장 설정보다 더 낮추면 버징(줄이 프렛에 닿아 지글거리는 소리)이나 떨리는 잡음이 생길 수 있어 권장하지 않는다고 해요. 2005년 무렵의 ESP 사용자 매뉴얼 기준이에요."
    },
-   "retrievedNote": "ESP 사용자 매뉴얼 및 보증서: '최소 줄 높이(Minimum String Action Heights)' 표와 '브리지 픽업 최대 높이(Maximum Bridge Pickup Heights)' 표; '약 .3 mm - .5 mm (.010\" - .020\")면 보통 휨은 충분하다'. ESP가 호스팅한 PDF를 직접 읽었어요."
+   "retrievedNote": "ESP 사용자 매뉴얼 및 보증서: '최소 줄 높이(Minimum String Action Heights)' 표와 '브릿지 픽업 최대 높이(Maximum Bridge Pickup Heights)' 표; '약 .3 mm - .5 mm (.010\" - .020\")면 보통 휨은 충분하다'. ESP가 호스팅한 PDF를 직접 읽었어요."
   }
  },
  {
@@ -1000,7 +1000,7 @@
    "otherSpecs": {
     "note": "ESP는 이 값을 줄 높이(액션)의 최소값으로 제시해요. 공장 설정보다 더 낮추면 버징(줄이 프렛에 닿아 지글거리는 소리)이나 떨리는 잡음이 생길 수 있어 권장하지 않는다고 해요. 2005년 무렵의 ESP 사용자 매뉴얼 기준이에요."
    },
-   "retrievedNote": "ESP 사용자 매뉴얼 및 보증서: '최소 줄 높이(Minimum String Action Heights)' 표와 '브리지 픽업 최대 높이(Maximum Bridge Pickup Heights)' 표; '약 .3 mm - .5 mm (.010\" - .020\")면 보통 휨은 충분하다'. ESP가 호스팅한 PDF를 직접 읽었어요."
+   "retrievedNote": "ESP 사용자 매뉴얼 및 보증서: '최소 줄 높이(Minimum String Action Heights)' 표와 '브릿지 픽업 최대 높이(Maximum Bridge Pickup Heights)' 표; '약 .3 mm - .5 mm (.010\" - .020\")면 보통 휨은 충분하다'. ESP가 호스팅한 PDF를 직접 읽었어요."
   }
  },
  {

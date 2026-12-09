@@ -111,7 +111,7 @@ export default function Identify() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 12, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
   card: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 4 },
   cardRow: { flexDirection: 'row', gap: 12, alignItems: 'center' },

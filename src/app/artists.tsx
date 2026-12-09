@@ -102,7 +102,7 @@ export default function Artists() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 12, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
   head: { flexDirection: 'row', gap: 8, alignItems: 'flex-start' },
   name: { fontSize: 18, fontWeight: '800' },

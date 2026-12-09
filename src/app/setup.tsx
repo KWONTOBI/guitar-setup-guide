@@ -104,7 +104,7 @@ export default function SetupFlow() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 12, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
   label: { fontSize: 14, fontWeight: '700' },
   progress: { height: 8, borderRadius: 999, overflow: 'hidden' },

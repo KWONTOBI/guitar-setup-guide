@@ -37,7 +37,7 @@ export const restring: Guide = {
       question: '내 악기의 브릿지는?',
       options: [
         { id: 'strat-trem', label: '스트랫식 트레몰로', hint: '트레몰로 암(바)을 꽂는 브릿지. 줄을 기타 뒷면에서 넣음', only: 'electric-guitar' },
-        { id: 'through-body', label: '바디 관통 하드테일', hint: '텔레캐스터처럼 기타 뒷면에 줄 구멍이 한 줄로 늘어서 있음', only: 'electric-guitar' },
+        { id: 'through-body', label: '바디 관통 하드테일', hint: '텔레처럼 기타 뒷면에 줄 구멍이 한 줄로 늘어서 있음', only: 'electric-guitar' },
         { id: 'top-load', label: '탑로드 하드테일', hint: '뒷면 구멍 없이 브릿지 뒤쪽 구멍으로 줄을 넣음', only: 'electric-guitar' },
         { id: 'tom-stopbar', label: '튠오매틱 + 스톱바', hint: '레스폴·SG처럼 브릿지와 테일피스(줄 끝을 거는 막대)가 따로 있음', only: 'electric-guitar' },
         { id: 'wraparound', label: '랩어라운드(바 브릿지)', hint: '막대 하나가 브릿지와 테일피스 역할을 함께 함', only: 'electric-guitar' },

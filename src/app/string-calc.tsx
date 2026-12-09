@@ -104,7 +104,7 @@ export default function StringCalc() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 12, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
   total: { fontSize: 24, fontWeight: '800' },
   bar: { flexDirection: 'row', alignItems: 'center', gap: 8 },

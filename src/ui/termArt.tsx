@@ -414,7 +414,7 @@ const termArts: Record<string, Art> = {
   센트: { concept: 'cents' },
   '데드 스팟': { concept: 'dead' },
   서스테인: { concept: 'sustain' },
-  하모닉스: { concept: 'harmonics' },
+  하모닉: { concept: 'harmonics' },
   출력: { concept: 'output' },
   '공진 피크': { concept: 'peak' },
 };

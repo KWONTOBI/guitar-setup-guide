@@ -294,7 +294,7 @@ function PolyView({
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 14, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 14, paddingBottom: 48 },
   desc: { fontSize: 14, lineHeight: 21 },
   display: { borderWidth: 2, borderRadius: 20, padding: 16, alignItems: 'center', gap: 4 },
   note: { fontSize: 56, fontWeight: '800' },

@@ -329,7 +329,7 @@ export default function InstrumentDetail() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 12, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   sub: { fontSize: 14, lineHeight: 20 },
   small: { fontSize: 12, lineHeight: 17 },
   trow: { flexDirection: 'row', gap: 10 },

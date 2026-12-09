@@ -109,7 +109,7 @@ export default function Check() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 12, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
   item: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 6 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10 },

@@ -68,7 +68,7 @@ export const action: Guide = {
             ],
             image: 'saddle-height',
             caution: '한쪽 나사만 돌리면 새들이 기울어 줄이 미끄러지거나 잡음이 나요.',
-            tip: '텔레캐스터의 3새들 브릿지는 새들 하나에 줄 두 개가 올라가요. 두 줄 높이의 중간으로 타협해 맞추세요.',
+            tip: '텔레의 3새들 브릿지는 새들 하나에 줄 두 개가 올라가요. 두 줄 높이의 중간으로 타협해 맞추세요.',
           },
           posts: {
             instructions: [

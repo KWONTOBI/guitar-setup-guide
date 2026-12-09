@@ -243,7 +243,7 @@ export default function Metronome() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 14, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 14, paddingBottom: 48 },
   display: { borderWidth: 2, borderRadius: 20, paddingVertical: 18, alignItems: 'center', gap: 6 },
   bpm: { fontSize: 72, fontWeight: '800', lineHeight: 80 },
   unit: { fontSize: 14 },

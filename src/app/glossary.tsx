@@ -76,7 +76,7 @@ export default function Glossary() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 12, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   search: { borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16 },
   card: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 8 },
   row: { flexDirection: 'row', gap: 12, alignItems: 'center' },

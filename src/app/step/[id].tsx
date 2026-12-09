@@ -97,7 +97,7 @@ export default function StepRunner() {
 const styles = StyleSheet.create({
   progressTrack: { height: 4 },
   progressFill: { height: 4 },
-  page: { padding: 20, gap: 14, paddingBottom: 32 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 20, gap: 14, paddingBottom: 32 },
   stepNo: { fontSize: 14, fontWeight: '800' },
   title: { fontSize: 26, fontWeight: '800', lineHeight: 34 },
   instructions: { gap: 14, marginVertical: 6 },

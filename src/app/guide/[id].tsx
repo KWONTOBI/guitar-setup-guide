@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
   specHead: { flexDirection: 'row', gap: 6, alignItems: 'flex-start' },
   specLabel: { flex: 1.3, fontSize: 13, lineHeight: 18 },
   specVal: { flex: 1, fontSize: 13, lineHeight: 18 },
-  page: { padding: 16, gap: 12, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   summary: { fontSize: 17, lineHeight: 25 },
   meta: { fontSize: 14 },
   item: { fontSize: 15, lineHeight: 22 },

@@ -111,7 +111,7 @@ export default function MyInstruments() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 12, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
   card: { borderWidth: 1, borderRadius: 16, padding: 16, gap: 6 },
   row: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },

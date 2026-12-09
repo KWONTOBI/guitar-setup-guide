@@ -97,7 +97,7 @@ export default function ShopMemo() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 12, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
   label: { fontSize: 14, fontWeight: '700' },
   memo: { fontSize: 15, lineHeight: 23 },

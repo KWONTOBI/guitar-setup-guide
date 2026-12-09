@@ -69,7 +69,7 @@ export default function ArticleScreen() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 20, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 20, paddingBottom: 48 },
   summary: { fontSize: 17, lineHeight: 26 },
   section: { gap: 10 },
   para: { fontSize: 16, lineHeight: 25 },

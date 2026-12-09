@@ -188,7 +188,7 @@ export default function Intonation() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 14, paddingBottom: 48 },
+  page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 14, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
   display: { borderWidth: 2, borderRadius: 20, padding: 16, alignItems: 'center', gap: 4 },
   target: { fontSize: 15, fontWeight: '700' },
