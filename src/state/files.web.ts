@@ -1,10 +1,34 @@
 // 웹 미리보기용: 사진은 브라우저 안 주소로만, 백업은 파일 다운로드로
 import * as ImagePicker from 'expo-image-picker';
 
+// 고른 사진은 임시 주소라 껐다 켜면 사라져요. 그래서 알맞게 줄여서 글자(data URL)로 바꿔 저장합니다.
+const MAX_SIDE = 1280;
+
+function toDataUrl(uri: string): Promise<string> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, MAX_SIDE / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return resolve(uri);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL('image/jpeg', 0.75));
+    };
+    img.onerror = () => resolve(uri);
+    img.src = uri;
+  });
+}
+
 export async function pickPhoto(): Promise<string | null> {
   const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.5 });
   if (r.canceled || !r.assets?.length) return null;
-  return r.assets[0].uri;
+  const uri = r.assets[0].uri;
+  const saved = await toDataUrl(uri);
+  if (saved !== uri && uri.startsWith('blob:')) URL.revokeObjectURL(uri);
+  return saved;
 }
 
 export const cameraSupported = false;

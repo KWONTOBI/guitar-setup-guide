@@ -1,0 +1,45 @@
+{
+  "name": "set-it-yourself-desktop",
+  "productName": "Set It Yourself",
+  "version": "1.0.0",
+  "description": "기타·베이스 셋업 가이드",
+  "author": "kwontobi",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "web": "npm --prefix .. run desktop:web",
+    "start": "electron .",
+    "mac": "electron-builder --mac",
+    "win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.kwontobi.setityourself",
+    "productName": "Set It Yourself",
+    "copyright": "© kwontobi",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "web/**/*"],
+    "icon": "../assets/images/icon.png",
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "튜너가 기타 소리를 듣고 음높이를 재려면 마이크가 필요해요."
+      }
+    },
+    "dmg": { "title": "Set It Yourself" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "language": "1042",
+      "installerLanguages": ["ko_KR"],
+      "shortcutName": "Set It Yourself"
+    }
+  }
+}
