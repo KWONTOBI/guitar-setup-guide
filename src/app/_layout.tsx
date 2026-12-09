@@ -19,7 +19,7 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: p.bg },
           headerBackTitle: '뒤로',
         }}>
-        <Stack.Screen name="index" options={{ title: '기타 셋업 가이드' }} />
+        <Stack.Screen name="index" options={{ title: 'Set It Yourself' }} />
         <Stack.Screen name="guide/[id]" options={{ title: '' }} />
         <Stack.Screen name="step/[id]" options={{ title: '' }} />
         <Stack.Screen name="tools" options={{ title: '공구 모음' }} />
