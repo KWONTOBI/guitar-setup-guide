@@ -43,7 +43,7 @@ export default function RootLayout() {
         <Stack.Screen name="course" options={{ title: '초보 30일 코스' }} />
         <Stack.Screen name="measure" options={{ title: '사진으로 재기' }} />
         <Stack.Screen name="string-calc" options={{ title: '줄 장력 계산기' }} />
-        <Stack.Screen name="stage" options={{ title: '무대 모드', headerShown: false }} />
+        <Stack.Screen name="metronome" options={{ title: '메트로놈' }} />
       </Stack>
       </GarageProvider>
     </InstrumentProvider>

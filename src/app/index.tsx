@@ -27,7 +27,7 @@ const groups: { title: string; items: Shortcut[] }[] = [
       { icon: '🎯', label: '인토네이션', href: '/intonation' },
       { icon: '📏', label: '사진으로 재기', href: '/measure' },
       { icon: '🧮', label: '줄 장력', href: '/string-calc' },
-      { icon: '🌙', label: '무대 모드', href: '/stage' },
+      { icon: '⏱️', label: '메트로놈', href: '/metronome' },
       { icon: '✅', label: '1분 점검', href: '/check' },
     ],
   },
