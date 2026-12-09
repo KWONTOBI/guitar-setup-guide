@@ -40,12 +40,12 @@ export default function SetupFlow() {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <Text style={[styles.intro, { color: p.muted }]}>
-        셋업은 순서가 중요해요. 앞 단계를 바꾸면 뒤 단계 값이 달라지기 때문이에요. 위에서부터 하나씩 끝내고 체크하세요. 진행 상황은 저장돼서 며칠에 나눠 해도 돼요.
+        셋업은 순서가 중요해요. 앞 단계를 바꾸면 뒤 단계 값이 달라지기 때문이에요. 위에서부터 하나씩 끝내고 체크하세요. 진행 상황은 저장되니 며칠에 나눠 해도 돼요.
       </Text>
 
       {instruments.length ? (
         <>
-          <Text style={[styles.label, { color: p.text }]}>어느 기타를 셋업하나요?</Text>
+          <Text style={[styles.label, { color: p.text }]}>어느 악기를 셋업하나요?</Text>
           <Chips
             options={instruments.map((i) => ({ id: i.id, label: i.name }))}
             selected={s.instrumentId ? [s.instrumentId] : []}
@@ -89,7 +89,7 @@ export default function SetupFlow() {
       })}
 
       <Button
-        label="오늘 한 단계를 셋업 노트로 남기기"
+        label="끝낸 단계를 셋업 노트로 남기기"
         disabled={!doneCount}
         onPress={() =>
           router.push({

@@ -119,11 +119,11 @@ export default function Specs() {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <Text style={[styles.intro, { color: p.muted }]}>
-        제조사가 공개한 출고 시 세팅 값입니다. 내 셋업의 “출발점”으로 쓰세요. 브랜드마다 재는 프렛 위치가 다르니 꼭 함께 보세요.
+        제조사가 공개한 출고 세팅 값이에요. 내 셋업의 “출발점”으로 쓰세요. 브랜드마다 줄 높이와 넥 휨을 재는 프렛(12·14·17프렛 등)이 달라서, 값 아래 적힌 “○프렛에서 잼”을 꼭 함께 보세요. 인치로 발표된 값은 mm로 바꿔 보여 줘요.
       </Text>
       <InstrumentToggle />
       <Callout kind="caution">
-        “확인 필요” 표시가 붙은 값은 제조사 원문과 아직 대조 중이에요. 정확한 값은 출처 링크의 원문을 함께 봐 주세요.
+        “확인 필요” 표시가 붙은 값은 따라 하기 전에 아래 출처 링크의 제조사 원문에서 한 번 더 확인하세요. 트러스로드를 한 번에 돌리는 양(1/4~1/2바퀴)과 다시 잴 때까지 기다리는 시간(몇 분~다음 날)도 제조사마다 다르게 안내해요. 처음이라면 넥 휨 가이드대로 한 번에 1/16바퀴씩만 돌려요. 다시 튜닝해 바로 한 번 재고, 한 시간 이상(여유가 있으면 하루) 지나 한 번 더 재는 편이 안전해요.
       </Callout>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>

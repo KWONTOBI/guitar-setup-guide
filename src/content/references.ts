@@ -102,10 +102,11 @@ export const otherSpecLabel: Record<string, string> = {
   tremoloSpringTension: '트레몰로 스프링',
   extendedRange: '다현 악기',
   trussRod: '트러스로드',
-  lockingTremoloAxis: '락킹 트레몰로',
+  lockingTremoloAxis: '락킹 트레몰로 모델 (Axis)',
   tremolo: '트레몰로',
   warranty: '보증',
   pickupNotes: '픽업 메모',
+  action: '줄 높이',
 };
 
 /** “mm” 값 보기 좋게 */

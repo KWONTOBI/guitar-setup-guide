@@ -16,7 +16,7 @@ type Phase = 'open' | 'fret';
 const OK = 5; // 12프렛이 개방현 대비 ±5센트 안이면 맞은 것으로
 
 function advice(c: number) {
-  if (Math.abs(c) <= OK) return { tone: 'ok' as const, text: '맞았어요. 다음 줄로 넘어가세요.' };
+  if (Math.abs(c) <= OK) return { tone: 'ok' as const, text: '맞았어요(±5센트 안). “이 값 기록하기”를 누르고 다음 줄로 넘어가세요.' };
   return c > 0
     ? { tone: 'high' as const, text: '12프렛 음이 높아요 → 새들을 넥에서 멀어지는 쪽(브릿지 뒤쪽)으로 조금 옮기세요.' }
     : { tone: 'low' as const, text: '12프렛 음이 낮아요 → 새들을 넥 쪽으로 조금 옮기세요.' };
@@ -76,7 +76,7 @@ export default function Intonation() {
         : ''
       : phase === 'open'
         ? Math.abs(cents) <= IN_TUNE
-          ? '개방현이 맞았어요. 이제 12프렛으로'
+          ? '개방현이 맞았어요. 아래 버튼을 눌러 12프렛으로 넘어가세요'
           : cents < 0
             ? '개방현이 낮아요 · 줄을 조이세요'
             : '개방현이 높아요 · 풀었다가 아래에서 올려 맞추세요'
@@ -90,7 +90,7 @@ export default function Intonation() {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <Text style={[styles.intro, { color: p.muted }]}>
-        줄마다 두 번 쳐요. 먼저 개방현을 튜너처럼 정확히 맞추고, 그다음 12프렛을 눌러 쳐서 정확히 한 옥타브 위가 나오는지 봐요. 12프렛 음이 높으면 새들을 뒤로, 낮으면 앞으로 옮겨요.
+        인토네이션은 높은 프렛을 눌러도 음이 맞는지를 말해요. 줄마다 두 번 쳐요. 먼저 개방현을 정확히 맞추고, 그다음 12프렛을 눌러 쳐서 정확히 한 옥타브 위가 나오는지 봐요. 12프렛 음이 높으면 새들을 뒤로(넥에서 멀어지게), 낮으면 앞으로(넥 쪽으로) 옮겨요. 도우미는 ±5센트 안이면 맞았다고 보여 주는데, 여유가 있다면 ±2~3센트까지 맞춰 보세요.
       </Text>
       <InstrumentToggle />
       <Chips
@@ -181,7 +181,7 @@ export default function Intonation() {
         새들을 옮기면 줄이 조금 풀리거나 조여지니, 옮길 때마다 개방현부터 다시 맞추고 12프렛을 확인하세요. 새 줄로, 평소 치는 자세(앉거나 서서)로 하는 게 가장 정확해요.
       </Callout>
       <Callout kind="caution">
-        새들을 옮길 때는 줄을 조금 풀어 장력을 줄이고 돌리세요. 팽팽한 상태로 억지로 돌리면 나사 머리가 뭉개질 수 있어요.
+        새들 나사를 돌리기 전에 줄을 조금 풀어 장력을 줄이세요. 팽팽한 상태로 억지로 돌리면 나사 머리가 뭉개질 수 있어요.
       </Callout>
     </ScrollView>
   );

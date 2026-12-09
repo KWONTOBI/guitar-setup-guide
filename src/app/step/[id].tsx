@@ -32,7 +32,7 @@ export default function StepRunner() {
   );
 
   if (!guide || steps.length === 0) {
-    return <Text style={{ color: p.text, padding: 16 }}>가이드를 찾을 수 없습니다.</Text>;
+    return <Text style={{ color: p.text, padding: 16 }}>가이드를 찾을 수 없어요.</Text>;
   }
 
   const step = steps[Math.min(index, steps.length - 1)];

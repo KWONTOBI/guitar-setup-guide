@@ -76,7 +76,7 @@ export default function Care() {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <Text style={[styles.intro, { color: p.muted }]}>
-        기타와 베이스는 나무라서 습도에 따라 넥 휨과 줄 높이가 달라져요. 습도를 일정하게 지키는 것이 가장 쉬운 셋업 유지법이에요.
+        기타와 베이스는 나무로 만들어서, 습도가 높으면 물기를 먹어 부풀고 낮으면 말라 줄어들어요. 그래서 계절마다 넥 휨과 줄 높이가 달라져요. 습도를 일정하게 지키는 것이 가장 쉬운 셋업 유지법이에요.
       </Text>
 
       <Card>
@@ -95,7 +95,7 @@ export default function Care() {
       </Card>
 
       <Callout kind="tip">
-        휴대폰에는 습도 센서가 없어서 디지털 습도계가 필요해요. 악기를 두는 방이나 케이스 안에 두고, 잰 값을 셋업 노트에 남겨 주세요.
+        휴대폰에는 습도 센서가 없어서 디지털 습도계가 필요해요. 악기를 두는 방이나 케이스 안에 두되 창가나 에어컨 바람이 바로 닿는 곳은 피하고, 잰 값을 셋업 노트에 남겨 주세요.
       </Callout>
 
       <H2>내 악기 주변 습도</H2>
@@ -117,7 +117,7 @@ export default function Care() {
           );
         })
       ) : (
-        <Text style={[styles.text, { color: p.muted }]}>셋업 노트에 습도를 적으면 여기에 모여요.</Text>
+        <Text style={[styles.text, { color: p.muted }]}>셋업 노트에 방 습도를 적으면 악기별로 여기에 모여요.</Text>
       )}
       <Pressable onPress={() => router.push('/my/log')}>
         <Text style={[styles.link, { color: p.accent }]}>＋ 오늘 습도 기록하기</Text>

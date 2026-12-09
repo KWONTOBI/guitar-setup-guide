@@ -11,7 +11,7 @@ import { floydRestring, tremSprings } from './guides/l3-tremolo';
 import { choosingShop, cracks, electronics, finishChip, fretWork, neckIssues, nutWork, screwHoles } from './guides/l4-shop';
 
 // 레벨 안에서는 셋업 순서대로 나열합니다.
-// 실제 셋업 순서: 점검 → 줄 교체(+청소) → 넥 휨 → 줄 높이 → 픽업 높이 → 인토네이션
+// 실제 셋업 순서: 점검 → 청소 → 줄 교체 → (트레몰로 스프링) → 넥 휨 → 줄 높이 → 너트 → 인토네이션 → 픽업 높이 (setupFlow.ts와 같게)
 export const guides: Guide[] = [
   inspect,
   restring,
@@ -43,10 +43,10 @@ export function getGuide(id: string): Guide | undefined {
 }
 
 export const levels: { level: Level; title: string; desc: string }[] = [
-  { level: 1, title: '레벨 1 · 처음이어도 OK', desc: '공구 몇 개면 실수해도 되돌릴 수 있는 작업' },
-  { level: 2, title: '레벨 2 · 조심해서', desc: '셋업의 핵심. 조금씩 돌리고 자주 확인하기' },
-  { level: 3, title: '레벨 3 · 숙련 필요', desc: '되돌리기 어려운 작업이 섞여 있어요. 순서와 주의를 꼭 읽고' },
-  { level: 4, title: '레벨 4 · 알아만 두기', desc: '수리점에 맡기는 작업. 증상을 확인하고, 무엇을 하는지 알고 맡기기' },
+  { level: 1, title: '레벨 1 · 처음이어도 OK', desc: '공구 몇 개로 충분하고, 실수해도 되돌릴 수 있는 작업이에요.' },
+  { level: 2, title: '레벨 2 · 조심해서', desc: '셋업의 핵심이에요. 나사를 조금씩 돌리고, 돌릴 때마다 다시 재며 진행해요.' },
+  { level: 3, title: '레벨 3 · 숙련 필요', desc: '되돌리기 어려운 작업이 섞여 있어요. 시작 전에 순서와 주의할 점을 꼭 읽어요.' },
+  { level: 4, title: '레벨 4 · 알아만 두기', desc: '수리점에 맡기는 작업이에요. 증상을 확인하고, 수리점에서 무엇을 하는지 알고 맡겨요.' },
 ];
 
 export const instrumentLabel: Record<Instrument, string> = {

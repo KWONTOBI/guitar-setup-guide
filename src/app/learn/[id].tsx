@@ -12,7 +12,7 @@ export default function ArticleScreen() {
   const p = usePalette();
   const { id } = useLocalSearchParams<{ id: string }>();
   const a = getArticle(id);
-  if (!a) return <Text style={{ color: p.text, padding: 16 }}>글을 찾을 수 없습니다.</Text>;
+  if (!a) return <Text style={{ color: p.text, padding: 16 }}>글을 찾을 수 없어요.</Text>;
 
   return (
     <>

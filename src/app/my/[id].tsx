@@ -38,7 +38,7 @@ function TargetRow({ label, value, t, fret }: { label: string; value?: number; t
         </Text>
         {c ? <Text style={{ color: toneColor(p, c.tone), fontSize: 13, fontWeight: '700' }}>{c.text}</Text> : null}
         {!sameFret && value !== undefined ? (
-          <Text style={{ color: p.muted, fontSize: 12 }}>{`기준은 ${t?.fret}프렛에서 잰 값이라 직접 비교하지 않았어요`}</Text>
+          <Text style={{ color: p.muted, fontSize: 12 }}>{`기준값은 ${t?.fret}프렛에서 잰 값이라, 다른 프렛에서 잰 값과는 비교하지 않아요`}</Text>
         ) : null}
       </View>
     </View>
@@ -254,7 +254,7 @@ export default function InstrumentDetail() {
               기준: {spec.brand} 출고 세팅 스펙{spec.needsCheck ? ' (확인 필요 표시가 있는 값)' : ''}
             </Text>
           ) : (
-            <Text style={[styles.small, { color: p.muted }]}>출고 세팅 스펙와 연결하면 기준과 비교해 드려요.</Text>
+            <Text style={[styles.small, { color: p.muted }]}>‘정보 수정’에서 브랜드별 출고 세팅 스펙과 연결하면 기준값과 비교해 드려요.</Text>
           )}
         </Card>
 

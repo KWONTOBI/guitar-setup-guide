@@ -67,7 +67,7 @@ export default function EditInstrument() {
         <Field label="브랜드" value={f.brand ?? ''} onChange={(v) => set({ brand: v })} placeholder="예: Fender" />
         <Field label="모델" value={f.model ?? ''} onChange={(v) => set({ model: v })} placeholder="예: Player Stratocaster" />
 
-        <Text style={[styles.label, { color: p.text }]}>출고 세팅 스펙와 연결 (선택)</Text>
+        <Text style={[styles.label, { color: p.text }]}>출고 세팅 스펙과 연결 (선택)</Text>
         <Pressable
           onPress={() => setPickSpec(!pickSpec)}
           style={[styles.picker, { borderColor: p.border, backgroundColor: p.card }]}>
@@ -124,7 +124,7 @@ export default function EditInstrument() {
         <Field label="구매일" value={f.purchaseDate ?? ''} onChange={(v) => set({ purchaseDate: v })} placeholder="YYYY-MM-DD" />
         <Field label="구매 가격" value={f.purchasePrice ?? ''} onChange={(v) => set({ purchasePrice: v })} placeholder="예: 85만 원" />
         <Field label="구매처" value={f.purchasePlace ?? ''} onChange={(v) => set({ purchasePlace: v })} placeholder="예: OO악기, 중고 직거래" />
-        <Field label="시리얼 번호" value={f.serial ?? ''} onChange={(v) => set({ serial: v })} placeholder="헤드 뒷면이나 넥 조인트 판에 있어요" />
+        <Field label="시리얼 번호" value={f.serial ?? ''} onChange={(v) => set({ serial: v })} placeholder="헤드 뒷면이나 넥 뒤 금속판(넥 플레이트)에 있어요" />
 
         <Field label="메모" value={f.memo ?? ''} onChange={(v) => set({ memo: v })} multiline placeholder="개조한 부분, 수리 이력 등" />
 

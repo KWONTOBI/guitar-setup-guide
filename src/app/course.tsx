@@ -40,7 +40,7 @@ export default function Course() {
           </View>
         );
       })}
-      <Button kind="secondary" label="처음부터 다시" onPress={() => confirm('코스를 처음부터 할까요?', '체크한 날이 모두 지워져요.', resetCourse)} />
+      <Button kind="secondary" label="처음부터 다시" onPress={() => confirm('코스를 처음부터 다시 할까요?', '체크한 날이 모두 지워져요.', resetCourse)} />
     </ScrollView>
   );
 }

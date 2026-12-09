@@ -10,24 +10,24 @@ import { usePalette } from '@/ui/theme';
 
 const scales = {
   guitar: [
-    { id: '647.7', label: '647.7mm (25.5인치) · 펜더 계열' },
-    { id: '628.7', label: '628.7mm (24.75인치) · 깁슨 계열' },
+    { id: '647.7', label: '648mm (25.5인치) · 펜더 계열' },
+    { id: '628.7', label: '628.6mm (24.75인치) · 깁슨 계열' },
     { id: '635', label: '635mm (25인치) · PRS 등' },
-    { id: '609.6', label: '609.6mm (24인치) · 숏 스케일' },
+    { id: '609.6', label: '610mm (24인치) · 숏 스케일' },
   ],
   bass: [
-    { id: '863.6', label: '863.6mm (34인치) · 롱' },
-    { id: '812.8', label: '812.8mm (32인치) · 미디엄' },
-    { id: '762', label: '762mm (30인치) · 숏' },
+    { id: '863.6', label: '864mm (34인치) · 롱 스케일' },
+    { id: '812.8', label: '813mm (32인치) · 미디엄 스케일' },
+    { id: '762', label: '762mm (30인치) · 숏 스케일' },
   ],
 };
 
 const downs = [
   { id: '0', label: '스탠다드' },
-  { id: '1', label: '반음 내림' },
-  { id: '2', label: '온음 내림 (D)' },
-  { id: '3', label: 'C#' },
-  { id: '4', label: 'C' },
+  { id: '1', label: '반음 내림 (E♭)' },
+  { id: '2', label: '온음 내림 (D 스탠다드)' },
+  { id: '3', label: 'C# (반음 3개 내림)' },
+  { id: '4', label: 'C (반음 4개 내림)' },
 ];
 
 /** 줄 굵기·스케일·튜닝에 따른 장력 비교 */
@@ -61,7 +61,7 @@ export default function StringCalc() {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <Text style={[styles.intro, { color: p.muted }]}>
-        같은 줄이라도 스케일이 길수록, 튜닝이 높을수록 팽팽해져요. 줄을 바꾸기 전에 지금 줄과 비교해 보세요.
+        장력은 줄이 팽팽하게 당겨진 힘이에요. 같은 줄이라도 스케일(줄이 떨리는 길이)이 길수록, 튜닝이 높을수록 커져요. 장력이 크면 누르기와 벤딩이 힘들고, 너무 작으면 줄이 흐물거려 떨리기 쉬워요. 줄을 바꾸기 전에 지금 줄과 비교해 보세요.
       </Text>
       <InstrumentToggle />
       <H2>줄 굵기 (다다리오 XL 니켈)</H2>
@@ -76,8 +76,8 @@ export default function StringCalc() {
         <Text style={[styles.total, { color: p.text }]}>{`합계 약 ${total.toFixed(1)}kg`}</Text>
         <Text style={{ color: Math.abs(diff) < 5 ? p.tipText : p.accent, fontWeight: '700' }}>
           {Math.abs(diff) < 5
-            ? `${ref.label} 스탠다드와 거의 같아요`
-            : `${ref.label} 스탠다드(롱 스케일)보다 ${Math.abs(diff).toFixed(0)}% ${diff > 0 ? '팽팽해요' : '느슨해요'}`}
+            ? `${ref.label} 줄을 롱 스케일·스탠다드 튜닝으로 걸었을 때와 거의 같아요`
+            : `${ref.label} 줄을 롱 스케일·스탠다드 튜닝으로 걸었을 때보다 ${Math.abs(diff).toFixed(0)}% ${diff > 0 ? '팽팽해요' : '느슨해요'}`}
         </Text>
         <View style={{ gap: 6, marginTop: 8 }}>
           {kgs.map((kg, i) => (
@@ -92,9 +92,9 @@ export default function StringCalc() {
         </View>
       </Card>
 
-      {set.note ? <Text style={{ color: p.muted, fontSize: 13 }}>{`${set.label}: ${set.note}이에요. 다른 튜닝 값은 계산한 값이에요.`}</Text> : null}
+      {set.note ? <Text style={{ color: p.muted, fontSize: 13 }}>{`${set.label}: ${set.note}이에요. 다른 튜닝은 이 표를 바탕으로 계산한 값이에요.`}</Text> : null}
       <Callout kind="tip">
-        굵기를 바꾸면 넥 휨과 줄 높이, 인토네이션이 달라질 수 있어요. 떠 있는 트레몰로는 스프링도 다시 맞춰야 해요. 줄을 바꾼 뒤 셋업 순서 도우미를 따라 해 보세요.
+        굵기를 바꾸면 넥 휨과 줄 높이, 인토네이션이 달라질 수 있어요. 바디에서 떠 있는 트레몰로는 스프링도 다시 맞춰야 해요. 줄을 바꾼 뒤 셋업 순서 도우미를 따라 해 보세요.
       </Callout>
       <Text style={[styles.src, { color: p.muted }]}>
         다다리오 제품 페이지의 장력표를 바탕으로, 장력은 줄 길이의 제곱과 음높이의 제곱에 비례한다는 다다리오 공식으로 계산했어요. 다른 브랜드나 다른 재질의 줄은 값이 조금 달라요.

@@ -70,7 +70,7 @@ export default function Glossary() {
           </View>
         );
       })}
-      {!shown.length ? <Text style={{ color: p.muted }}>찾는 용어가 없어요. 다른 말로 찾아보세요.</Text> : null}
+      {!shown.length ? <Text style={{ color: p.muted }}>찾는 용어가 없어요. 비슷한 다른 말로 찾아보세요.</Text> : null}
     </ScrollView>
   );
 }

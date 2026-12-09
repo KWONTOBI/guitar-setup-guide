@@ -180,14 +180,14 @@ export default function LogMeasurement() {
         <Text style={[styles.label, { color: p.text }]}>이날 한 작업</Text>
         <Chips options={workOptions} selected={work} onToggle={(w) => setWork(work.includes(w) ? work.filter((x) => x !== w) : [...work, w])} />
         <Field label="새로 건 줄" value={strings} onChange={setStrings} placeholder={inst?.kind === 'bass' ? '예: 45-105 니켈' : '예: 10-46 니켈'} hint={inst?.stringGauge ? `지금 기록된 줄: ${inst.stringGauge}` : undefined} />
-        <Field label="튜닝" value={tuning} onChange={setTuning} placeholder="예: 스탠더드, 드롭 D, 반음 내림" />
+        <Field label="튜닝" value={tuning} onChange={setTuning} placeholder="예: 스탠다드, 드롭 D, 반음 내림" />
 
         <Text style={[styles.label, { color: p.text }]}>트러스로드</Text>
         <Chips
           options={[
             { id: 'none' as const, label: '안 돌림' },
-            { id: 'tighten' as const, label: '조임 (시계 방향)' },
-            { id: 'loosen' as const, label: '풀기 (반시계 방향)' },
+            { id: 'tighten' as const, label: '조임 (대부분 시계 방향)' },
+            { id: 'loosen' as const, label: '풀기 (대부분 반시계 방향)' },
           ]}
           selected={[trussDir]}
           onToggle={setTrussDir}

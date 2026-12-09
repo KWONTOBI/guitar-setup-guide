@@ -22,7 +22,7 @@ export default function GuideOverview() {
   const owned = useOwned();
 
   if (!guide) {
-    return <Text style={{ color: p.text, padding: 16 }}>가이드를 찾을 수 없습니다.</Text>;
+    return <Text style={{ color: p.text, padding: 16 }}>가이드를 찾을 수 없어요.</Text>;
   }
 
   const choices = choicesFor(guide, instrument);
@@ -57,7 +57,7 @@ export default function GuideOverview() {
         {guide.id === 'intonation' ? (
           <Pressable onPress={() => router.push('/intonation')} style={[styles.helper, { borderColor: p.accent, backgroundColor: p.card }]}>
             <Text style={{ color: p.accent, fontWeight: '800', fontSize: 16 }}>🎯 인토네이션 도우미 열기</Text>
-            <Text style={{ color: p.muted, fontSize: 13 }}>튜너 대신 앱이 줄마다 개방현과 12프렛을 비교해 새들 방향을 알려 줘요</Text>
+            <Text style={{ color: p.muted, fontSize: 13 }}>튜너를 따로 보지 않아도, 앱이 줄마다 개방현과 12프렛 음을 비교해 새들을 어느 쪽으로 옮길지 알려 줘요</Text>
           </Pressable>
         ) : null}
 

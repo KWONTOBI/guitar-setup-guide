@@ -48,7 +48,7 @@ export default function Measure() {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <Text style={[styles.intro, { color: p.muted }]}>
-        자를 프렛 위에 세우고, 자와 줄이 함께 나오게 옆에서 바로 찍어요. 사진 위를 차례로 눌러 거리를 계산해요.
+        자를 12프렛 위에 세우고, 자 눈금과 줄이 함께 나오게 옆에서 찍어요. 사진 위를 차례로 누르면 프렛에서 줄까지의 거리(줄 높이)를 계산해 줘요.
       </Text>
       <View style={styles.row}>
         <View style={{ flex: 1 }}>
@@ -112,7 +112,7 @@ export default function Measure() {
 
       <H2>정확하게 찍는 법</H2>
       <Callout kind="tip">
-        휴대폰을 프렛과 같은 높이에 두고 정면에서 찍어요. 비스듬히 찍으면 값이 달라져요. 자의 눈금이 프렛과 같은 거리에 있어야 해요. 사진을 확대해서 찍을수록 정확하지만, 0.1mm 차이까지 믿기는 어려워요. 정확한 값은 줄 높이 게이지로 재세요.
+        휴대폰을 프렛과 같은 높이에 두고 정면에서 찍어요. 비스듬히 찍으면 값이 달라져요. 자는 줄 바로 옆에 붙여 세워서, 카메라에서 자 눈금과 줄까지의 거리가 같게 해야 해요. 가까이에서 크게 찍을수록 정확하지만, 0.1mm 차이까지 믿기는 어려워요. 정확한 값은 줄 높이 게이지로 재세요.
       </Callout>
     </ScrollView>
   );

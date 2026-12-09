@@ -704,7 +704,7 @@ function SolderJoint({ k }: { k: Ink }) {
 
 /* ---------- 기초 지식 ---------- */
 
-/** 포텐쇼미터 안쪽 구조 (뒤 뚜껑을 연 모습) */
+/** 포텐셔미터 안쪽 구조 (뒤 뚜껑을 연 모습) */
 function PotStructure({ k }: { k: Ink }) {
   const cx = 78;
   const cy = 82;
@@ -1311,7 +1311,7 @@ const registry = {
   'floyd-parts': { C: FloydParts, caption: '더블락킹 트레몰로(플로이드 로즈 등)의 두 잠금 장치' },
   'fret-rocker': { C: FretRocker, caption: '프렛 로커로 높은 프렛 찾기' },
   'solder-joint': { C: SolderJoint, caption: '좋은 납땜과 냉납' },
-  'pot-structure': { C: PotStructure, caption: '포텐쇼미터 안쪽 구조' },
+  'pot-structure': { C: PotStructure, caption: '포텐셔미터 안쪽 구조' },
   'switch-5way': { C: Switch5Way, caption: '5단 셀렉터: 위치별로 켜지는 픽업' },
   'pickup-structure': { C: PickupStructure, caption: '싱글코일과 험버커의 구조' },
   'scale-length': { C: ScaleLength, caption: '스케일 길이 재는 법과 길이 비교' },

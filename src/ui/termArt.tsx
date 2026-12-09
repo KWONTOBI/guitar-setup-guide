@@ -373,7 +373,7 @@ const termArts: Record<string, Art> = {
   너트: { locate: 'nut' },
   트러스로드: { locate: 'truss' },
   '넥 휨': { concept: 'relief' },
-  '볼트 온': { concept: 'bolt' },
+  '볼트온': { concept: 'bolt' },
   '셋 넥': { concept: 'setneck' },
   '넥 스루': { concept: 'neckthru' },
   스케일: { locate: 'scale' },

@@ -15,7 +15,7 @@ const fields: { key: keyof ArtistSetup; label: string }[] = [
   { key: 'fretSize', label: '프렛' },
   { key: 'tremoloSetup', label: '트레몰로' },
   { key: 'pickupHeight', label: '픽업 높이' },
-  { key: 'nutOrOther', label: '기타 개조' },
+  { key: 'nutOrOther', label: '너트·개조' },
   { key: 'otherNotes', label: '메모' },
 ];
 
@@ -85,11 +85,11 @@ export default function Artists() {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <Text style={[styles.intro, { color: p.muted }]}>
-        유명 연주자들이 실제로 쓴 셋업입니다. 인터뷰, 기타 테크 증언, 시그니처 모델 사양처럼 출처가 확인된 내용만 담았어요.
+        유명 연주자들이 실제로 쓴 셋업이에요. 본인 인터뷰, 기타 테크(연주자의 악기를 전담해서 관리하는 기술자)의 증언, 시그니처 모델 사양처럼 출처가 있는 내용만 담았어요.
       </Text>
       <InstrumentToggle />
       <Callout kind="tip">
-        따라 하기 전에: 아티스트 셋업은 그 사람의 손과 음악에 맞춘 것이에요. 굵은 줄·높은 액션은 초보자에게 손이 많이 아플 수 있으니, 한 가지씩만 바꿔 보세요.
+        따라 하기 전에: 아티스트 셋업은 그 사람의 손과 음악에 맞춘 것이에요. 굵은 줄이나 높은 줄 높이(액션)는 처음 치는 손에 많이 아플 수 있으니, 한 번에 한 가지씩만 바꿔 보세요. 줄 굵기를 바꾸면 넥 휨과 줄 높이도 다시 맞춰야 해요.
       </Callout>
       {list.map((a) => (
         <ArtistCard key={a.id} a={a} />
