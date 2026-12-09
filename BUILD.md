@@ -11,7 +11,7 @@
    npx eas-cli@latest login
    npx eas-cli@latest init      # app.json에 projectId가 추가됩니다 → 커밋하세요
    ```
-3. 앱 ID를 확인합니다. 지금은 `com.kwontobi.guitarsetupguide`로 되어 있어요 (`app.json`의 `ios.bundleIdentifier`, `android.package`).
+3. 앱 ID를 확인합니다. 지금은 `com.kwontobi.setityourself`로 되어 있어요 (`app.json`의 `ios.bundleIdentifier`, `android.package`).
    스토어에 한 번 올리면 바꿀 수 없으니, 다른 이름을 원하면 첫 빌드 전에 바꾸세요.
 
 ## 1. 개발용 빌드로 폰에서 확인하기 (지금 단계)

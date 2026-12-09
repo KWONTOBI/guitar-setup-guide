@@ -1,14 +1,14 @@
 {
   "expo": {
     "name": "Set It Yourself",
-    "slug": "guitar-setup-guide",
+    "slug": "set-it-yourself",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "guitarsetupguide",
+    "scheme": "setityourself",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "com.kwontobi.guitarsetupguide",
+      "bundleIdentifier": "com.kwontobi.setityourself",
       "supportsTablet": true
     },
     "android": {
@@ -19,7 +19,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.kwontobi.guitarsetupguide"
+      "package": "com.kwontobi.setityourself"
     },
     "web": {
       "output": "server",
