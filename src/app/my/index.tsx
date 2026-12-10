@@ -9,6 +9,7 @@ import { historyOf, parseBackup, today, useGarage } from '@/state/garage';
 import { confirm } from '@/ui/confirm';
 import { Button } from '@/ui/form';
 import { Grid, usePageWidth } from '@/ui/layout';
+import { isComputer } from '@/ui/device';
 import { usePalette } from '@/ui/theme';
 import { fmt } from '@/ui/format';
 
@@ -74,7 +75,9 @@ export default function MyInstruments() {
       <View style={[styles.backup, { borderColor: p.border }]}>
         <Text style={[styles.emptyTitle, { color: p.text }]}>백업</Text>
         <Text style={[styles.sub, { color: p.muted }]}>
-          노트는 이 기기에만 있어서 앱을 지우거나 폰을 바꾸면 사라져요. 가끔 백업 파일을 만들어 메일이나 클라우드에 보관해 두세요. 사진은 백업 파일에 들어가지 않아요.
+          {isComputer
+            ? '노트는 이 컴퓨터에만 있어서 프로그램을 지우거나 컴퓨터를 바꾸면 사라져요. 가끔 백업 파일을 만들어 메일이나 클라우드에 보관해 두세요. 사진은 백업 파일에 들어가지 않아요.'
+            : '노트는 이 기기에만 있어서 앱을 지우거나 폰을 바꾸면 사라져요. 가끔 백업 파일을 만들어 메일이나 클라우드에 보관해 두세요. 사진은 백업 파일에 들어가지 않아요.'}
         </Text>
         <View style={styles.btns}>
           <View style={{ flex: 1 }}>

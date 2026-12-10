@@ -142,7 +142,7 @@ export default function Specs() {
         })}
       </ScrollView>
 
-      <Grid max={3}>
+      <Grid max={2}>
         {shown.map((s) => (
           <View key={s.id} style={{ gap: 6, flexGrow: 1 }}>
             <Text style={[styles.brand, { color: p.text }]}>{s.brand}</Text>
