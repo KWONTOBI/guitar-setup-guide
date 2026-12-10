@@ -74,7 +74,7 @@ iPhone은 TestFlight가 더 편해요 (3번 참고).
 3. 바로 실행해 보기: `npm start`
 4. 설치 파일 만들기
    - 맥: `npm run mac` → `desktop/dist/SetItYourself-mac.dmg` (인텔 맥, M1 이후 맥 모두)
-   - 윈도우: `v` 로 시작하는 태그(예: `v1.0.1`)를 올리면 GitHub Actions가 윈도우 설치 파일을 만들어 릴리스에 붙여요 → `SetItYourself-windows-setup.exe`
+   - 윈도우: GitHub에서 새 릴리스(예: `v1.0.1`)를 Publish 하면 GitHub Actions가 윈도우 설치 파일을 만들어 릴리스에 붙여요 → `SetItYourself-windows-setup.exe`
 
 - 앱 내용을 고친 뒤에는 2번부터 다시 하면 돼요.
 - 서명하지 않은 설치 파일은 처음 열 때 맥은 "확인되지 않은 개발자", 윈도우는 "Windows의 PC 보호" 경고가 떠요.
