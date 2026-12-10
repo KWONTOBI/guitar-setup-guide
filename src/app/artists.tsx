@@ -24,7 +24,7 @@ function ArtistCard({ a }: { a: ArtistSetup }) {
   const p = usePalette();
   const [open, setOpen] = useState(false);
   return (
-    <Card>
+    <Card fill>
       <View style={styles.head}>
         <View style={{ flex: 1 }}>
           <Text style={[styles.name, { color: p.text }]}>{a.name}</Text>

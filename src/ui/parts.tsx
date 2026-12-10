@@ -11,9 +11,9 @@ export function H2({ children }: { children: string }) {
   return <Text style={[styles.h2, { color: p.text }]}>{children}</Text>;
 }
 
-export function Card({ children }: { children: React.ReactNode }) {
+export function Card({ children, fill }: { children: React.ReactNode; fill?: boolean }) {
   const p = usePalette();
-  return <View style={[styles.card, { backgroundColor: p.card, borderColor: p.border }]}>{children}</View>;
+  return <View style={[styles.card, fill && { flexGrow: 1 }, { backgroundColor: p.card, borderColor: p.border }]}>{children}</View>;
 }
 
 /** 유튜브 영상 카드: 썸네일 + 제목, 누르면 유튜브 앱/브라우저로 엽니다 */

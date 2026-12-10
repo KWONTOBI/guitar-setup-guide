@@ -57,7 +57,7 @@ function SpecCard({ s }: { s: FactorySpec }) {
   const p = usePalette();
   const [open, setOpen] = useState(false);
   return (
-    <Card>
+    <Card fill>
       <View style={styles.head}>
         <Text style={[styles.models, { color: p.text }]}>{s.models}</Text>
         {s.needsCheck ? (
@@ -144,7 +144,7 @@ export default function Specs() {
 
       <Grid max={3}>
         {shown.map((s) => (
-          <View key={s.id} style={{ gap: 6 }}>
+          <View key={s.id} style={{ gap: 6, flexGrow: 1 }}>
             <Text style={[styles.brand, { color: p.text }]}>{s.brand}</Text>
             <SpecCard s={s} />
           </View>
