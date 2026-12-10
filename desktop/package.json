@@ -46,7 +46,8 @@
       "gatekeeperAssess": false,
       "entitlements": "build/entitlements.mac.plist",
       "entitlementsInherit": "build/entitlements.mac.plist",
-      "notarize": true
+      "notarize": true,
+      "artifactName": "SetItYourself-mac.${ext}"
     },
     "dmg": {
       "title": "Set It Yourself"
@@ -68,7 +69,8 @@
       "installerLanguages": [
         "ko_KR"
       ],
-      "shortcutName": "Set It Yourself"
+      "shortcutName": "Set It Yourself",
+      "artifactName": "SetItYourself-windows-setup.${ext}"
     }
   },
   "allowScripts": {

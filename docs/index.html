@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set It Yourself · 기타·베이스 셋업 가이드</title>
+<meta name="description" content="기타·베이스를 처음 직접 셋업하는 분을 위한 단계별 가이드와 튜너">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg: #faf7f2; --text: #1c1917; --sub: #57534e; --line: #e7e5e4; --accent: #b45f1c; --yellow: #ffce2e; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; margin: 0; }
+  header { background: var(--yellow); padding: 56px 20px 48px; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header .wrap { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+  header img { width: 120px; height: 120px; border-radius: 26px; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+  h1 { font-size: 40px; line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.5px; }
+  header p { font-size: 19px; margin: 0; font-weight: 600; }
+  main { padding: 40px 20px 80px; }
+  h2 { font-size: 22px; margin: 40px 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .card h3 { margin: 0; font-size: 18px; }
+  .card .sub { color: var(--sub); font-size: 14px; flex: 1; }
+  .btn { display: inline-block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; border-radius: 10px; padding: 12px 16px; margin-top: 8px; }
+  .btn.off { background: #d6d3d1; color: #57534e; pointer-events: none; }
+  .shot { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+  ol { padding-left: 20px; margin: 6px 0 0; }
+  li { margin-bottom: 4px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; }
+  footer { color: var(--sub); font-size: 14px; border-top: 1px solid var(--line); padding: 24px 20px 48px; }
+  footer a { color: var(--sub); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="icon.png" alt="Set It Yourself 아이콘">
+    <div>
+      <h1>Set It Yourself</h1>
+      <p>기타·베이스 셋업, 이제 직접 해 보세요</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p>내 악기를 처음 직접 셋업해 보는 분을 위한 단계별 가이드예요. 넥 휨, 줄 높이, 인토네이션까지 순서대로 따라 할 수 있고, 튜너·메트로놈·내 기타 노트가 함께 들어 있어요. 기록한 내용은 기기 안에만 저장돼요.</p>
+
+  <h2>받기</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>아이폰 · 아이패드</h3>
+      <div class="sub">App Store · M1 이후 맥에서도 받을 수 있어요</div>
+      <a class="btn off" id="appstore" href="#">출시 준비 중</a>
+    </div>
+    <div class="card">
+      <h3>안드로이드</h3>
+      <div class="sub">Google Play · 휴대폰과 태블릿</div>
+      <a class="btn off" id="play" href="#">출시 준비 중</a>
+    </div>
+    <div class="card">
+      <h3>맥</h3>
+      <div class="sub">인텔 맥과 M1 이후 맥 모두 · 애플 공증 완료</div>
+      <a class="btn" href="https://github.com/KWONTOBI/guitar-setup-guide/releases/latest/download/SetItYourself-mac.dmg">맥용 받기 (.dmg)</a>
+    </div>
+    <div class="card">
+      <h3>윈도우</h3>
+      <div class="sub">윈도우 10 · 11 (64비트)</div>
+      <a class="btn" href="https://github.com/KWONTOBI/guitar-setup-guide/releases/latest/download/SetItYourself-windows-setup.exe">윈도우용 받기 (.exe)</a>
+    </div>
+  </div>
+
+  <h2>설치하는 법</h2>
+  <details>
+    <summary>맥</summary>
+    <ol>
+      <li>받은 <b>SetItYourself-mac.dmg</b>를 더블클릭해요.</li>
+      <li>열린 창에서 Set It Yourself 아이콘을 <b>Applications(응용 프로그램)</b> 폴더로 끌어다 놓아요.</li>
+      <li>응용 프로그램 폴더에서 Set It Yourself를 열어요. 튜너를 처음 켤 때 마이크 사용을 허용해 주세요.</li>
+    </ol>
+  </details>
+  <details>
+    <summary>윈도우</summary>
+    <ol>
+      <li>받은 <b>SetItYourself-windows-setup.exe</b>를 실행해요.</li>
+      <li>"Windows의 PC 보호" 파란 창이 뜨면 <b>추가 정보 → 실행</b>을 눌러요. 마이크로소프트 스토어에 올라가면 이 창 없이 설치돼요.</li>
+      <li>안내에 따라 설치하면 바탕화면과 시작 메뉴에 Set It Yourself가 생겨요.</li>
+    </ol>
+  </details>
+
+  <h2>둘러보기</h2>
+  <img class="shot" src="screenshot.png" alt="Set It Yourself 화면">
+
+  <h2>도움이 필요하면</h2>
+  <p><a href="support/">도움말</a>을 보거나 <a href="mailto:yoursettingguide@gmail.com">yoursettingguide@gmail.com</a>으로 알려 주세요.</p>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 YOUNGDAE KWON · <a href="privacy/">개인정보처리방침</a> · <a href="support/">도움말</a></div>
+</footer>
+</body>
+</html>
