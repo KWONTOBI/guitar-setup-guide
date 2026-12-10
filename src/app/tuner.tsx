@@ -9,8 +9,10 @@ import { tunings } from '@/content/tunings';
 import { useInstrument } from '@/state/instrument';
 import { load, save } from '@/state/storage';
 import { Callout } from '@/ui/callout';
+import { deviceWord, isComputer } from '@/ui/device';
 import { Gauge, IN_TUNE, noteLabel } from '@/ui/gauge';
 import { Button, Chips } from '@/ui/form';
+import { Columns, usePageWidth, useWide } from '@/ui/layout';
 import { Card, H2, InstrumentToggle } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
 
@@ -81,9 +83,11 @@ export default function Tuner() {
           : '음이 높아요 · 줄을 조금 풀었다가 다시 조이며 맞추세요';
 
   const n = tuning.strings.length;
+  const wide = useWide();
+  const pageWidth = usePageWidth();
 
-  return (
-    <ScrollView contentContainerStyle={styles.page}>
+  const settings = (
+    <>
       <InstrumentToggle />
 
       <H2>튜닝</H2>
@@ -111,14 +115,18 @@ export default function Tuner() {
           ? '줄을 하나씩 쳐서 맞춰요. 가장 정확하고, 처음 맞출 때나 줄을 새로 갈았을 때 써요.'
           : `누르지 않은 줄(개방현) ${n}개를 한 번에 쳐서 어느 줄이 벗어났는지 한눈에 봐요. 거의 맞춰 둔 상태에서 빨리 확인할 때 써요.`}
       </Text>
+    </>
+  );
 
+  const meter = (
+    <>
       {mode === 'single' ? (
         <>
           <View style={[styles.display, { backgroundColor: p.card, borderColor: ok ? p.tipText : p.border }]}>
-            <Text style={[styles.note, { color: ok ? p.tipText : p.text }]}>
+            <Text style={[styles.note, wide && styles.noteWide, { color: ok ? p.tipText : p.text }]}>
               {target ? noteLabel(target.midi) : note ? `${note.name}${note.octave}` : '–'}
             </Text>
-            <Gauge cents={cents} />
+            <Gauge cents={cents} size={wide ? 520 : 300} />
             <Text style={[styles.cents, { color: p.muted }]}>
               {cents === null ? ' ' : `${cents > 0 ? '+' : ''}${Math.round(cents)} 센트${hz ? ` · ${hz.toFixed(1)}Hz` : ''}`}
             </Text>
@@ -161,12 +169,20 @@ export default function Tuner() {
       )}
 
       {status === 'denied' ? (
-        <Callout kind="caution">마이크 권한이 꺼져 있어요. 휴대폰 설정 앱에서 이 앱의 마이크 사용을 허용해 주세요.</Callout>
+        <Callout kind="caution">
+          {isComputer
+            ? '마이크 권한이 꺼져 있어요. 맥은 시스템 설정 → 개인정보 보호 및 보안 → 마이크에서, 윈도우는 설정 → 개인 정보 → 마이크에서 이 프로그램이 마이크를 쓰도록 허용해 주세요.'
+            : `마이크 권한이 꺼져 있어요. ${deviceWord} 설정 앱에서 이 앱의 마이크 사용을 허용해 주세요.`}
+        </Callout>
       ) : null}
       {status === 'error' ? <Callout kind="caution">마이크를 열지 못했어요. 통화 중이거나 다른 앱이 마이크를 쓰고 있지 않은지 확인해 주세요.</Callout> : null}
 
       <Button label={isStreaming ? '멈추기' : '튜너 시작'} kind={isStreaming ? 'secondary' : 'primary'} onPress={isStreaming ? stop : start} />
+    </>
+  );
 
+  const extra = (
+    <>
       <H2>기준음 A4</H2>
       <View style={styles.a4row}>
         <Pressable
@@ -214,8 +230,28 @@ export default function Tuner() {
       </Card>
 
       <Callout kind="tip">
-        조용한 곳에서 휴대폰 마이크를 기타 몸통이나 앰프 스피커 가까이에 두세요. 앰프에 연결하지 않고 쳐도 되지만, 소리가 작으면 바늘이 흔들릴 수 있어요. 줄은 한 번만 치고 소리가 이어지는 동안 보면 가장 정확해요.
+        {`조용한 곳에서 ${deviceWord} 마이크를 기타 몸통이나 앰프 스피커 가까이에 두세요. 앰프에 연결하지 않고 쳐도 되지만, 소리가 작으면 바늘이 흔들릴 수 있어요. 줄은 한 번만 치고 소리가 이어지는 동안 보면 가장 정확해요.`}
       </Callout>
+    </>
+  );
+
+  return (
+    <ScrollView contentContainerStyle={[styles.page, pageWidth]}>
+      {wide ? (
+        <Columns weights={[3, 2]}>
+          <View style={styles.column}>{meter}</View>
+          <View style={styles.column}>
+            {settings}
+            {extra}
+          </View>
+        </Columns>
+      ) : (
+        <>
+          {settings}
+          {meter}
+          {extra}
+        </>
+      )}
     </ScrollView>
   );
 }
@@ -295,9 +331,11 @@ function PolyView({
 
 const styles = StyleSheet.create({
   page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 14, paddingBottom: 48 },
+  column: { gap: 14 },
   desc: { fontSize: 14, lineHeight: 21 },
   display: { borderWidth: 2, borderRadius: 20, padding: 16, alignItems: 'center', gap: 4 },
   note: { fontSize: 56, fontWeight: '800' },
+  noteWide: { fontSize: 80 },
   cents: { fontSize: 14, textAlign: 'center' },
   advice: { fontSize: 17, fontWeight: '700', textAlign: 'center' },
   label: { fontSize: 13, fontWeight: '600' },

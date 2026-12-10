@@ -89,8 +89,8 @@ let win = null;
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 900,
-    height: 900,
+    width: 1280,
+    height: 860,
     minWidth: 380,
     minHeight: 560,
     title: 'Set It Yourself',
