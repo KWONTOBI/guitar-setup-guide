@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { allTools } from '@/content';
 import { toolInfo } from '@/content/toolCatalog';
 import { toggleOwned, useOwned } from '@/state/owned';
+import { Columns, usePageWidth, useWide } from '@/ui/layout';
 import { Card, H2 } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
 import { ToolIcon } from '@/ui/toolIcon';
@@ -54,17 +55,25 @@ export default function Tools() {
   const { essential, upgrade } = allTools();
   const owned = useOwned();
   const have = [...essential.keys()].filter((n) => owned.includes(n)).length;
+  const pageWidth = usePageWidth();
+  const wide = useWide();
 
   return (
-    <ScrollView contentContainerStyle={styles.page}>
+    <ScrollView contentContainerStyle={[styles.page, pageWidth]}>
       <Text style={[styles.intro, { color: p.muted }]}>
         많이 쓰는 공구가 위에 있어요. 필수 공구부터 갖추고, 자주 하게 되면 업그레이드 공구를 하나씩 더하세요. 가지고 있는 공구를 눌러 체크해 두면, 가이드를 열 때 없는 공구만 따로 알려 드려요.
       </Text>
       <Text style={[styles.count, { color: p.text }]}>{`필수 공구 ${essential.size}개 중 ${have}개를 가지고 있어요`}</Text>
-      <H2>필수 공구 (최소한)</H2>
-      <ToolList m={essential} />
-      <H2>업그레이드 (더 편하고 정확하게)</H2>
-      <ToolList m={upgrade} />
+      <Columns style={wide ? undefined : styles.stack}>
+        <>
+          <H2>필수 공구 (최소한)</H2>
+          <ToolList m={essential} />
+        </>
+        <>
+          <H2>업그레이드 (더 편하고 정확하게)</H2>
+          <ToolList m={upgrade} />
+        </>
+      </Columns>
     </ScrollView>
   );
 }
@@ -72,6 +81,7 @@ export default function Tools() {
 const styles = StyleSheet.create({
   page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
+  stack: { gap: 12 },
   row: { gap: 4, paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth },
   head: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   box: { width: 20, height: 20, borderRadius: 6, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },

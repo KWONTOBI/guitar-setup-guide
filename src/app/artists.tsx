@@ -4,6 +4,7 @@ import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-na
 import { artistSetups, type ArtistSetup } from '@/content/references';
 import { useInstrument } from '@/state/instrument';
 import { Callout } from '@/ui/callout';
+import { Grid, usePageWidth } from '@/ui/layout';
 import { Card, InstrumentToggle } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
 
@@ -81,9 +82,10 @@ export default function Artists() {
   const { instrument } = useInstrument();
   const kind = instrument === 'bass' ? 'bass' : 'guitar';
   const list = artistSetups.filter((a) => a.instrument === kind);
+  const pageWidth = usePageWidth();
 
   return (
-    <ScrollView contentContainerStyle={styles.page}>
+    <ScrollView contentContainerStyle={[styles.page, pageWidth]}>
       <Text style={[styles.intro, { color: p.muted }]}>
         유명 연주자들이 실제로 쓴 셋업이에요. 본인 인터뷰, 기타 테크(연주자의 악기를 전담해서 관리하는 기술자)의 증언, 시그니처 모델 사양처럼 출처가 있는 내용만 담았어요.
       </Text>
@@ -91,9 +93,11 @@ export default function Artists() {
       <Callout kind="tip">
         따라 하기 전에: 아티스트 셋업은 그 사람의 손과 음악에 맞춘 것이에요. 굵은 줄이나 높은 줄 높이(액션)는 처음 치는 손에 많이 아플 수 있으니, 한 번에 한 가지씩만 바꿔 보세요. 줄 굵기를 바꾸면 넥 휨과 줄 높이도 다시 맞춰야 해요.
       </Callout>
-      {list.map((a) => (
-        <ArtistCard key={a.id} a={a} />
-      ))}
+      <Grid max={2}>
+        {list.map((a) => (
+          <ArtistCard key={a.id} a={a} />
+        ))}
+      </Grid>
       <Text style={[styles.foot, { color: p.muted }]}>
         자료마다 값이 다른 경우에는 두 값을 함께 적었어요.
       </Text>

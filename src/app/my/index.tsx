@@ -8,6 +8,7 @@ import { exportBackup, importBackup } from '@/state/files';
 import { historyOf, parseBackup, today, useGarage } from '@/state/garage';
 import { confirm } from '@/ui/confirm';
 import { Button } from '@/ui/form';
+import { Grid, usePageWidth } from '@/ui/layout';
 import { usePalette } from '@/ui/theme';
 import { fmt } from '@/ui/format';
 
@@ -16,43 +17,48 @@ export default function MyInstruments() {
   const p = usePalette();
   const { instruments, measurements, mergeBackup } = useGarage();
   const [msg, setMsg] = useState('');
+  const pageWidth = usePageWidth();
   const count = (id: string) => measurements.filter((m) => m.instrumentId === id).length;
 
   return (
-    <ScrollView contentContainerStyle={styles.page}>
+    <ScrollView contentContainerStyle={[styles.page, pageWidth]}>
       <Text style={[styles.intro, { color: p.muted }]}>
         가지고 있는 기타를 등록하고, 셋업할 때마다 언제 무엇을 어떻게 했는지 노트로 남겨 두세요. 기타가 여러 대면 기타마다 노트가 따로 쌓여요. 노트는 이 기기에만 저장돼요.
       </Text>
 
-      {instruments.map((i) => {
-        const last = historyOf(measurements, i.id)[0];
-        return (
-          <Pressable
-            key={i.id}
-            onPress={() => router.push({ pathname: '/my/[id]', params: { id: i.id } })}
-            style={[styles.card, { backgroundColor: p.card, borderColor: p.border }]}>
-            <View style={styles.row}>
-              <Text style={[styles.name, { color: p.text }]}>{i.name}</Text>
-              <Text style={[styles.kind, { color: p.muted }]}>{`${instrumentLabel[i.kind]} · 노트 ${count(i.id)}개`}</Text>
-            </View>
-            {i.brand || i.model ? (
-              <Text style={[styles.sub, { color: p.muted }]}>{[i.brand, i.model].filter(Boolean).join(' ')}</Text>
-            ) : null}
-            <Text style={[styles.sub, { color: p.text }]}>
-              {last
-                ? [
-                    `마지막 노트 ${last.date}`,
-                    last.relief != null ? `넥 휨 ${fmt(last.relief)}` : null,
-                    last.actionBass != null || last.actionTreble != null ? `줄 높이 ${fmt(last.actionBass)} / ${fmt(last.actionTreble)}` : null,
-                    last.humidity != null ? `습도 ${last.humidity}%` : null,
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')
-                : '아직 노트가 없어요'}
-            </Text>
-          </Pressable>
-        );
-      })}
+      {instruments.length ? (
+        <Grid max={3}>
+          {instruments.map((i) => {
+            const last = historyOf(measurements, i.id)[0];
+            return (
+              <Pressable
+                key={i.id}
+                onPress={() => router.push({ pathname: '/my/[id]', params: { id: i.id } })}
+                style={[styles.card, { backgroundColor: p.card, borderColor: p.border }]}>
+                <View style={styles.row}>
+                  <Text style={[styles.name, { color: p.text }]}>{i.name}</Text>
+                  <Text style={[styles.kind, { color: p.muted }]}>{`${instrumentLabel[i.kind]} · 노트 ${count(i.id)}개`}</Text>
+                </View>
+                {i.brand || i.model ? (
+                  <Text style={[styles.sub, { color: p.muted }]}>{[i.brand, i.model].filter(Boolean).join(' ')}</Text>
+                ) : null}
+                <Text style={[styles.sub, { color: p.text }]}>
+                  {last
+                    ? [
+                        `마지막 노트 ${last.date}`,
+                        last.relief != null ? `넥 휨 ${fmt(last.relief)}` : null,
+                        last.actionBass != null || last.actionTreble != null ? `줄 높이 ${fmt(last.actionBass)} / ${fmt(last.actionTreble)}` : null,
+                        last.humidity != null ? `습도 ${last.humidity}%` : null,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')
+                    : '아직 노트가 없어요'}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </Grid>
+      ) : null}
 
       {!instruments.length ? (
         <View style={[styles.empty, { borderColor: p.border }]}>
@@ -113,7 +119,7 @@ export default function MyInstruments() {
 const styles = StyleSheet.create({
   page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
-  card: { borderWidth: 1, borderRadius: 16, padding: 16, gap: 6 },
+  card: { borderWidth: 1, borderRadius: 16, padding: 16, gap: 6, flexGrow: 1 },
   row: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
   name: { fontSize: 18, fontWeight: '800', flex: 1 },
   kind: { fontSize: 13 },

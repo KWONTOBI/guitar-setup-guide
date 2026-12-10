@@ -4,6 +4,7 @@ import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-na
 import { factorySpecs, fretText, mmText, otherSpecLabel, type FactorySpec, type Measure } from '@/content/references';
 import { useInstrument } from '@/state/instrument';
 import { Callout } from '@/ui/callout';
+import { Grid, usePageWidth } from '@/ui/layout';
 import { Card, InstrumentToggle } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
 
@@ -115,9 +116,10 @@ export default function Specs() {
   const brands = [...new Set(list.map((s) => s.brand))];
   const [brand, setBrand] = useState<string | null>(null);
   const shown = brand ? list.filter((s) => s.brand === brand) : list;
+  const pageWidth = usePageWidth();
 
   return (
-    <ScrollView contentContainerStyle={styles.page}>
+    <ScrollView contentContainerStyle={[styles.page, pageWidth]}>
       <Text style={[styles.intro, { color: p.muted }]}>
         제조사가 공개한 출고 세팅 값이에요. 내 셋업의 “출발점”으로 쓰세요. 브랜드마다 줄 높이와 넥 휨을 재는 프렛(12·14·17프렛 등)이 달라서, 값 아래 적힌 “○프렛에서 잼”을 꼭 함께 보세요. 인치로 발표된 값은 mm로 바꿔 보여 줘요.
       </Text>
@@ -140,12 +142,14 @@ export default function Specs() {
         })}
       </ScrollView>
 
-      {shown.map((s) => (
-        <View key={s.id} style={{ gap: 6 }}>
-          <Text style={[styles.brand, { color: p.text }]}>{s.brand}</Text>
-          <SpecCard s={s} />
-        </View>
-      ))}
+      <Grid max={3}>
+        {shown.map((s) => (
+          <View key={s.id} style={{ gap: 6 }}>
+            <Text style={[styles.brand, { color: p.text }]}>{s.brand}</Text>
+            <SpecCard s={s} />
+          </View>
+        ))}
+      </Grid>
       <Text style={[styles.foot, { color: p.muted }]}>
         Schecter, Gibson SG·ES처럼 제조사가 셋업 수치를 공개하지 않은 모델은 목록에 없어요.
       </Text>

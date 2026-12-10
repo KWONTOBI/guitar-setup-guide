@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import { getGuide, levels } from '@/content';
 import { symptomGroups, symptoms, type Symptom } from '@/content/symptoms';
 import { useInstrument } from '@/state/instrument';
+import { Grid, usePageWidth } from '@/ui/layout';
 import { InstrumentToggle } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
 
@@ -52,9 +53,10 @@ export default function Symptoms() {
     (!s.only || s.only === instrument) &&
     (!query || [s.title, ...s.keywords].some((t) => t.replace(/\s+/g, '').includes(query)));
   const shown = symptoms.filter(match);
+  const pageWidth = usePageWidth();
 
   return (
-    <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
+    <ScrollView contentContainerStyle={[styles.page, pageWidth]} keyboardShouldPersistTaps="handled">
       <TextInput
         value={q}
         onChangeText={setQ}
@@ -71,9 +73,11 @@ export default function Symptoms() {
         return (
           <View key={grp} style={{ gap: 10 }}>
             <Text style={[styles.group, { color: p.text }]}>{grp}</Text>
-            {items.map((s) => (
-              <SymptomCard key={s.id} s={s} />
-            ))}
+            <Grid max={2} gap={10}>
+              {items.map((s) => (
+                <SymptomCard key={s.id} s={s} />
+              ))}
+            </Grid>
           </View>
         );
       })}
@@ -90,7 +94,7 @@ const styles = StyleSheet.create({
   page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   search: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16 },
   group: { fontSize: 18, fontWeight: '800', marginTop: 8 },
-  card: { borderWidth: 1, borderRadius: 16, padding: 14, gap: 8 },
+  card: { borderWidth: 1, borderRadius: 16, padding: 14, gap: 8, flexGrow: 1 },
   title: { fontSize: 16, fontWeight: '700', lineHeight: 22 },
   hint: { fontSize: 14, lineHeight: 20 },
   order: { fontSize: 12, fontWeight: '700', marginTop: 2 },

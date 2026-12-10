@@ -7,6 +7,7 @@ import { symptoms } from '@/content/symptoms';
 import { historyOf, lastRestring, trussText, useGarage } from '@/state/garage';
 import { Button, Chips, Field } from '@/ui/form';
 import { fmt } from '@/ui/format';
+import { Columns, usePageWidth, useWide } from '@/ui/layout';
 import { Card, H2 } from '@/ui/parts';
 import { Photos } from '@/ui/photos';
 import { usePalette } from '@/ui/theme';
@@ -19,6 +20,8 @@ export default function ShopMemo() {
   const inst = instruments.find((i) => i.id === id);
   const [picked, setPicked] = useState<string[]>([]);
   const [ask, setAsk] = useState('');
+  const pageWidth = usePageWidth();
+  const wide = useWide();
   if (!inst) return <Text style={{ color: p.text, padding: 16 }}>기타를 찾을 수 없어요.</Text>;
 
   const hist = historyOf(measurements, inst.id);
@@ -66,31 +69,36 @@ export default function ShopMemo() {
   return (
     <>
       <Stack.Screen options={{ title: '수리점 방문 메모' }} />
-      <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
-        <Text style={[styles.intro, { color: p.muted }]}>
-          증상을 고르고 요청 사항을 적으면, 셋업 노트에서 필요한 내용만 뽑아 메모를 만들어 드려요. 리페어맨에게 화면을 보여 주거나 메시지로 보내세요.
-        </Text>
-        <Text style={[styles.label, { color: p.text }]}>어떤 증상인가요?</Text>
-        <Chips
-          options={list.map((s) => ({ id: s.id, label: s.title }))}
-          selected={picked}
-          onToggle={(sid) => setPicked(picked.includes(sid) ? picked.filter((x) => x !== sid) : [...picked, sid])}
-        />
-        <Field label="요청 사항" value={ask} onChange={setAsk} multiline placeholder="예: 줄 높이를 조금 낮게, 10-46 기준으로 셋업 부탁드려요" />
-
-        <H2>메모</H2>
-        <Card>
-          <Text style={[styles.memo, { color: p.text }]} selectable>
-            {text}
-          </Text>
-        </Card>
-        {photos.length ? (
-          <View style={{ gap: 6 }}>
-            <Text style={[styles.label, { color: p.text }]}>함께 보여 줄 사진</Text>
-            <Photos value={photos} />
-          </View>
-        ) : null}
-        <Button label="메모 보내기·복사" onPress={() => Share.share({ message: text })} />
+      <ScrollView contentContainerStyle={[styles.page, pageWidth]} keyboardShouldPersistTaps="handled">
+        <Columns style={wide ? undefined : styles.stack}>
+          <>
+            <Text style={[styles.intro, { color: p.muted }]}>
+              증상을 고르고 요청 사항을 적으면, 셋업 노트에서 필요한 내용만 뽑아 메모를 만들어 드려요. 리페어맨에게 화면을 보여 주거나 메시지로 보내세요.
+            </Text>
+            <Text style={[styles.label, { color: p.text }]}>어떤 증상인가요?</Text>
+            <Chips
+              options={list.map((s) => ({ id: s.id, label: s.title }))}
+              selected={picked}
+              onToggle={(sid) => setPicked(picked.includes(sid) ? picked.filter((x) => x !== sid) : [...picked, sid])}
+            />
+            <Field label="요청 사항" value={ask} onChange={setAsk} multiline placeholder="예: 줄 높이를 조금 낮게, 10-46 기준으로 셋업 부탁드려요" />
+          </>
+          <>
+            <H2>메모</H2>
+            <Card>
+              <Text style={[styles.memo, { color: p.text }]} selectable>
+                {text}
+              </Text>
+            </Card>
+            {photos.length ? (
+              <View style={{ gap: 6 }}>
+                <Text style={[styles.label, { color: p.text }]}>함께 보여 줄 사진</Text>
+                <Photos value={photos} />
+              </View>
+            ) : null}
+            <Button label="메모 보내기·복사" onPress={() => Share.share({ message: text })} />
+          </>
+        </Columns>
       </ScrollView>
     </>
   );
@@ -99,6 +107,7 @@ export default function ShopMemo() {
 const styles = StyleSheet.create({
   page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
+  stack: { gap: 12 },
   label: { fontSize: 14, fontWeight: '700' },
   memo: { fontSize: 15, lineHeight: 23 },
 });
