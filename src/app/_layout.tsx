@@ -3,10 +3,12 @@ import { StatusBar } from 'expo-status-bar';
 
 import { GarageProvider } from '@/state/garage';
 import { InstrumentProvider } from '@/state/instrument';
+import { useTabletRotation } from '@/ui/orientation';
 import { usePalette } from '@/ui/theme';
 
 export default function RootLayout() {
   const p = usePalette();
+  useTabletRotation();
   return (
     <InstrumentProvider>
       <GarageProvider>
