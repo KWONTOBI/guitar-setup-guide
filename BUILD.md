@@ -78,4 +78,15 @@ iPhone은 TestFlight가 더 편해요 (3번 참고).
 
 - 앱 내용을 고친 뒤에는 2번부터 다시 하면 돼요.
 - 서명하지 않은 설치 파일은 처음 열 때 맥은 "확인되지 않은 개발자", 윈도우는 "Windows의 PC 보호" 경고가 떠요.
+
+### 맥 설치 파일 서명·공증
+
+다른 사람이 경고 없이 열 수 있게 하려면 애플 서명(Developer ID)과 공증이 필요해요.
+
+1. 처음 한 번: Xcode → 설정 → 계정 → 인증서 관리 → ＋ → **Developer ID Application** 인증서 만들기
+2. 처음 한 번: appleid.apple.com 에서 앱 암호를 만든 뒤, 터미널에서
+   `xcrun notarytool store-credentials "siy-notary" --apple-id <애플 계정 이메일> --team-id M858Q67JFR`
+   를 실행하고 앱 암호를 입력해요. 암호는 맥 키체인에만 저장돼요.
+3. 만들 때마다: `APPLE_KEYCHAIN_PROFILE=siy-notary npm run mac`
+   (공증은 애플 서버를 거쳐서 몇 분 걸려요)
 - 저장한 내용(내 기타 노트 등)은 컴퓨터 안 프로그램 저장 공간에 남아요. 폰과는 백업 파일로 옮겨요.

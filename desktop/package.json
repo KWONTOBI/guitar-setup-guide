@@ -19,7 +19,7 @@
   "build": {
     "appId": "com.kwontobi.setityourself",
     "productName": "Set It Yourself",
-    "copyright": "© kwontobi",
+    "copyright": "© 2026 KWON TOBI",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -41,7 +41,12 @@
       ],
       "extendInfo": {
         "NSMicrophoneUsageDescription": "튜너가 기타 소리를 듣고 음높이를 재려면 마이크가 필요해요."
-      }
+      },
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "notarize": true
     },
     "dmg": {
       "title": "Set It Yourself"
