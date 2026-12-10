@@ -9,6 +9,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.kwontobi.setityourself",
+      "appleTeamId": "M858Q67JFR",
       "supportsTablet": true,
       "buildNumber": "1",
       "config": {
