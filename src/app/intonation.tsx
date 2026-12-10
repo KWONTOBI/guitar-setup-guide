@@ -9,6 +9,7 @@ import { useInstrument } from '@/state/instrument';
 import { Callout } from '@/ui/callout';
 import { Button, Chips } from '@/ui/form';
 import { Gauge, IN_TUNE, noteLabel } from '@/ui/gauge';
+import { Columns, usePageWidth, useWide } from '@/ui/layout';
 import { InstrumentToggle } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
 
@@ -87,8 +88,11 @@ export default function Intonation() {
     .map(([i, c]) => `${no(Number(i))}번 ${c > 0 ? '+' : ''}${c}센트`)
     .join(', ');
 
-  return (
-    <ScrollView contentContainerStyle={styles.page}>
+  const wide = useWide();
+  const pageWidth = usePageWidth();
+
+  const setup = (
+    <>
       <Text style={[styles.intro, { color: p.muted }]}>
         인토네이션은 높은 프렛을 눌러도 음이 맞는지를 말해요. 줄마다 두 번 쳐요. 먼저 개방현을 정확히 맞추고, 그다음 12프렛을 눌러 쳐서 정확히 한 옥타브 위가 나오는지 봐요. 12프렛 음이 높으면 새들을 뒤로(넥에서 멀어지게), 낮으면 앞으로(넥 쪽으로) 옮겨요. 도우미는 ±5센트 안이면 맞았다고 보여 주는데, 여유가 있다면 ±2~3센트까지 맞춰 보세요.
       </Text>
@@ -102,7 +106,11 @@ export default function Intonation() {
           choose((presets.find((t) => t.id === id)?.strings.length ?? 6) - 1);
         }}
       />
+    </>
+  );
 
+  const work = (
+    <>
       <View style={styles.strings}>
         {tuning.strings.map((m, i) => {
           const r = results[i];
@@ -147,7 +155,7 @@ export default function Intonation() {
         <Text style={[styles.target, { color: p.muted }]}>
           {`${no(idx)}번 줄 ${phase === 'open' ? '개방현' : '12프렛'} · 목표 ${noteLabel(midi)}`}
         </Text>
-        <Gauge cents={valid ? cents : null} />
+        <Gauge cents={valid ? cents : null} size={wide ? 480 : 300} />
         <Text style={[styles.cents, { color: p.muted }]}>
           {valid && cents !== null ? `${cents > 0 ? '+' : ''}${Math.round(cents)} 센트` : ' '}
         </Text>
@@ -176,13 +184,37 @@ export default function Intonation() {
           />
         </>
       ) : null}
+    </>
+  );
 
+  const tips = (
+    <>
       <Callout kind="tip">
         새들을 옮기면 줄이 조금 풀리거나 조여지니, 옮길 때마다 개방현부터 다시 맞추고 12프렛을 확인하세요. 새 줄로, 평소 치는 자세(앉거나 서서)로 하는 게 가장 정확해요.
       </Callout>
       <Callout kind="caution">
         새들 나사를 돌리기 전에 줄을 조금 풀어 장력을 줄이세요. 팽팽한 상태로 억지로 돌리면 나사 머리가 뭉개질 수 있어요.
       </Callout>
+    </>
+  );
+
+  return (
+    <ScrollView contentContainerStyle={[styles.page, pageWidth]}>
+      {wide ? (
+        <Columns weights={[3, 2]}>
+          {work}
+          <>
+            {setup}
+            {tips}
+          </>
+        </Columns>
+      ) : (
+        <>
+          {setup}
+          {work}
+          {tips}
+        </>
+      )}
     </ScrollView>
   );
 }

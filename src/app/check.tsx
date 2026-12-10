@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { today } from '@/state/garage';
 import { load, save } from '@/state/storage';
 import { Button } from '@/ui/form';
+import { Columns, usePageWidth, useWide } from '@/ui/layout';
 import { H2 } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
 
@@ -85,14 +86,19 @@ export default function Check() {
   };
 
   const allBefore = before.every((i) => s.done.includes(i.id));
-  return (
-    <ScrollView contentContainerStyle={styles.page}>
-      <Text style={[styles.intro, { color: p.muted }]}>
-        합주나 공연 전에, 또는 그냥 치기 전에 1분만 확인하면 무대 위에서 당황할 일이 줄어요. 체크는 오늘 하루 동안 남아 있어요.
-      </Text>
+  const wide = useWide();
+  const pageWidth = usePageWidth();
+
+  const beforeList = (
+    <>
       <H2>치기 전 1분</H2>
       <List items={before} done={s.done} toggle={toggle} />
       {allBefore ? <Text style={[styles.done, { color: p.tipText }]}>준비 끝! 즐겁게 치세요 🎸</Text> : null}
+    </>
+  );
+
+  const afterList = (
+    <>
       <H2>치고 나서 30초</H2>
       <List items={after} done={s.done} toggle={toggle} />
       <Button
@@ -104,6 +110,25 @@ export default function Check() {
           save(KEY, JSON.stringify(next));
         }}
       />
+    </>
+  );
+
+  return (
+    <ScrollView contentContainerStyle={[styles.page, pageWidth]}>
+      <Text style={[styles.intro, { color: p.muted }]}>
+        합주나 공연 전에, 또는 그냥 치기 전에 1분만 확인하면 무대 위에서 당황할 일이 줄어요. 체크는 오늘 하루 동안 남아 있어요.
+      </Text>
+      {wide ? (
+        <Columns weights={[1, 1]}>
+          <View style={styles.column}>{beforeList}</View>
+          <View style={styles.column}>{afterList}</View>
+        </Columns>
+      ) : (
+        <>
+          {beforeList}
+          {afterList}
+        </>
+      )}
     </ScrollView>
   );
 }
@@ -111,6 +136,7 @@ export default function Check() {
 const styles = StyleSheet.create({
   page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
+  column: { gap: 12 },
   item: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 6 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   box: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },

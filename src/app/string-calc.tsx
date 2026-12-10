@@ -5,6 +5,7 @@ import { BASS_CHART_MM, GUITAR_CHART_MM, stringSets, tensionKg } from '@/content
 import { useInstrument } from '@/state/instrument';
 import { Callout } from '@/ui/callout';
 import { Chips } from '@/ui/form';
+import { Columns, usePageWidth, useWide } from '@/ui/layout';
 import { Card, H2, InstrumentToggle } from '@/ui/parts';
 import { usePalette } from '@/ui/theme';
 
@@ -57,9 +58,11 @@ export default function StringCalc() {
   const refKg = ref.lbs.reduce((a, b) => a + b, 0) * 0.4536;
   const diff = ((total - refKg) / refKg) * 100;
   const max = Math.max(...kgs, ...ref.lbs.map((l) => l * 0.4536));
+  const wide = useWide();
+  const pageWidth = usePageWidth();
 
-  return (
-    <ScrollView contentContainerStyle={styles.page}>
+  const inputs = (
+    <>
       <Text style={[styles.intro, { color: p.muted }]}>
         장력은 줄이 팽팽하게 당겨진 힘이에요. 같은 줄이라도 스케일(줄이 떨리는 길이)이 길수록, 튜닝이 높을수록 커져요. 장력이 크면 누르기와 벤딩이 힘들고, 너무 작으면 줄이 흐물거려 떨리기 쉬워요. 줄을 바꾸기 전에 지금 줄과 비교해 보세요.
       </Text>
@@ -71,7 +74,11 @@ export default function StringCalc() {
       <H2>튜닝</H2>
       <Chips options={downs} selected={[down]} onToggle={setDown} />
       <Chips options={[{ id: 'drop', label: '가장 굵은 줄만 온음 더 내림 (드롭)' }]} selected={drop ? ['drop'] : []} onToggle={() => setDrop(!drop)} />
+    </>
+  );
 
+  const results = (
+    <>
       <Card>
         <Text style={[styles.total, { color: p.text }]}>{`합계 약 ${total.toFixed(1)}kg`}</Text>
         <Text style={{ color: Math.abs(diff) < 5 ? p.tipText : p.accent, fontWeight: '700' }}>
@@ -99,6 +106,22 @@ export default function StringCalc() {
       <Text style={[styles.src, { color: p.muted }]}>
         다다리오 제품 페이지의 장력표를 바탕으로, 장력은 줄 길이의 제곱과 음높이의 제곱에 비례한다는 다다리오 공식으로 계산했어요. 다른 브랜드나 다른 재질의 줄은 값이 조금 달라요.
       </Text>
+    </>
+  );
+
+  return (
+    <ScrollView contentContainerStyle={[styles.page, pageWidth]}>
+      {wide ? (
+        <Columns weights={[1, 1]}>
+          <View style={styles.column}>{inputs}</View>
+          <View style={styles.column}>{results}</View>
+        </Columns>
+      ) : (
+        <>
+          {inputs}
+          {results}
+        </>
+      )}
     </ScrollView>
   );
 }
@@ -106,6 +129,7 @@ export default function StringCalc() {
 const styles = StyleSheet.create({
   page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
   intro: { fontSize: 15, lineHeight: 22 },
+  column: { gap: 12 },
   total: { fontSize: 24, fontWeight: '800' },
   bar: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   no: { width: 30, fontSize: 13 },

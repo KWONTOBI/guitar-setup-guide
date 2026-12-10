@@ -16,6 +16,7 @@ import { Trend } from '@/ui/trend';
 import { confirm } from '@/ui/confirm';
 import { Button } from '@/ui/form';
 import { delta, fmt } from '@/ui/format';
+import { Columns, usePageWidth, useWide } from '@/ui/layout';
 import { Card, H2 } from '@/ui/parts';
 import { usePalette, type Palette } from '@/ui/theme';
 
@@ -165,6 +166,8 @@ export default function InstrumentDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { instruments, measurements } = useGarage();
   const inst = instruments.find((i) => i.id === id);
+  const wide = useWide();
+  const pageWidth = usePageWidth();
   if (!inst) return <Text style={{ color: p.text, padding: 16 }}>기타를 찾을 수 없어요.</Text>;
 
   const hist = historyOf(measurements, inst.id);
@@ -180,148 +183,196 @@ export default function InstrumentDetail() {
   const restring = getGuide('restring');
   const opt = (c: string, v?: string) => restring?.choices?.find((x) => x.id === c)?.options.find((o) => o.id === v)?.label;
 
+  const info = (
+    <>
+      <Card>
+        <Text style={[styles.sub, { color: p.muted }]}>
+          {[instrumentLabel[inst.kind], inst.brand, inst.model].filter(Boolean).join(' · ')}
+        </Text>
+        {[
+          ['줄 굵기', inst.stringGauge],
+          ['튜닝', inst.tuning],
+          ['브릿지', opt('bridge', inst.bridge)],
+          ['줄감개', opt('tuner', inst.tuner)],
+          ['메모', inst.memo],
+        ]
+          .filter(([, v]) => v)
+          .map(([k, v]) => (
+            <View key={k} style={styles.trow}>
+              <Text style={[styles.tlabel, { color: p.muted }]}>{k}</Text>
+              <Text style={{ color: p.text, flex: 1, fontSize: 14 }}>{v}</Text>
+            </View>
+          ))}
+        {rs ? (
+          <View style={styles.trow}>
+            <Text style={[styles.tlabel, { color: p.muted }]}>마지막 줄 교체</Text>
+            <Text style={{ color: p.text, flex: 1, fontSize: 14 }}>
+              {rs.date}
+              {rsDays !== undefined && rsDays >= 0 ? ` (${rsDays === 0 ? '오늘' : `${rsDays}일 전`})` : ''}
+            </Text>
+          </View>
+        ) : null}
+        {due ? (
+          <View style={styles.trow}>
+            <Text style={[styles.tlabel, { color: p.muted }]}>다음 줄 교체</Text>
+            <Text style={{ color: dueIn !== undefined && dueIn <= 0 ? p.cautionText : p.text, flex: 1, fontSize: 14, fontWeight: dueIn !== undefined && dueIn <= 0 ? '700' : '400' }}>
+              {due}
+              {dueIn !== undefined ? (dueIn > 0 ? ` (${dueIn}일 남음)` : dueIn === 0 ? ' (오늘)' : ` (${-dueIn}일 지남)`) : ''}
+            </Text>
+          </View>
+        ) : null}
+        {[
+          ['구매일', inst.purchaseDate],
+          ['구매 가격', inst.purchasePrice],
+          ['구매처', inst.purchasePlace],
+          ['시리얼 번호', inst.serial],
+        ]
+          .filter(([, v]) => v)
+          .map(([k, v]) => (
+            <View key={k} style={styles.trow}>
+              <Text style={[styles.tlabel, { color: p.muted }]}>{k}</Text>
+              <Text style={{ color: p.text, flex: 1, fontSize: 14 }} selectable>{v}</Text>
+            </View>
+          ))}
+        {inst.photos?.length ? <Photos value={inst.photos} /> : null}
+        <Pressable onPress={() => router.push({ pathname: '/my/edit', params: { id: inst.id } })}>
+          <Text style={{ color: p.accent, fontWeight: '700' }}>정보 수정</Text>
+        </Pressable>
+      </Card>
+    </>
+  );
+
+  const todos = (
+    <>
+      <H2>다음에 할 일</H2>
+      <Todos inst={inst} />
+      <Button kind="secondary" label="🧾 리페어맨에게 보여 줄 메모 만들기" onPress={() => router.push({ pathname: '/my/shop', params: { id: inst.id } })} />
+    </>
+  );
+
+  const status = (
+    <>
+      <H2>지금 상태</H2>
+      <Card>
+        {last ? <Text style={[styles.sub, { color: p.muted }]}>{last.date} 기록 기준</Text> : null}
+        <TargetRow label="넥 휨" value={last?.relief} t={t.relief} />
+        <TargetRow label="줄 높이 · 저음" value={last?.actionBass} t={t.actionBass} fret={last?.actionFret} />
+        <TargetRow label="줄 높이 · 고음" value={last?.actionTreble} t={t.actionTreble} fret={last?.actionFret} />
+        {spec ? (
+          <Text style={[styles.small, { color: p.muted }]}>
+            기준: {spec.brand} 출고 세팅 스펙{spec.needsCheck ? ' (확인 필요 표시가 있는 값)' : ''}
+          </Text>
+        ) : (
+          <Text style={[styles.small, { color: p.muted }]}>‘정보 수정’에서 브랜드별 출고 세팅 스펙과 연결하면 기준값과 비교해 드려요.</Text>
+        )}
+      </Card>
+
+      {(() => {
+        const h = hist.find((m) => m.humidity !== undefined);
+        const st = humidityStatus(h?.humidity);
+        return st && (st.tone === 'dry' || st.tone === 'humid') ? (
+          <Callout kind="caution">{`최근 습도 ${h?.humidity}% · ${st.text}. ${st.advice}`}</Callout>
+        ) : null;
+      })()}
+
+      <Button label="＋ 셋업 노트 쓰기" onPress={() => router.push({ pathname: '/my/log', params: { instrument: inst.id } })} />
+      {inst.bridge && inst.tuner ? (
+        <Button
+          kind="secondary"
+          label="내 브릿지·줄감개로 줄 교체 시작"
+          onPress={() =>
+            router.push({
+              pathname: '/step/[id]',
+              params: { id: 'restring', sel: JSON.stringify({ bridge: inst.bridge, tuner: inst.tuner }) },
+            })
+          }
+        />
+      ) : null}
+    </>
+  );
+
+  const graphs = (
+    <>
+      {pts('relief').length + pts('actionBass').length + pts('humidity').length > 2 ? (
+        <>
+          <H2>변화 그래프</H2>
+          <Card>
+            <Trend title="넥 휨" unit="mm" series={[{ label: '넥 휨', color: p.accent, points: pts('relief') }]} />
+            <Trend
+              title="줄 높이"
+              unit="mm"
+              series={[
+                { label: '저음 쪽', color: p.accent, points: pts('actionBass') },
+                { label: '고음 쪽', color: p.checkText, points: pts('actionTreble') },
+              ]}
+            />
+            <Trend title="습도" unit="%" series={[{ label: '습도', color: p.tipText, points: pts('humidity') }]} />
+            <Text style={[styles.small, { color: p.muted }]}>
+              습도가 오르면 넥이 앞으로 휘어 넥 휨과 줄 높이가 커지고, 마르면 반대로 움직이는 경우가 많아요. 두 그래프를 나란히 보면 내 기타의 계절 패턴이 보여요.
+            </Text>
+          </Card>
+        </>
+      ) : null}
+    </>
+  );
+
+  const clips = (
+    <>
+      {hist.some((m) => m.clips?.length) ? (
+        <>
+          <H2>소리 비교</H2>
+          <Card>
+            <Text style={[styles.small, { color: p.muted }]}>날짜순으로 모아 봤어요. 하나씩 들어 보며 셋업 전후를 비교해 보세요.</Text>
+            <ClipList
+              clips={[...hist]
+                .reverse()
+                .flatMap((m) => (m.clips ?? []).map((uri, i) => ({ uri, label: `${m.date} · 녹음 ${i + 1}${m.work?.length ? ` · ${m.work.map((w) => getGuide(w)?.title ?? w).join(', ')}` : ''}` })))}
+            />
+          </Card>
+        </>
+      ) : null}
+    </>
+  );
+
+  const notes = (
+    <>
+      <H2>셋업 노트</H2>
+      {hist.length ? (
+        hist.map((m, i) => <Record key={m.id} m={m} prev={hist[i + 1]} />)
+      ) : (
+        <Text style={[styles.sub, { color: p.muted }]}>
+          언제 무엇을 어떻게 바꿨는지 적어 두세요. 줄 교체, 트러스로드 조정, 픽업 높이, 잰 값까지 한곳에 모이면 다음 셋업 때 그대로 따라 할 수 있고, 계절마다 넥이 어떻게 움직이는지도 보여요.
+        </Text>
+      )}
+    </>
+  );
+
   return (
     <>
       <Stack.Screen options={{ title: inst.name }} />
-      <ScrollView contentContainerStyle={styles.page}>
-        <Card>
-          <Text style={[styles.sub, { color: p.muted }]}>
-            {[instrumentLabel[inst.kind], inst.brand, inst.model].filter(Boolean).join(' · ')}
-          </Text>
-          {[
-            ['줄 굵기', inst.stringGauge],
-            ['튜닝', inst.tuning],
-            ['브릿지', opt('bridge', inst.bridge)],
-            ['줄감개', opt('tuner', inst.tuner)],
-            ['메모', inst.memo],
-          ]
-            .filter(([, v]) => v)
-            .map(([k, v]) => (
-              <View key={k} style={styles.trow}>
-                <Text style={[styles.tlabel, { color: p.muted }]}>{k}</Text>
-                <Text style={{ color: p.text, flex: 1, fontSize: 14 }}>{v}</Text>
-              </View>
-            ))}
-          {rs ? (
-            <View style={styles.trow}>
-              <Text style={[styles.tlabel, { color: p.muted }]}>마지막 줄 교체</Text>
-              <Text style={{ color: p.text, flex: 1, fontSize: 14 }}>
-                {rs.date}
-                {rsDays !== undefined && rsDays >= 0 ? ` (${rsDays === 0 ? '오늘' : `${rsDays}일 전`})` : ''}
-              </Text>
+      <ScrollView contentContainerStyle={[styles.page, pageWidth]}>
+        {wide ? (
+          <Columns weights={[1, 1]}>
+            <View style={styles.column}>
+              {info}
+              {todos}
+              {status}
             </View>
-          ) : null}
-          {due ? (
-            <View style={styles.trow}>
-              <Text style={[styles.tlabel, { color: p.muted }]}>다음 줄 교체</Text>
-              <Text style={{ color: dueIn !== undefined && dueIn <= 0 ? p.cautionText : p.text, flex: 1, fontSize: 14, fontWeight: dueIn !== undefined && dueIn <= 0 ? '700' : '400' }}>
-                {due}
-                {dueIn !== undefined ? (dueIn > 0 ? ` (${dueIn}일 남음)` : dueIn === 0 ? ' (오늘)' : ` (${-dueIn}일 지남)`) : ''}
-              </Text>
+            <View style={styles.column}>
+              {graphs}
+              {clips}
+              {notes}
             </View>
-          ) : null}
-          {[
-            ['구매일', inst.purchaseDate],
-            ['구매 가격', inst.purchasePrice],
-            ['구매처', inst.purchasePlace],
-            ['시리얼 번호', inst.serial],
-          ]
-            .filter(([, v]) => v)
-            .map(([k, v]) => (
-              <View key={k} style={styles.trow}>
-                <Text style={[styles.tlabel, { color: p.muted }]}>{k}</Text>
-                <Text style={{ color: p.text, flex: 1, fontSize: 14 }} selectable>{v}</Text>
-              </View>
-            ))}
-          {inst.photos?.length ? <Photos value={inst.photos} /> : null}
-          <Pressable onPress={() => router.push({ pathname: '/my/edit', params: { id: inst.id } })}>
-            <Text style={{ color: p.accent, fontWeight: '700' }}>정보 수정</Text>
-          </Pressable>
-        </Card>
-
-        <H2>다음에 할 일</H2>
-        <Todos inst={inst} />
-        <Button kind="secondary" label="🧾 리페어맨에게 보여 줄 메모 만들기" onPress={() => router.push({ pathname: '/my/shop', params: { id: inst.id } })} />
-
-        <H2>지금 상태</H2>
-        <Card>
-          {last ? <Text style={[styles.sub, { color: p.muted }]}>{last.date} 기록 기준</Text> : null}
-          <TargetRow label="넥 휨" value={last?.relief} t={t.relief} />
-          <TargetRow label="줄 높이 · 저음" value={last?.actionBass} t={t.actionBass} fret={last?.actionFret} />
-          <TargetRow label="줄 높이 · 고음" value={last?.actionTreble} t={t.actionTreble} fret={last?.actionFret} />
-          {spec ? (
-            <Text style={[styles.small, { color: p.muted }]}>
-              기준: {spec.brand} 출고 세팅 스펙{spec.needsCheck ? ' (확인 필요 표시가 있는 값)' : ''}
-            </Text>
-          ) : (
-            <Text style={[styles.small, { color: p.muted }]}>‘정보 수정’에서 브랜드별 출고 세팅 스펙과 연결하면 기준값과 비교해 드려요.</Text>
-          )}
-        </Card>
-
-        {(() => {
-          const h = hist.find((m) => m.humidity !== undefined);
-          const st = humidityStatus(h?.humidity);
-          return st && (st.tone === 'dry' || st.tone === 'humid') ? (
-            <Callout kind="caution">{`최근 습도 ${h?.humidity}% · ${st.text}. ${st.advice}`}</Callout>
-          ) : null;
-        })()}
-
-        <Button label="＋ 셋업 노트 쓰기" onPress={() => router.push({ pathname: '/my/log', params: { instrument: inst.id } })} />
-        {inst.bridge && inst.tuner ? (
-          <Button
-            kind="secondary"
-            label="내 브릿지·줄감개로 줄 교체 시작"
-            onPress={() =>
-              router.push({
-                pathname: '/step/[id]',
-                params: { id: 'restring', sel: JSON.stringify({ bridge: inst.bridge, tuner: inst.tuner }) },
-              })
-            }
-          />
-        ) : null}
-
-        {pts('relief').length + pts('actionBass').length + pts('humidity').length > 2 ? (
-          <>
-            <H2>변화 그래프</H2>
-            <Card>
-              <Trend title="넥 휨" unit="mm" series={[{ label: '넥 휨', color: p.accent, points: pts('relief') }]} />
-              <Trend
-                title="줄 높이"
-                unit="mm"
-                series={[
-                  { label: '저음 쪽', color: p.accent, points: pts('actionBass') },
-                  { label: '고음 쪽', color: p.checkText, points: pts('actionTreble') },
-                ]}
-              />
-              <Trend title="습도" unit="%" series={[{ label: '습도', color: p.tipText, points: pts('humidity') }]} />
-              <Text style={[styles.small, { color: p.muted }]}>
-                습도가 오르면 넥이 앞으로 휘어 넥 휨과 줄 높이가 커지고, 마르면 반대로 움직이는 경우가 많아요. 두 그래프를 나란히 보면 내 기타의 계절 패턴이 보여요.
-              </Text>
-            </Card>
-          </>
-        ) : null}
-
-        {hist.some((m) => m.clips?.length) ? (
-          <>
-            <H2>소리 비교</H2>
-            <Card>
-              <Text style={[styles.small, { color: p.muted }]}>날짜순으로 모아 봤어요. 하나씩 들어 보며 셋업 전후를 비교해 보세요.</Text>
-              <ClipList
-                clips={[...hist]
-                  .reverse()
-                  .flatMap((m) => (m.clips ?? []).map((uri, i) => ({ uri, label: `${m.date} · 녹음 ${i + 1}${m.work?.length ? ` · ${m.work.map((w) => getGuide(w)?.title ?? w).join(', ')}` : ''}` })))}
-              />
-            </Card>
-          </>
-        ) : null}
-
-        <H2>셋업 노트</H2>
-        {hist.length ? (
-          hist.map((m, i) => <Record key={m.id} m={m} prev={hist[i + 1]} />)
+          </Columns>
         ) : (
-          <Text style={[styles.sub, { color: p.muted }]}>
-            언제 무엇을 어떻게 바꿨는지 적어 두세요. 줄 교체, 트러스로드 조정, 픽업 높이, 잰 값까지 한곳에 모이면 다음 셋업 때 그대로 따라 할 수 있고, 계절마다 넥이 어떻게 움직이는지도 보여요.
-          </Text>
+          <>
+            {info}
+            {todos}
+            {status}
+            {graphs}
+            {clips}
+            {notes}
+          </>
         )}
       </ScrollView>
     </>
@@ -330,6 +381,7 @@ export default function InstrumentDetail() {
 
 const styles = StyleSheet.create({
   page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
+  column: { gap: 12 },
   sub: { fontSize: 14, lineHeight: 20 },
   small: { fontSize: 12, lineHeight: 17 },
   trow: { flexDirection: 'row', gap: 10 },
