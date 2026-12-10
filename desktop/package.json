@@ -19,7 +19,7 @@
   "build": {
     "appId": "com.kwontobi.setityourself",
     "productName": "Set It Yourself",
-    "copyright": "© 2026 KWON TOBI",
+    "copyright": "© 2026 YOUNGDAE KWON",
     "directories": {
       "output": "dist",
       "buildResources": "build"
