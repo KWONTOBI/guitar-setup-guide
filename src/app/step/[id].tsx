@@ -8,6 +8,7 @@ import { resolveSteps, type Selections } from '@/content/resolve';
 import { Illustration } from '@/illustrations';
 import { useInstrument } from '@/state/instrument';
 import { Callout } from '@/ui/callout';
+import { Columns, usePageWidth, useWide } from '@/ui/layout';
 import { usePalette } from '@/ui/theme';
 
 function parseSel(raw: string | undefined): Selections {
@@ -26,6 +27,8 @@ export default function StepRunner() {
   const insets = useSafeAreaInsets();
   const { instrument } = useInstrument();
   const [index, setIndex] = useState(0);
+  const wide = useWide();
+  const pageWidth = usePageWidth();
   const steps = useMemo(
     () => (guide ? resolveSteps(guide, instrument, parseSel(sel)) : []),
     [guide, instrument, sel],
@@ -39,6 +42,58 @@ export default function StepRunner() {
   const total = steps.length;
   const isLast = index >= total - 1;
 
+  const heading = (
+    <>
+      <Text style={[styles.stepNo, { color: p.accent }]}>{index + 1}단계</Text>
+      <Text style={[styles.title, { color: p.text }]}>{step.title}</Text>
+    </>
+  );
+
+  const image = step.image ? <Illustration name={step.image} /> : null;
+
+  const body = (
+    <>
+      <View style={styles.instructions}>
+        {step.instructions.map((line, i) => (
+          <View key={line} style={styles.row}>
+            <Text style={[styles.bullet, { color: p.accent }]}>{i + 1}</Text>
+            <Text style={[styles.line, { color: p.text }]}>{line}</Text>
+          </View>
+        ))}
+      </View>
+
+      {step.caution ? <Callout kind="caution">{step.caution}</Callout> : null}
+      {step.tip ? <Callout kind="tip">{step.tip}</Callout> : null}
+      {step.checkpoint ? <Callout kind="check">{step.checkpoint}</Callout> : null}
+
+      {isLast && guide.level <= 3 ? (
+        <Pressable
+          onPress={() => router.push({ pathname: '/my/log', params: { work: guide.id } })}
+          style={[styles.log, { borderColor: p.accent }]}
+          accessibilityRole="button">
+          <Text style={[styles.logText, { color: p.accent }]}>＋ 셋업 노트에 남기기</Text>
+          <Text style={[styles.logSub, { color: p.muted }]}>오늘 한 작업과 잰 값을 내 기타 노트에 날짜별로 저장해요</Text>
+        </Pressable>
+      ) : null}
+    </>
+  );
+
+  const buttons = (
+    <>
+      <Pressable
+        disabled={index === 0}
+        onPress={() => setIndex(index - 1)}
+        style={[styles.btn, { borderColor: p.border, opacity: index === 0 ? 0.4 : 1 }]}>
+        <Text style={[styles.btnText, { color: p.text }]}>이전</Text>
+      </Pressable>
+      <Pressable
+        onPress={() => (isLast ? router.dismissTo('/') : setIndex(index + 1))}
+        style={[styles.btn, styles.primary, { backgroundColor: p.accent }]}>
+        <Text style={[styles.btnText, { color: p.accentText }]}>{isLast ? '완료 🎸' : '다음'}</Text>
+      </Pressable>
+    </>
+  );
+
   return (
     <>
       <Stack.Screen options={{ title: `${guide.title} · ${index + 1}/${total}` }} />
@@ -47,48 +102,32 @@ export default function StepRunner() {
         <View style={[styles.progressFill, { backgroundColor: p.accent, width: `${((index + 1) / total) * 100}%` }]} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.page}>
-        <Text style={[styles.stepNo, { color: p.accent }]}>{index + 1}단계</Text>
-        <Text style={[styles.title, { color: p.text }]}>{step.title}</Text>
-
-        {step.image ? <Illustration name={step.image} /> : null}
-
-        <View style={styles.instructions}>
-          {step.instructions.map((line, i) => (
-            <View key={line} style={styles.row}>
-              <Text style={[styles.bullet, { color: p.accent }]}>{i + 1}</Text>
-              <Text style={[styles.line, { color: p.text }]}>{line}</Text>
+      <ScrollView contentContainerStyle={[styles.page, wide && pageWidth]}>
+        {wide ? (
+          <Columns weights={[3, 2]}>
+            <View style={styles.column}>
+              {heading}
+              {body}
             </View>
-          ))}
-        </View>
-
-        {step.caution ? <Callout kind="caution">{step.caution}</Callout> : null}
-        {step.tip ? <Callout kind="tip">{step.tip}</Callout> : null}
-        {step.checkpoint ? <Callout kind="check">{step.checkpoint}</Callout> : null}
-
-        {isLast && guide.level <= 3 ? (
-          <Pressable
-            onPress={() => router.push({ pathname: '/my/log', params: { work: guide.id } })}
-            style={[styles.log, { borderColor: p.accent }]}
-            accessibilityRole="button">
-            <Text style={[styles.logText, { color: p.accent }]}>＋ 셋업 노트에 남기기</Text>
-            <Text style={[styles.logSub, { color: p.muted }]}>오늘 한 작업과 잰 값을 내 기타 노트에 날짜별로 저장해요</Text>
-          </Pressable>
-        ) : null}
+            <View style={styles.aside}>{image}</View>
+          </Columns>
+        ) : (
+          <>
+            {heading}
+            {image}
+            {body}
+          </>
+        )}
       </ScrollView>
 
       <View style={[styles.footer, { borderColor: p.border, backgroundColor: p.bg, paddingBottom: insets.bottom + 12 }]}>
-        <Pressable
-          disabled={index === 0}
-          onPress={() => setIndex(index - 1)}
-          style={[styles.btn, { borderColor: p.border, opacity: index === 0 ? 0.4 : 1 }]}>
-          <Text style={[styles.btnText, { color: p.text }]}>이전</Text>
-        </Pressable>
-        <Pressable
-          onPress={() => (isLast ? router.dismissTo('/') : setIndex(index + 1))}
-          style={[styles.btn, styles.primary, { backgroundColor: p.accent }]}>
-          <Text style={[styles.btnText, { color: p.accentText }]}>{isLast ? '완료 🎸' : '다음'}</Text>
-        </Pressable>
+        {wide ? (
+          <View style={styles.footerInner}>
+            <View style={styles.footerButtons}>{buttons}</View>
+          </View>
+        ) : (
+          buttons
+        )}
       </View>
     </>
   );
@@ -104,6 +143,11 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 12 },
   bullet: { fontSize: 18, fontWeight: '800', width: 18 },
   line: { flex: 1, fontSize: 18, lineHeight: 27 },
+  column: { gap: 14 },
+  aside: { paddingTop: 24 },
+  // 넓은 화면: 버튼을 본문 오른쪽 끝에 맞춰 알맞은 크기로
+  footerInner: { flex: 1, maxWidth: 1208, marginHorizontal: 'auto', paddingHorizontal: 12, flexDirection: 'row', justifyContent: 'flex-end' },
+  footerButtons: { width: 480, flexDirection: 'row', gap: 12 },
   footer: { flexDirection: 'row', gap: 12, paddingHorizontal: 16, paddingTop: 12, borderTopWidth: 1 },
   btn: { flex: 1, borderWidth: 1, borderRadius: 14, paddingVertical: 16, alignItems: 'center' },
   primary: { flex: 2, borderWidth: 0 },

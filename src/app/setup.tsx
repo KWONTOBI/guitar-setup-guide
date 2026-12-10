@@ -8,6 +8,7 @@ import { useGarage } from '@/state/garage';
 import { useInstrument } from '@/state/instrument';
 import { load, save } from '@/state/storage';
 import { Button, Chips } from '@/ui/form';
+import { Columns, usePageWidth, useWide } from '@/ui/layout';
 import { usePalette } from '@/ui/theme';
 
 const KEY = 'setup-flow.v1';
@@ -27,6 +28,8 @@ export default function SetupFlow() {
   const { instrument } = useInstrument();
   const { instruments } = useGarage();
   const [s, setS] = useState<Saved>(read);
+  const wide = useWide();
+  const pageWidth = usePageWidth();
   const commit = (next: Saved) => {
     setS(next);
     save(KEY, JSON.stringify(next));
@@ -37,8 +40,8 @@ export default function SetupFlow() {
   const nextStep = steps.find((st) => !s.done.includes(st.guide));
   const doneCount = steps.filter((st) => s.done.includes(st.guide)).length;
 
-  return (
-    <ScrollView contentContainerStyle={styles.page}>
+  const overview = (
+    <>
       <Text style={[styles.intro, { color: p.muted }]}>
         셋업은 순서가 중요해요. 앞 단계를 바꾸면 뒤 단계 값이 달라지기 때문이에요. 위에서부터 하나씩 끝내고 체크하세요. 진행 상황은 저장되니 며칠에 나눠 해도 돼요.
       </Text>
@@ -58,7 +61,11 @@ export default function SetupFlow() {
         <View style={{ width: `${(doneCount / steps.length) * 100}%`, backgroundColor: p.tipText, height: '100%', borderRadius: 999 }} />
       </View>
       <Text style={{ color: p.text, fontWeight: '700' }}>{`${steps.length}단계 중 ${doneCount}단계 끝`}</Text>
+    </>
+  );
 
+  const stepList = (
+    <>
       {steps.map((st, i) => {
         const g = getGuide(st.guide);
         if (!g) return null;
@@ -87,7 +94,11 @@ export default function SetupFlow() {
           </View>
         );
       })}
+    </>
+  );
 
+  const actions = (
+    <>
       <Button
         label="끝낸 단계를 셋업 노트로 남기기"
         disabled={!doneCount}
@@ -99,12 +110,33 @@ export default function SetupFlow() {
         }
       />
       <Button kind="secondary" label="처음부터 다시" onPress={() => commit({ instrumentId: s.instrumentId, done: [] })} />
+    </>
+  );
+
+  return (
+    <ScrollView contentContainerStyle={[styles.page, pageWidth]}>
+      {wide ? (
+        <Columns weights={[2, 3]}>
+          <View style={styles.column}>
+            {overview}
+            {actions}
+          </View>
+          <View style={styles.column}>{stepList}</View>
+        </Columns>
+      ) : (
+        <>
+          {overview}
+          {stepList}
+          {actions}
+        </>
+      )}
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
+  column: { gap: 12 },
   intro: { fontSize: 15, lineHeight: 22 },
   label: { fontSize: 14, fontWeight: '700' },
   progress: { height: 8, borderRadius: 999, overflow: 'hidden' },

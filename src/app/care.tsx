@@ -8,6 +8,7 @@ import { cancel, remindersSupported, scheduleSeasonal, scheduleWeekly } from '@/
 import { load, save } from '@/state/storage';
 import { Callout } from '@/ui/callout';
 import { Chips } from '@/ui/form';
+import { Columns, usePageWidth, useWide } from '@/ui/layout';
 import { Card, H2 } from '@/ui/parts';
 import { usePalette, type Palette } from '@/ui/theme';
 
@@ -39,6 +40,8 @@ export default function Care() {
   const [weekday, setWeekday] = useState(s.weekly?.weekday ?? 1);
   const [hour, setHour] = useState(s.weekly?.hour ?? 21);
   const [msg, setMsg] = useState<string | null>(null);
+  const wide = useWide();
+  const pageWidth = usePageWidth();
 
   const commit = (next: Settings) => {
     setS(next);
@@ -73,8 +76,8 @@ export default function Care() {
     .map((i) => ({ i, m: historyOf(measurements, i.id).find((m) => m.humidity !== undefined) }))
     .filter((x) => x.m);
 
-  return (
-    <ScrollView contentContainerStyle={styles.page}>
+  const humidity = (
+    <>
       <Text style={[styles.intro, { color: p.muted }]}>
         기타와 베이스는 나무로 만들어서, 습도가 높으면 물기를 먹어 부풀고 낮으면 말라 줄어들어요. 그래서 계절마다 넥 휨과 줄 높이가 달라져요. 습도를 일정하게 지키는 것이 가장 쉬운 셋업 유지법이에요.
       </Text>
@@ -122,7 +125,11 @@ export default function Care() {
       <Pressable onPress={() => router.push('/my/log')}>
         <Text style={[styles.link, { color: p.accent }]}>＋ 오늘 습도 기록하기</Text>
       </Pressable>
+    </>
+  );
 
+  const alerts = (
+    <>
       <H2>알림</H2>
       {!remindersSupported ? (
         <Callout kind="check">알림은 iOS·Android 앱에서 동작해요.</Callout>
@@ -164,12 +171,29 @@ export default function Care() {
           <Switch value={!!s.seasonal} onValueChange={(v) => setSeasonal(v)} disabled={!remindersSupported} />
         </View>
       </Card>
+    </>
+  );
+
+  return (
+    <ScrollView contentContainerStyle={[styles.page, pageWidth]}>
+      {wide ? (
+        <Columns weights={[3, 2]}>
+          <View style={styles.column}>{humidity}</View>
+          <View style={styles.column}>{alerts}</View>
+        </Columns>
+      ) : (
+        <>
+          {humidity}
+          {alerts}
+        </>
+      )}
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   page: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, gap: 12, paddingBottom: 48 },
+  column: { gap: 12 },
   intro: { fontSize: 15, lineHeight: 22 },
   big: { fontSize: 32, fontWeight: '800' },
   text: { fontSize: 14, lineHeight: 20 },
