@@ -71,6 +71,22 @@
       ],
       "shortcutName": "Set It Yourself",
       "artifactName": "SetItYourself-windows-setup.${ext}"
+    },
+    "appx": {
+      "identityName": "KWONTOBI.SetItYourself",
+      "publisher": "CN=1CA4C831-0B55-4A12-8337-BEF5DCA9760A",
+      "publisherDisplayName": "KWON TOBI",
+      "displayName": "Set It Yourself",
+      "applicationId": "SetItYourself",
+      "backgroundColor": "#FFCE2E",
+      "languages": [
+        "ko-KR"
+      ],
+      "capabilities": [
+        "runFullTrust",
+        "microphone"
+      ],
+      "artifactName": "SetItYourself-store.${ext}"
     }
   },
   "allowScripts": {
